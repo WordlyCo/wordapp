@@ -11,6 +11,8 @@ export type Heist = {
   nextAt: string;
   clues: HeistClue[];
   totalClues: number;
+  /** How long the word is. */
+  letters: number;
   /** An empty string is a pass. */
   guesses: string[];
   finished: boolean;

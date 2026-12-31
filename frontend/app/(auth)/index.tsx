@@ -50,19 +50,23 @@ export default function LoginScreen() {
 
   return (
     <AuthScreen
-      title="Sign In"
-      subtitle="Sign in to continue your learning journey"
+      title="Welcome back"
+      subtitle="Your words missed you."
       form={form}
     >
       <EmailField value={email} onChangeText={setEmail} />
-      <PasswordField value={password} onChangeText={setPassword} />
+      <PasswordField
+        value={password}
+        onChangeText={setPassword}
+        onSubmitEditing={login}
+      />
       <SubmitButton form={form} icon="login" onPress={login}>
-        Sign In
+        Sign in
       </SubmitButton>
       <Button onPress={goToForgotPassword}>Forgot your password?</Button>
       <View style={styles.row}>
         <Text variant="bodyMedium">Don&apos;t have an account?</Text>
-        <Button onPress={goToRegister}>Sign Up</Button>
+        <Button onPress={goToRegister}>Sign up</Button>
       </View>
     </AuthScreen>
   );

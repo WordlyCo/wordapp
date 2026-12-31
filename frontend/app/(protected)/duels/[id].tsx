@@ -84,7 +84,7 @@ export default function DuelScreen() {
 
   if (!duel) {
     return (
-      <GameScreen title="Sentence Duel">
+      <GameScreen title="Sentence Duel" back>
         <Loading error={message} onRetry={load} />
       </GameScreen>
     );

@@ -6,7 +6,7 @@ export default function PublicLayout() {
   return (
     <View style={{ flex: 1 }}>
       <SafeAreaView edges={["left", "right"]} style={{ flex: 1 }}>
-        <Stack screenOptions={{ headerShown: false }}>
+        <Stack screenOptions={{ headerShown: false, statusBarStyle: "light" }}>
           <Stack.Screen name="index" />
         </Stack>
       </SafeAreaView>

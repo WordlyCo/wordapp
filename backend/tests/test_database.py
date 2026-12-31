@@ -280,6 +280,47 @@ def test_category_shows_only_its_own_lists(api, lists):
     assert page["pageInfo"]["totalItems"] == 1
 
 
+def test_leaderboard_counts_the_words_you_got_right(api, cognito, lists):
+    for user in ("ada", "bob"):
+        cognito.attributes["email"] = f"{user}@example.com"
+        api.post(
+            "/api/v1/users/lists", json={"listId": lists[0]["id"]}, headers=signed_in(user)
+        )
+        patch_me(api, {"username": user}, user)
+    sql(
+        """UPDATE word_progress SET recognition_mastery_score = 1
+        WHERE user_id = (SELECT id FROM users WHERE username = 'bob')
+            AND word_id = (SELECT id FROM words WHERE word = 'apple')"""
+    )
+    reply = api.get("/api/v1/users/top-five-users", headers=signed_in("ada")).json()
+    top = [(p["username"], p["totalWordsLearned"]) for p in reply["payload"]]
+    assert top == [("bob", 1), ("ada", 0)]
+
+
+def test_collection_can_be_filtered_and_searched(api, lists):
+    headers = signed_in("new")
+    api.post("/api/v1/users/lists", json={"listId": lists[0]["id"]}, headers=headers)
+    sql(
+        """UPDATE word_progress SET recognition_mastery_score = 9,
+            usage_mastery_score = 3
+        WHERE word_id = (SELECT id FROM words WHERE word = 'apple')"""
+    )
+
+    def cards(query):
+        url = f"/api/v1/users/progress/words?{query}"
+        page = api.get(url, headers=headers).json()["payload"]
+        words = sorted(item["word"] for item in page["items"])
+        assert page["pageInfo"]["totalItems"] == len(words)
+        return words
+
+    assert cards("") == ["apple", "both"]
+    assert cards("tier=gold") == ["apple"]
+    assert cards("tier=new") == ["both"]
+    assert cards("tier=silver") == []
+    assert cards("search=APP") == ["apple"]
+    assert cards("search=%25") == []
+
+
 # Starter content
 
 
@@ -375,7 +416,8 @@ def guess(api, word, user="ada", day=None):
 def test_heist_starts_with_one_clue_and_hides_the_word(api, heist_word):
     reply = heist(api)
     assert [c["kind"] for c in reply["payload"]["clues"]] == ["opposite"]
-    assert reply["payload"]["nextReward"] == 10
+    assert reply["payload"]["nextReward"] == 50
+    assert reply["payload"]["letters"] == 5
     assert reply["payload"]["word"] is None
     assert "brief" not in json.dumps(reply)
 
@@ -385,7 +427,7 @@ def test_wrong_guess_and_pass_each_reveal_a_clue(api, heist_word):
     third = guess(api, "")["payload"]
     assert (len(third["clues"]), third["guesses"]) == (3, ["tiny", ""])
     solved = guess(api, "  BRIEF ")["payload"]
-    assert (solved["solved"], solved["reward"], solved["solvers"]) == (True, 6, 1)
+    assert (solved["solved"], solved["reward"], solved["solvers"]) == (True, 30, 1)
     assert solved["word"]["word"] == "brief"
     assert heist(api)["payload"] == solved
 
@@ -396,7 +438,7 @@ def test_solving_pays_once_and_adds_the_word_to_the_collection(api, heist_word):
         replies = list(threads.map(lambda _: guess(api, "brief"), range(6)))
     assert [r["success"] for r in replies].count(True) == 1
     stats = sql("SELECT diamonds, current_streak FROM user_stats")
-    assert [tuple(s) for s in stats] == [(10, 1)]
+    assert [tuple(s) for s in stats] == [(50, 1)]
     cards = sql("SELECT usage_mastery_score, practice_count FROM word_progress")
     assert [tuple(c) for c in cards] == [(1, 1)]
 

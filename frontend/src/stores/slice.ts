@@ -46,7 +46,6 @@ const signedOutState = {
   selectedList: null,
   selectedListsByCategory: [],
   userLists: [],
-  progressWords: [],
   quizWords: [],
   heist: null,
   heistError: null,
@@ -82,14 +81,6 @@ export interface WordAppSlice {
   isFetchingCategories: boolean;
   categories: WordListCategory[];
   wordLists: WordList[];
-  progressWords: Word[];
-  progressWordsPageInfo: {
-    page: number;
-    perPage: number;
-    totalItems: number;
-    totalPages: number;
-  };
-  isFetchingProgressWords: boolean;
   isFetchingWordLists: boolean;
   selectedList: WordList | null;
   selectedCategory: WordListCategory | null;
@@ -110,7 +101,6 @@ export interface WordAppSlice {
   fetchCategories: () => Promise<void>;
   fetchCategory: (id: string) => Promise<void>;
   fetchList: (id: string) => Promise<void>;
-  fetchProgressWords: (page: number, perPage: number) => Promise<void>;
   fetchListsByCategory: (id: string) => Promise<void>;
   fetchWordLists: (
     page: number,
@@ -131,6 +121,7 @@ export interface WordAppSlice {
     filterBy?: string | null;
   }) => Promise<void>;
   fetchDailyQuiz: () => Promise<void>;
+  startQuiz: () => Promise<void>;
   setQuizStats: (newState: QuizStats) => Promise<void>;
   setQuizWords: (newState: Word[]) => Promise<void>;
   updateWordProgress: (wordProgress: WordProgressUpdate) => Promise<void>;
@@ -212,14 +203,6 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
     isFetchingListsByCategory: false,
     userLists: [],
     quizWords: [],
-    progressWords: [],
-    progressWordsPageInfo: {
-      page: 1,
-      perPage: 10,
-      totalItems: 0,
-      totalPages: 0,
-    },
-    isFetchingProgressWords: false,
     isFetchingDailyQuiz: false,
     quizWordsError: null,
     quizStats: {
@@ -281,29 +264,6 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
         console.error("Error fetching top five users:", error);
       } finally {
         set({ isFetchingTopFiveUsers: false });
-      }
-    },
-
-    fetchProgressWords: async (page: number = 1, perPage: number = 10) => {
-      set({ isFetchingProgressWords: true });
-      try {
-        const response = await authFetch(
-          `/users/progress/words?page=${page}&per_page=${perPage}`
-        );
-        const data = await response.json();
-
-        if (data.success) {
-          set({
-            progressWords: data.payload.items,
-            progressWordsPageInfo: data.payload.pageInfo,
-          });
-        } else {
-          console.error("Failed to fetch word progress:", data.message);
-        }
-      } catch (error) {
-        console.error("Error fetching word progress:", error);
-      } finally {
-        set({ isFetchingProgressWords: false });
       }
     },
 
@@ -587,7 +547,9 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
           : null;
 
         const newWordLists = state.wordLists.map((list) =>
-          list.id === listId ? { ...list, inUsersBank: true } : list
+          String(list.id) === String(listId)
+            ? { ...list, inUsersBank: true }
+            : list
         );
 
         set({ selectedList: newSelectedList, wordLists: newWordLists });
@@ -653,7 +615,9 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
           : null;
 
         const newWordLists = state.wordLists.map((list) =>
-          list.id === listId ? { ...list, inUsersBank: false } : list
+          String(list.id) === String(listId)
+            ? { ...list, inUsersBank: false }
+            : list
         );
 
         set({ selectedList: newSelectedList, wordLists: newWordLists });
@@ -785,6 +749,21 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
       } finally {
         set({ isLoading: false });
       }
+    },
+
+    startQuiz: async () => {
+      set({
+        quizStats: {
+          currentIndex: 0,
+          score: 0,
+          selectedAnswer: "",
+          correctAnswers: 0,
+          answerResults: {},
+          totalTime: 0,
+          startTime: Date.now(),
+        },
+      });
+      await get().fetchDailyQuiz();
     },
 
     fetchDailyQuiz: async () => {

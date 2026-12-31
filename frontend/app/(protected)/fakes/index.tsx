@@ -2,10 +2,12 @@ import { callApi } from "@/lib/api";
 import { Confetti } from "@/src/components/Confetti";
 import { GameScreen, Loading } from "@/src/components/GameScreen";
 import { Mascot, MascotMood } from "@/src/components/Mascot";
+import { Dots, GameButton, Txt } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
+import { haptics, palette, radius, space } from "@/src/theme";
 import { FakeCard, FakeResult } from "@/src/types/games";
-import * as Haptics from "expo-haptics";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { useCallback, useEffect, useState } from "react";
 import { Dimensions, ScrollView, StyleSheet, View } from "react-native";
@@ -14,7 +16,6 @@ import {
   GestureDetector,
   GestureHandlerRootView,
 } from "react-native-gesture-handler";
-import { Button, Text } from "react-native-paper";
 import Animated, {
   Extrapolation,
   FadeInRight,
@@ -27,8 +28,7 @@ import Animated, {
 
 const SWIPE = Dimensions.get("window").width * 0.25;
 const GOOD_ROUND = 0.7;
-const RIGHT_COLOR = "#0b7a5c";
-const WRONG_COLOR = "#b83232";
+const MAX_TILT = 12;
 
 export default function FakeOrFactScreen() {
   const { colors } = useAppTheme();
@@ -37,7 +37,7 @@ export default function FakeOrFactScreen() {
 
   const [cards, setCards] = useState<FakeCard[] | null>(null);
   const [index, setIndex] = useState(0);
-  const [right, setRight] = useState(0);
+  const [results, setResults] = useState<boolean[]>([]);
   const [result, setResult] = useState<FakeResult | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
@@ -50,7 +50,7 @@ export default function FakeOrFactScreen() {
     setMessage(error);
     setCards(data);
     setIndex(0);
-    setRight(0);
+    setResults([]);
     setResult(null);
   }, []);
 
@@ -59,6 +59,7 @@ export default function FakeOrFactScreen() {
   }, [load]);
 
   const card = cards?.[index];
+  const right = results.filter(Boolean).length;
 
   const answer = async (saidFact: boolean) => {
     if (!card || sending || result) return;
@@ -72,12 +73,9 @@ export default function FakeOrFactScreen() {
     setMessage(error);
     if (!data) return;
     setResult(data);
-    if (data.correct) setRight((count) => count + 1);
-    Haptics.notificationAsync(
-      data.correct
-        ? Haptics.NotificationFeedbackType.Success
-        : Haptics.NotificationFeedbackType.Error
-    );
+    setResults((before) => [...before, data.correct]);
+    if (data.correct) haptics.correct();
+    else haptics.wrong();
   };
 
   const next = () => {
@@ -102,7 +100,14 @@ export default function FakeOrFactScreen() {
   const dragStyle = useAnimatedStyle(() => ({
     transform: [
       { translateX: drag.value },
-      { rotate: `${drag.value / 25}deg` },
+      {
+        rotate: `${interpolate(
+          drag.value,
+          [-SWIPE * 2, SWIPE * 2],
+          [-MAX_TILT, MAX_TILT],
+          Extrapolation.CLAMP
+        )}deg`,
+      },
     ],
   }));
 
@@ -137,22 +142,29 @@ export default function FakeOrFactScreen() {
     return (
       <GameScreen title="Fake or Fact">
         <View style={styles.end}>
-          <Mascot mood={won ? "happy" : "idle"} size={96} />
-          <Text style={[styles.score, { color: colors.onBackground }]}>
+          <Mascot mood={won ? "happy" : "idle"} size={110} />
+          <Txt variant="display" center>
             {played ? `${right} out of ${cards.length}` : "All done for today"}
-          </Text>
-          <Text style={[styles.center, { color: colors.onBackground }]}>
+          </Txt>
+          {played && (
+            <Dots total={cards.length} current={-1} results={results} />
+          )}
+          <Txt center color={colors.textSecondary}>
             {played
               ? `+${right} diamonds. Now try to fool your friends.`
               : "You've answered every word. Come back tomorrow!"}
-          </Text>
-          <Button
-            mode="contained"
-            onPress={() => router.push("/(protected)/fakes/write")}
-          >
-            Write a fake
-          </Button>
-          {played && <Button onPress={load}>Play again</Button>}
+          </Txt>
+          <View style={styles.endButtons}>
+            {played && (
+              <GameButton title="Play again" icon="replay" onPress={load} />
+            )}
+            <GameButton
+              title="Write a fake"
+              icon="pencil"
+              tone="quiet"
+              onPress={() => router.push("/(protected)/fakes/write")}
+            />
+          </View>
         </View>
         {won && <Confetti />}
       </GameScreen>
@@ -160,23 +172,19 @@ export default function FakeOrFactScreen() {
   }
 
   let mood: MascotMood = "idle";
-  let cardColor = colors.primaryContainer;
-  let cardText = colors.onPrimaryContainer;
+  let edge = colors.border;
   if (result) {
     mood = result.correct ? "happy" : "sad";
-    cardColor = result.correct ? RIGHT_COLOR : WRONG_COLOR;
-    cardText = "#ffffff";
+    edge = result.correct ? palette.mint : palette.coral;
   }
 
   return (
     <GameScreen title="Fake or Fact">
       <GestureHandlerRootView style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
-          <View style={styles.top}>
+          <Dots total={cards.length} current={index} results={results} />
+          <View style={styles.center}>
             <Mascot mood={mood} cue={index} size={64} />
-            <Text style={{ color: colors.onSurfaceVariant }}>
-              {index + 1} of {cards.length}
-            </Text>
           </View>
 
           <GestureDetector gesture={swipe}>
@@ -188,83 +196,79 @@ export default function FakeOrFactScreen() {
               <Animated.View
                 style={[
                   styles.card,
-                  { backgroundColor: cardColor },
+                  { backgroundColor: colors.surface, borderColor: edge },
                   dragStyle,
                 ]}
               >
                 <Animated.View
-                  style={[styles.stamp, styles.factStamp, factStyle]}
+                  style={[styles.glow, styles.factGlow, factStyle]}
                 >
-                  <Text style={styles.stampText}>FACT</Text>
+                  <View style={[styles.stamp, styles.factStamp]}>
+                    <Txt variant="h2" color={palette.ink}>
+                      FACT
+                    </Txt>
+                  </View>
                 </Animated.View>
                 <Animated.View
-                  style={[styles.stamp, styles.fakeStamp, fakeStyle]}
+                  style={[styles.glow, styles.fakeGlow, fakeStyle]}
                 >
-                  <Text style={styles.stampText}>FAKE</Text>
+                  <View style={[styles.stamp, styles.fakeStamp]}>
+                    <Txt variant="h2" color={palette.ink}>
+                      FAKE
+                    </Txt>
+                  </View>
                 </Animated.View>
-                <Text
-                  style={[styles.word, { color: cardText }]}
-                >
+                <Txt variant="display" center>
                   {card.word}
-                </Text>
-                <Text style={{ color: cardText }}>
-                  {card.partOfSpeech}
-                </Text>
-                <Text
-                  style={[
-                    styles.definition,
-                    { color: cardText },
-                  ]}
-                >
+                </Txt>
+                <Txt color={colors.textSecondary}>{card.partOfSpeech}</Txt>
+                <Txt center style={styles.definition}>
                   {card.definition}
-                </Text>
+                </Txt>
               </Animated.View>
             </Animated.View>
           </GestureDetector>
 
           {result ? (
             <View accessibilityLiveRegion="polite" style={styles.result}>
-              <Text style={[styles.verdict, { color: colors.onBackground }]}>
-                {verdict(result)}
-              </Text>
-              {!result.fact && (
-                <Text style={[styles.center, { color: colors.onBackground }]}>
-                  Really: {result.definition}
-                </Text>
-              )}
+              <View style={styles.verdict}>
+                <MaterialCommunityIcons
+                  name={result.correct ? "check-circle" : "close-circle"}
+                  size={26}
+                  color={result.correct ? palette.mint : palette.coral}
+                />
+                <Txt variant="h2">{verdict(result)}</Txt>
+              </View>
+              {!result.fact && <Txt center>Really: {result.definition}</Txt>}
             </View>
           ) : (
-            <Text style={[styles.center, { color: colors.onSurfaceVariant }]}>
+            <Txt center color={colors.textSecondary}>
               {message ?? "Swipe right for fact, left for fake"}
-            </Text>
+            </Txt>
           )}
         </ScrollView>
 
         <View style={styles.buttons}>
           {result ? (
-            <Button mode="contained" style={styles.button} onPress={next}>
-              Next
-            </Button>
+            <GameButton title="Next" style={styles.button} onPress={next} />
           ) : (
             <>
-              <Button
-                mode="outlined"
+              <GameButton
+                title="Fake"
                 icon="close"
+                tone="coral"
                 style={styles.button}
                 disabled={sending}
                 onPress={() => answer(false)}
-              >
-                Fake
-              </Button>
-              <Button
-                mode="contained"
+              />
+              <GameButton
+                title="Fact"
                 icon="check"
+                tone="mint"
                 style={styles.button}
                 disabled={sending}
                 onPress={() => answer(true)}
-              >
-                Fact
-              </Button>
+              />
             </>
           )}
         </View>
@@ -276,61 +280,73 @@ export default function FakeOrFactScreen() {
 const verdict = ({ correct, fact, author }: FakeResult) => {
   if (fact) return correct ? "Right, it's a fact!" : "It was a fact!";
   if (author) {
-    return correct
-      ? `You caught ${author}'s fake!`
-      : `${author} fooled you!`;
+    return correct ? `You caught ${author}'s fake!` : `${author} fooled you!`;
   }
   return correct ? "Right, it's a fake!" : "It was a fake!";
 };
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { padding: 16, gap: 20 },
-  top: { alignItems: "center", gap: 10 },
+  content: { padding: space[5], gap: space[5] },
+  center: { alignItems: "center" },
   card: {
-    minHeight: 260,
-    borderRadius: 24,
-    padding: 24,
+    minHeight: 270,
+    borderRadius: radius.xl,
+    borderWidth: 3,
+    padding: space[6],
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
+    gap: space[3],
+  },
+  definition: { fontSize: 20, lineHeight: 27, marginTop: space[4] },
+  glow: {
+    ...StyleSheet.absoluteFill,
+    margin: -3,
+    borderRadius: radius.xl,
+    borderWidth: 4,
+    shadowOpacity: 0.8,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  factGlow: {
+    borderColor: palette.mint,
+    shadowColor: palette.mint,
+    alignItems: "flex-start",
+  },
+  fakeGlow: {
+    borderColor: palette.coral,
+    shadowColor: palette.coral,
+    alignItems: "flex-end",
   },
   stamp: {
-    position: "absolute",
-    top: 20,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
+    margin: space[5],
+    borderRadius: radius.sm,
+    paddingHorizontal: space[4],
+    paddingVertical: space[2],
   },
   factStamp: {
-    left: 20,
-    backgroundColor: RIGHT_COLOR,
+    backgroundColor: palette.mint,
     transform: [{ rotate: "-12deg" }],
   },
   fakeStamp: {
-    right: 20,
-    backgroundColor: WRONG_COLOR,
+    backgroundColor: palette.coral,
     transform: [{ rotate: "12deg" }],
   },
-  stampText: { color: "#ffffff", fontSize: 24, lineHeight: 30, fontWeight: "900" },
-  word: { fontSize: 34, lineHeight: 42, fontWeight: "900" },
-  definition: {
-    fontSize: 20,
-    lineHeight: 27,
-    textAlign: "center",
-    marginTop: 12,
+  result: { gap: space[3] },
+  verdict: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: space[3],
   },
-  result: { gap: 6 },
-  verdict: { fontSize: 20, fontWeight: "800", textAlign: "center" },
-  center: { textAlign: "center" },
-  buttons: { flexDirection: "row", gap: 12, padding: 16 },
+  buttons: { flexDirection: "row", gap: space[4], padding: space[5] },
   button: { flex: 1 },
   end: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 16,
-    padding: 24,
+    gap: space[5],
+    padding: space[6],
   },
-  score: { fontSize: 28, lineHeight: 36, fontWeight: "900" },
+  endButtons: { alignSelf: "stretch", gap: space[4], marginTop: space[4] },
 });

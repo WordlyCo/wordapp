@@ -1,11 +1,13 @@
 import { callApi } from "@/lib/api";
 import { GameScreen, Loading } from "@/src/components/GameScreen";
+import { GameButton, Txt } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { radius, space } from "@/src/theme";
 import { FakeCard } from "@/src/types/games";
 import { useRouter } from "expo-router";
 import React, { useCallback, useEffect, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-import { Button, Text, TextInput } from "react-native-paper";
+import { TextInput } from "react-native-paper";
 
 export default function WriteFakeScreen() {
   const { colors } = useAppTheme();
@@ -47,28 +49,27 @@ export default function WriteFakeScreen() {
       {word === undefined ? (
         <Loading error={message} onRetry={load} />
       ) : word === null ? (
-        <Text style={[styles.done, { color: colors.onBackground }]}>
-          You've written a fake for every word. Impressive!
-        </Text>
+        <Txt center style={styles.done}>
+          You&apos;ve written a fake for every word. Impressive!
+        </Txt>
       ) : (
         <ScrollView
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
         >
           <View
-            style={[styles.card, { backgroundColor: colors.primaryContainer }]}
+            style={[
+              styles.card,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
           >
-            <Text style={[styles.word, { color: colors.onPrimaryContainer }]}>
-              {word.word}
-            </Text>
-            <Text style={{ color: colors.onPrimaryContainer }}>
-              Really: {word.definition}
-            </Text>
+            <Txt variant="h1">{word.word}</Txt>
+            <Txt color={colors.textSecondary}>Really: {word.definition}</Txt>
           </View>
-          <Text style={{ color: colors.onBackground }}>
+          <Txt>
             Make up a meaning your friends would believe. You get a diamond each
             time it fools one of them.
-          </Text>
+          </Txt>
           <TextInput
             mode="outlined"
             label="Your fake meaning"
@@ -77,24 +78,19 @@ export default function WriteFakeScreen() {
             multiline
             maxLength={120}
           />
-          {message && (
-            <Text
-              accessibilityLiveRegion="polite"
-              style={{ color: colors.onBackground }}
-            >
-              {message}
-            </Text>
-          )}
-          <Button
-            mode="contained"
-            disabled={sending || text.trim().length < 5}
+          {message && <Txt accessibilityLiveRegion="polite">{message}</Txt>}
+          <GameButton
+            title="Save fake"
+            loading={sending}
+            disabled={text.trim().length < 5}
             onPress={save}
-          >
-            Save fake
-          </Button>
-          <Button onPress={() => router.push("/(protected)/friends")}>
-            Add friends
-          </Button>
+          />
+          <GameButton
+            title="Add friends"
+            icon="account-plus"
+            tone="quiet"
+            onPress={() => router.push("/(protected)/friends")}
+          />
         </ScrollView>
       )}
     </GameScreen>
@@ -102,8 +98,12 @@ export default function WriteFakeScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 14 },
-  card: { borderRadius: 20, padding: 18, gap: 4 },
-  word: { fontSize: 28, lineHeight: 36, fontWeight: "900" },
-  done: { textAlign: "center", padding: 24 },
+  content: { padding: space[5], gap: space[5] },
+  card: {
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    padding: space[5],
+    gap: space[2],
+  },
+  done: { padding: space[6] },
 });

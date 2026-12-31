@@ -1,534 +1,143 @@
-import React, { useEffect, useState } from "react";
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  Image,
-  TouchableOpacity,
-  ActivityIndicator,
-} from "react-native";
-import {
-  Text,
-  Chip,
-  Card,
-  Searchbar,
-  Button,
-  IconButton,
-} from "react-native-paper";
-import { useLocalSearchParams } from "expo-router";
-import StickyHeader from "@/src/components/StickyHeader";
+import { GameScreen, Loading } from "@/src/components/GameScreen";
+import { GameButton, SearchBox, Txt } from "@/src/components/ui";
+import { listFacts } from "@/src/components/WordListCard";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { DIFFICULTY_LEVELS } from "@/src/types/enums";
-import * as Speech from "expo-speech";
 import { useStore } from "@/src/stores/store";
+import { radius, space } from "@/src/theme";
+import { Word } from "@/src/types/words";
+import { useLocalSearchParams } from "expo-router";
+import * as Speech from "expo-speech";
+import React, { useEffect, useState } from "react";
+import { FlatList, Image, StyleSheet, View } from "react-native";
+import { IconButton } from "react-native-paper";
 
-const getDifficultyColor = (difficulty: string, colors: any) => {
-  switch (difficulty) {
-    case DIFFICULTY_LEVELS.BEGINNER:
-      return colors.difficulty.beginner;
-    case DIFFICULTY_LEVELS.INTERMEDIATE:
-      return colors.difficulty.intermediate;
-    case DIFFICULTY_LEVELS.ADVANCED:
-      return colors.difficulty.advanced;
-    default:
-      return colors.difficulty.default;
-  }
-};
-
-const getSpacing = (hasImage: boolean) => {
-  return {
-    descriptionMargin: hasImage ? 20 : 10,
-    actionsMargin: hasImage ? 0 : 10,
-  };
-};
-
-export default function ListDetailsScreen() {
+export default function ListScreen() {
   const { listId } = useLocalSearchParams<{ listId: string }>();
   const { colors } = useAppTheme();
-  const [searchQuery, setSearchQuery] = useState("");
-  const {
-    selectedList,
-    fetchList,
-    isFetchingList,
-    addListToUserLists,
-    removeListFromUserLists,
-  } = useStore();
-
-  const handleSearch = (text: string) => {
-    setSearchQuery(text);
-  };
-
-  const handleAddListToUserLists = async () => {
-    await addListToUserLists(listId);
-  };
-
-  const handleRemoveListFromUserLists = async () => {
-    await removeListFromUserLists(listId);
-  };
-
-  const pronounceWord = (word: string) => {
-    Speech.speak(word, {
-      language: "en",
-      voice: "Samantha",
-      pitch: 1.3,
-      rate: 1,
-      volume: 1,
-    });
-  };
+  const selected = useStore((state) => state.selectedList);
+  const loading = useStore((state) => state.isFetchingList);
+  const fetchList = useStore((state) => state.fetchList);
+  const add = useStore((state) => state.addListToUserLists);
+  const remove = useStore((state) => state.removeListFromUserLists);
+  const [search, setSearch] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [asked, setAsked] = useState(false);
 
   useEffect(() => {
-    if (listId) {
-      fetchList(listId);
-    }
+    fetchList(listId);
+    setAsked(true);
   }, [fetchList, listId]);
 
-  const difficultyColor = getDifficultyColor(
-    selectedList?.difficultyLevel || "",
-    colors
-  );
-
-  if (!listId) {
+  // The store can still hold the list opened before this one.
+  const list = String(selected?.id) === listId ? selected : null;
+  if (!list) {
     return (
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
-        <Text style={{ color: colors.error }}>No list ID provided</Text>
-      </View>
+      <GameScreen title="Word list" back>
+        <Loading
+          error={asked && !loading ? "Couldn't open this list." : null}
+          onRetry={() => fetchList(listId)}
+        />
+      </GameScreen>
     );
   }
 
+  const toggle = async () => {
+    setSaving(true);
+    await (list.inUsersBank ? remove(listId) : add(listId));
+    setSaving(false);
+  };
+
+  const wanted = search.trim().toLowerCase();
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      {isFetchingList ? (
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.primary} />
-        </View>
-      ) : (
-        <>
-          <StickyHeader title={"List Details"} />
-
-          <ScrollView
-            style={styles.scrollView}
-            contentContainerStyle={styles.scrollContent}
-            showsVerticalScrollIndicator={false}
-          >
-            {/* Word List Header */}
-            <View style={styles.headerSection}>
-              <View style={styles.titleRow}>
-                <Text style={[styles.title, { color: colors.onSurface }]}>
-                  {selectedList?.name}
-                </Text>
-              </View>
-
-              <View style={styles.detailsRow}>
-                <Chip
-                  icon="stairs"
-                  style={[
-                    styles.chip,
-                    { backgroundColor: colors.surfaceVariant },
-                  ]}
-                  textStyle={{ color: difficultyColor }}
-                >
-                  {selectedList?.difficultyLevel.toLowerCase()}
-                </Chip>
-                <Chip
-                  icon="book-open-page-variant"
-                  style={[
-                    styles.chip,
-                    { backgroundColor: colors.surfaceVariant },
-                  ]}
-                  textStyle={{ color: colors.secondary }}
-                >
-                  {selectedList?.words.length} words
-                </Chip>
-                <Chip
-                  icon="tag"
-                  style={[
-                    styles.chip,
-                    { backgroundColor: colors.surfaceVariant },
-                  ]}
-                  textStyle={{ color: colors.primary }}
-                >
-                  {selectedList?.categories.join(", ")}
-                </Chip>
-              </View>
-
-              <Text
-                style={[
-                  styles.description,
-                  {
-                    color: colors.onSurfaceVariant,
-                    marginBottom: getSpacing(Boolean(selectedList?.imageUrl))
-                      .descriptionMargin,
-                  },
-                ]}
-              >
-                {selectedList?.description}
-              </Text>
-
-              {selectedList?.imageUrl && (
-                <View style={styles.imageContainer}>
-                  <Image
-                    source={{ uri: selectedList?.imageUrl }}
-                    style={styles.listImage}
-                    resizeMode="cover"
-                  />
-                </View>
-              )}
-
-              <View
-                style={[
-                  styles.actionButtons,
-                  {
-                    marginTop: getSpacing(Boolean(selectedList?.imageUrl))
-                      .actionsMargin,
-                  },
-                ]}
-              >
-                <Button
-                  mode="contained"
-                  style={[
-                    styles.actionButton,
-                    { backgroundColor: colors.primary },
-                  ]}
-                  icon={selectedList?.inUsersBank ? "minus" : "plus"}
-                  onPress={
-                    selectedList?.inUsersBank
-                      ? handleRemoveListFromUserLists
-                      : handleAddListToUserLists
-                  }
-                >
-                  {selectedList?.inUsersBank
-                    ? "Remove from My Lists"
-                    : "Add to My Lists"}
-                </Button>
-              </View>
-            </View>
-
-            {/* Words Search */}
-            <View style={styles.searchContainer}>
-              <Searchbar
-                placeholder="Search words in this list..."
-                onChangeText={handleSearch}
-                value={searchQuery}
-                style={[
-                  styles.searchBar,
-                  {
-                    backgroundColor: colors.surface,
-                    borderColor: colors.outline,
-                  },
-                ]}
-                elevation={0}
-                icon={() => (
-                  <MaterialCommunityIcons
-                    name="magnify"
-                    size={24}
-                    color={colors.onSurfaceVariant}
-                  />
-                )}
-                clearIcon={() =>
-                  searchQuery ? (
-                    <TouchableOpacity onPress={() => setSearchQuery("")}>
-                      <MaterialCommunityIcons
-                        name="close"
-                        size={24}
-                        color={colors.primary}
-                      />
-                    </TouchableOpacity>
-                  ) : null
-                }
-              />
-            </View>
-
-            {/* Words List */}
-            <View style={styles.wordsListContainer}>
-              <Text style={[styles.sectionTitle, { color: colors.onSurface }]}>
-                Words in This List
-              </Text>
-
-              {selectedList?.words
-                .filter((word) =>
-                  word.word.toLowerCase().includes(searchQuery.toLowerCase())
-                )
-                .map((word, index) => (
-                  <Card
-                    key={word.id || index}
-                    style={[
-                      styles.wordCard,
-                      {
-                        backgroundColor: colors.surface,
-                        borderLeftColor: colors.primary,
-                      },
-                    ]}
-                    elevation={2}
-                  >
-                    <View style={styles.wordCardWrapper}>
-                      <Card.Content style={styles.wordCardContent}>
-                        <View style={styles.wordHeader}>
-                          <View style={styles.wordTitleContainer}>
-                            <Text
-                              style={[
-                                styles.wordTerm,
-                                { color: colors.primary },
-                              ]}
-                            >
-                              {word.word}
-                            </Text>
-                            <View
-                              style={[
-                                styles.wordTypeBadge,
-                                { backgroundColor: colors.primary },
-                              ]}
-                            >
-                              <Text
-                                style={[
-                                  styles.wordType,
-                                  { color: colors.background },
-                                ]}
-                              >
-                                {word.partOfSpeech}
-                              </Text>
-                            </View>
-                          </View>
-                          <IconButton
-                            icon="volume-high"
-                            size={22}
-                            iconColor={colors.primary}
-                            onPress={() => pronounceWord(word.word)}
-                            style={[
-                              styles.pronounceButton,
-                              { backgroundColor: colors.surfaceVariant + "40" },
-                            ]}
-                          />
-                        </View>
-
-                        <View
-                          style={[
-                            styles.definitionContainer,
-                            { backgroundColor: colors.surfaceVariant + "15" },
-                          ]}
-                        >
-                          <Text
-                            style={[
-                              styles.wordDefinition,
-                              { color: colors.onSurface },
-                            ]}
-                          >
-                            {word.definition}
-                          </Text>
-                        </View>
-
-                        {word.examples.length > 0 && (
-                          <View
-                            style={[
-                              styles.examplesContainer,
-                              { backgroundColor: colors.surfaceVariant + "20" },
-                            ]}
-                          >
-                            <Text
-                              style={[
-                                styles.examplesTitle,
-                                { color: colors.onSurfaceVariant },
-                              ]}
-                            >
-                              Examples:
-                            </Text>
-                            {word.examples.map((example, index) => (
-                              <View key={index} style={styles.exampleItem}>
-                                <MaterialCommunityIcons
-                                  name="minus"
-                                  size={14}
-                                  color={colors.primary}
-                                  style={styles.exampleBullet}
-                                />
-                                <Text
-                                  style={[
-                                    styles.exampleText,
-                                    { color: colors.onSurfaceVariant },
-                                  ]}
-                                >
-                                  {example}
-                                </Text>
-                              </View>
-                            ))}
-                          </View>
-                        )}
-                      </Card.Content>
-                    </View>
-                  </Card>
-                ))}
-            </View>
-          </ScrollView>
-        </>
-      )}
-    </View>
+    <GameScreen title="Word list" back>
+      <FlatList
+        data={list.words.filter(({ word }) =>
+          word.toLowerCase().includes(wanted)
+        )}
+        keyExtractor={(word) => String(word.id)}
+        renderItem={({ item }) => <WordRow word={item} />}
+        contentContainerStyle={styles.list}
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <Txt variant="h1">{list.name}</Txt>
+            <Txt color={colors.textSecondary}>{list.description}</Txt>
+            <Txt variant="caption" color={colors.textSecondary}>
+              {listFacts(list, list.words.length)}
+            </Txt>
+            {!!list.imageUrl && (
+              <Image source={{ uri: list.imageUrl }} style={styles.image} />
+            )}
+            <GameButton
+              title={
+                list.inUsersBank ? "Remove from my lists" : "Add to my lists"
+              }
+              icon={list.inUsersBank ? "minus" : "plus"}
+              tone={list.inUsersBank ? "quiet" : "violet"}
+              loading={saving}
+              onPress={toggle}
+            />
+            <SearchBox
+              placeholder="Search this list"
+              value={search}
+              onChangeText={setSearch}
+            />
+          </View>
+        }
+        ListEmptyComponent={
+          <Txt center color={colors.textSecondary}>
+            No words found.
+          </Txt>
+        }
+      />
+    </GameScreen>
   );
 }
 
+const WordRow: React.FC<{ word: Word }> = ({ word }) => {
+  const { colors } = useAppTheme();
+  return (
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: colors.surface, borderColor: colors.border },
+      ]}
+    >
+      <View style={styles.top}>
+        <View style={styles.word}>
+          <Txt variant="h2">{word.word}</Txt>
+          <Txt variant="caption" color={colors.textSecondary}>
+            {word.partOfSpeech}
+          </Txt>
+        </View>
+        <IconButton
+          icon="volume-high"
+          mode="contained-tonal"
+          accessibilityLabel={`Hear ${word.word}`}
+          onPress={() => Speech.speak(word.word, { language: "en", rate: 0.8 })}
+        />
+      </View>
+      <Txt>{word.definition}</Txt>
+      {word.examples?.map((example) => (
+        <Txt key={example} color={colors.textSecondary}>
+          “{example}”
+        </Txt>
+      ))}
+    </View>
+  );
+};
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  headerContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    maxWidth: "70%",
-  },
-  headerText: {
-    fontSize: 18,
-    fontWeight: "bold",
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    padding: 16,
-  },
-  headerSection: {
-    marginBottom: 20,
-  },
-  titleRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginVertical: 20,
-  },
-  headerIcon: {
-    marginRight: 10,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    flex: 1,
-    marginBottom: 15,
-  },
-  detailsRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    marginBottom: 15,
-  },
-  chip: {
-    height: 30,
-  },
-  description: {
-    fontSize: 16,
-    lineHeight: 22,
-  },
-  imageContainer: {
-    width: "100%",
-    height: 180,
-    borderRadius: 8,
-    marginBottom: 20,
-  },
-  listImage: {
-    width: "100%",
-    height: "100%",
-  },
-  actionButtons: {
-    marginTop: 10,
-  },
-  actionButton: {
-    borderRadius: 8,
-  },
-  searchContainer: {
-    marginBottom: 20,
-  },
-  searchBar: {
+  list: { padding: space[5], gap: space[4] },
+  header: { gap: space[4] },
+  image: { height: 180, borderRadius: radius.lg },
+  card: {
+    gap: space[3],
+    padding: space[5],
+    borderRadius: radius.lg,
     borderWidth: 1,
-    borderRadius: 10,
   },
-  wordsListContainer: {
-    gap: 12,
-  },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: "bold",
-    marginBottom: 10,
-  },
-  wordCard: {
-    marginBottom: 16,
-    borderRadius: 12,
-    borderLeftWidth: 4,
-  },
-  wordCardWrapper: {
-    overflow: "hidden",
-    borderRadius: 12,
-  },
-  wordCardContent: {
-    paddingHorizontal: 18,
-    paddingVertical: 16,
-  },
-  wordHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  wordTitleContainer: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    flexWrap: "wrap",
-  },
-  wordTerm: {
-    fontSize: 20,
-    fontWeight: "bold",
-    marginRight: 12,
-  },
-  wordTypeBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 2,
-    borderRadius: 12,
-    alignSelf: "flex-start",
-  },
-  wordType: {
-    fontSize: 12,
-    fontWeight: "600",
-  },
-  pronounceButton: {
-    margin: 0,
-    borderRadius: 20,
-  },
-  definitionContainer: {
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 12,
-  },
-  wordDefinition: {
-    fontSize: 15,
-    lineHeight: 22,
-  },
-  wordExample: {
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  examplesContainer: {
-    marginTop: 12,
-    borderRadius: 8,
-    padding: 12,
-  },
-  examplesTitle: {
-    fontWeight: "600",
-    fontSize: 14,
-    marginBottom: 8,
-  },
-  exampleItem: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    marginBottom: 6,
-  },
-  exampleBullet: {
-    marginTop: 3,
-    marginRight: 8,
-  },
-  exampleText: {
-    fontSize: 14,
-    lineHeight: 20,
-    flex: 1,
-  },
+  top: { flexDirection: "row", alignItems: "center" },
+  word: { flex: 1 },
 });

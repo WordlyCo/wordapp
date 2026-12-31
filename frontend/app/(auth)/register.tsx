@@ -43,8 +43,8 @@ export default function RegisterScreen() {
 
   return (
     <AuthScreen
-      title="Create Account"
-      subtitle="Join Word App and start your learning journey"
+      title="Create your account"
+      subtitle="Learn words. Beat your friends."
       form={form}
     >
       <EmailField value={email} onChangeText={setEmail} />
@@ -53,6 +53,7 @@ export default function RegisterScreen() {
         label="Confirm Password"
         value={confirmPassword}
         onChangeText={setConfirmPassword}
+        onSubmitEditing={register}
         isNew
       />
       <Text variant="bodySmall">
@@ -60,7 +61,7 @@ export default function RegisterScreen() {
         number.
       </Text>
       <SubmitButton form={form} icon="account-plus" onPress={register}>
-        Create Account
+        Create account
       </SubmitButton>
       <View style={styles.row}>
         <Text variant="bodyMedium">Already have an account?</Text>
