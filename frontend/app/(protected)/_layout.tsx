@@ -1,5 +1,6 @@
 import { Stack } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { DemoBar } from "@/src/demo/DemoBar";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { View } from "react-native";
 import { useStore } from "@/src/stores/store";
@@ -27,6 +28,7 @@ export default function ProtectedLayout() {
         edges={["left", "right"]}
         style={{ backgroundColor: colors.surface }}
       />
+      <DemoBar />
       <Stack
         screenOptions={{
           headerShown: false,

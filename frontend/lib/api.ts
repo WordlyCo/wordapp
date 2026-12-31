@@ -1,3 +1,4 @@
+import { demo } from "@/src/demo";
 import { getAccessToken } from "./session";
 
 export const API_URL = process.env.EXPO_PUBLIC_API_URL;
@@ -7,6 +8,7 @@ export const authFetch = async (
   path: string,
   options: RequestInit = {}
 ): Promise<Response> => {
+  if (demo?.isOn()) return demo.fetch(path, options);
   const send = async (forceNewToken: boolean) => {
     const token = await getAccessToken(forceNewToken);
     if (!token) throw new Error("Please sign in again.");

@@ -6,6 +6,7 @@
  * phone's encrypted storage (Keychain on iPhone, Keystore on Android), or the
  * browser's storage on the web.
  */
+import { demo } from "@/src/demo";
 import { deleteSecret, readSecret, saveSecret } from "@/src/platform";
 import { create } from "zustand";
 import * as cognito from "./cognito";
@@ -35,6 +36,10 @@ let restoring: Promise<void> | null = null;
 export const restoreSession = () => (restoring ??= loadSavedSession());
 
 const loadSavedSession = async () => {
+  if (demo?.isOn()) {
+    useSession.setState({ status: "signedIn" });
+    return;
+  }
   try {
     refreshToken = await readSecret(STORAGE_KEY);
   } catch (error) {
@@ -52,7 +57,19 @@ export const signIn = async (email: string, password: string) => {
   useSession.setState({ status: "signedIn" });
 };
 
+/** Try the app with sample progress and no account. Website only. */
+export const startDemo = () => {
+  demo?.start();
+  useSession.setState({ status: "signedIn" });
+};
+
 export const clearSession = async () => {
+  if (demo?.isOn()) {
+    demo.stop();
+    useSession.setState({ status: "signedOut" });
+    // A saved session belongs to a real account in another tab. Keep it.
+    return;
+  }
   refreshToken = null;
   accessToken = null;
   refreshing = null;
