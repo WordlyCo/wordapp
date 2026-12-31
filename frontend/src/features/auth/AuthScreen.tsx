@@ -57,29 +57,32 @@ export const AuthScreen = ({ title, subtitle, form, children }: Props) => {
         style={styles.fill}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <ScrollView
-          contentContainerStyle={styles.content}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          bounces={false}
-        >
-          <View style={styles.header}>
-            <Text variant="headlineLarge" style={styles.title}>
-              {title}
-            </Text>
-            <Text variant="bodyMedium" style={styles.subtitle}>
-              {subtitle}
-            </Text>
-          </View>
-          <View style={styles.form}>{children}</View>
-        </ScrollView>
+        {/* Keeps messages above the keyboard, which would cover them. */}
+        <View style={styles.fill}>
+          <ScrollView
+            contentContainerStyle={styles.content}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            bounces={false}
+          >
+            <View style={styles.header}>
+              <Text variant="headlineLarge" style={styles.title}>
+                {title}
+              </Text>
+              <Text variant="bodyMedium" style={styles.subtitle}>
+                {subtitle}
+              </Text>
+            </View>
+            <View style={styles.form}>{children}</View>
+          </ScrollView>
+          <CustomSnackbar
+            visible={Boolean(form.message)}
+            message={form.message?.text ?? ""}
+            type={form.message?.type}
+            onDismiss={() => form.setMessage(null)}
+          />
+        </View>
       </KeyboardAvoidingView>
-      <CustomSnackbar
-        visible={Boolean(form.message)}
-        message={form.message?.text ?? ""}
-        type={form.message?.type}
-        onDismiss={() => form.setMessage(null)}
-      />
     </SafeAreaView>
   );
 };
