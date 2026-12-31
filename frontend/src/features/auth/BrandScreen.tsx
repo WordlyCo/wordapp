@@ -1,10 +1,10 @@
-import { Mascot } from "@/src/components/Mascot";
 import { Txt } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { gradients, palette, radius, space } from "@/src/theme";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect } from "react";
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -64,7 +64,11 @@ export const BrandScreen: React.FC<BrandScreenProps> = ({
             <Animated.View
               style={[styles.tile, big && styles.bigTile, floatStyle]}
             >
-              <Mascot mood="happy" size={big ? 92 : 48} />
+              <Image
+                source={require("@/assets/images/icon.png")}
+                accessibilityIgnoresInvertColors
+                style={[styles.icon, big && styles.bigIcon]}
+              />
             </Animated.View>
             <Txt
               variant={big ? "display" : "h1"}
@@ -114,9 +118,7 @@ const styles = StyleSheet.create({
     width: 84,
     height: 84,
     borderRadius: radius.lg,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: palette.white,
+    backgroundColor: palette.violet,
     shadowColor: palette.ink,
     shadowOpacity: 0.3,
     shadowRadius: 16,
@@ -129,6 +131,8 @@ const styles = StyleSheet.create({
     borderRadius: 36,
     marginBottom: space[5],
   },
+  icon: { width: 84, height: 84, borderRadius: radius.lg },
+  bigIcon: { width: 156, height: 156, borderRadius: 36 },
   sheet: {
     gap: space[5],
     padding: space[6],
