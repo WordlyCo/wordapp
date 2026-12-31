@@ -1,4 +1,5 @@
-from pydantic import EmailStr, BaseModel, ConfigDict
+import pytz
+from pydantic import EmailStr, BaseModel, ConfigDict, Field, field_validator
 from typing import Optional
 from datetime import datetime
 from .base import BaseEntity, CamelModel
@@ -63,18 +64,26 @@ class UserPreferences(BaseEntity):
 
 
 class UserPreferencesUpdate(CamelModel):
-    daily_word_goal: Optional[int] = None
-    daily_practice_time_goal: Optional[int] = None
-    difficulty_level: Optional[str] = None
+    daily_word_goal: Optional[int] = Field(None, ge=1, le=1000)
+    daily_practice_time_goal: Optional[int] = Field(None, ge=1, le=1440)
+    difficulty_level: Optional[str] = Field(None, max_length=20)
     notifications_enabled: Optional[bool] = None
     time_zone: Optional[str] = None
-    theme: Optional[str] = None
-    profile_background_color: Optional[str] = None
+    theme: Optional[str] = Field(None, max_length=20)
+    profile_background_color: Optional[str] = Field(None, max_length=20)
+
+    @field_validator("time_zone")
+    @classmethod
+    def known_time_zone(cls, value: Optional[str]) -> Optional[str]:
+        # Streaks are worked out in this time zone, so a bad one breaks them.
+        if value is not None and value not in pytz.all_timezones_set:
+            raise ValueError("Unknown time zone")
+        return value
 
 
 class User(BaseEntity):
     id: int
-    clerk_id: str
+    auth_id: str
     username: str
     email: EmailStr
     first_name: Optional[str] = None
@@ -89,7 +98,7 @@ class User(BaseEntity):
 class UserCreate(BaseModel):
     email: EmailStr
     username: str
-    clerk_id: str
+    auth_id: str
     first_name: Optional[str] = None
     last_name: Optional[str] = None
     profile_picture_url: Optional[str] = None
@@ -101,7 +110,7 @@ class UserCreate(BaseModel):
 class UserRegister(CamelModel):
     username: str
     email: EmailStr
-    clerk_id: str
+    auth_id: str
     first_name: Optional[str] = None
     last_name: Optional[str] = None
 
@@ -117,13 +126,13 @@ class UserLoginResponse(CamelModel):
     user: User
 
 
-class UserUpdate(CamelModel):
-    username: Optional[str] = None
-    email: Optional[EmailStr] = None
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
-    profile_picture_url: Optional[str] = None
-    bio: Optional[str] = None
+class ProfileUpdate(CamelModel):
+    """What users may change about themselves."""
+
+    # Usernames are public, so this also keeps email addresses out of them.
+    username: Optional[str] = Field(None, pattern=r"^[A-Za-z0-9_.-]{3,30}$")
+    first_name: Optional[str] = Field(None, max_length=50)
+    last_name: Optional[str] = Field(None, max_length=50)
     preferences: Optional[UserPreferencesUpdate] = None
 
 

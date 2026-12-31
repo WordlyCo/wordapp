@@ -27,9 +27,14 @@ uvicorn app.main:app --reload
 pip install -r requirements-dev.txt
 python -m pytest
 ```
+The database tests are skipped unless you point them at an empty database whose name ends in `_test`. They erase it:
+```bash
+docker exec database createdb -U postgres wordapp_test
+TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/wordapp_test python -m pytest
+```
 ### Who can call what
-- The app signs in with Clerk. The API checks each token against the keys at `CLERK_ISSUER`.
-- Clerk webhooks must be signed. Put the signing secret of each Clerk webhook endpoint in `CLERK_WEBHOOK_SECRET`, separated by commas.
+- The app signs in with Amazon Cognito and sends the access token. The API checks it against the public keys of `COGNITO_USER_POOL_ID`, and that it was issued to `COGNITO_CLIENT_ID`.
+- A user's database record is created on their first request, from their verified Cognito email.
 - Adding or changing words, lists and quizzes needs the `ADMIN_API_KEY` value in an `X-Admin-Key` header.
 - The AI sentence checker is off unless `OPENAI_API_KEY` is set.
 

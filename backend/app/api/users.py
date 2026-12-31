@@ -1,6 +1,6 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import List, Optional
-from app.middleware.auth import get_current_user
+from app.middleware.auth import get_access_token, get_current_user
 from app.models.list import WordList
 from app.models.user import (
     User,
@@ -15,18 +15,22 @@ from app.models.user import (
     UserListUpdate,
     UserListsQueryParams,
     TopFiveUsers,
+    ProfileUpdate,
 )
 from app.models.word import Word
 from app.models.base import Response, PaginatedPayload
+from app.services import cognito
 from app.services.users import (
     get_user_service,
     UserService,
     UserNotFoundError,
+    UsernameTakenError,
 )
 from app.api.errors import (
     USER_NOT_FOUND,
     SERVER_ERROR,
     DUPLICATE_INSERTION,
+    USERNAME_TAKEN,
 )
 
 
@@ -54,6 +58,41 @@ async def get_signed_in_user(
             message="An unexpected error occurred",
             error_code=SERVER_ERROR,
         )
+
+
+@router.patch("/me")
+async def update_signed_in_user(
+    update: ProfileUpdate,
+    current_user: User = Depends(get_current_user),
+    user_service: UserService = Depends(get_user_service),
+) -> Response[User]:
+    try:
+        user = await user_service.update_profile(current_user.id, update)
+        return Response(success=True, message="Profile updated", payload=user)
+    except UsernameTakenError as e:
+        return Response(success=False, message=str(e), error_code=USERNAME_TAKEN)
+
+
+@router.delete("/me")
+async def delete_signed_in_user(
+    current_user: User = Depends(get_current_user),
+    token: str = Depends(get_access_token),
+    user_service: UserService = Depends(get_user_service),
+) -> Response[None]:
+    """Delete the account for good: our data first, then the login.
+
+    In this order a failure half-way can be retried, because the user can still
+    sign in. The other way round, their data would be stuck here.
+    """
+    await user_service.delete_user(current_user.id)
+    try:
+        await cognito.delete_account(token)
+    except (cognito.CognitoRejectedError, cognito.CognitoUnavailableError) as e:
+        print(f"Could not delete the login of user {current_user.id}: {e}")
+        raise HTTPException(
+            status_code=503, detail="Could not finish deleting the account. Try again."
+        )
+    return Response(success=True, message="Account deleted")
 
 
 @router.post("/lists")

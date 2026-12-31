@@ -286,21 +286,28 @@ class ListService:
         offset = (page - 1) * per_page
 
         items_query = """
-            SELECT id, name, description, difficulty_level, icon_name, created_at, updated_at 
-            FROM lists 
-            ORDER BY name ASC
+            SELECT l.id, l.name, l.description, l.difficulty_level, l.icon_name,
+                   l.created_at, l.updated_at
+            FROM lists l
+            JOIN list_categories lc ON lc.list_id = l.id
+            WHERE lc.category_id = $1
+            ORDER BY l.name ASC, l.id ASC
             LIMIT $2 OFFSET $3
         """
 
-        count_query = "SELECT COUNT(*) FROM lists"
+        count_query = "SELECT COUNT(*) FROM list_categories WHERE category_id = $1"
 
         try:
             async with self.pool.acquire() as conn:
-                total_items_record = await conn.fetchrow(count_query)
+                total_items_record = await conn.fetchrow(
+                    count_query, category_id
+                )
                 total_items = total_items_record["count"] if total_items_record else 0
 
                 if total_items > 0:
-                    list_records = await conn.fetch(items_query, per_page, offset)
+                    list_records = await conn.fetch(
+                        items_query, category_id, per_page, offset
+                    )
                     items = [WordListBrief(**record) for record in list_records]
                 else:
                     items = []

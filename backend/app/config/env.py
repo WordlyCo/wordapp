@@ -7,11 +7,10 @@ class Env(BaseSettings):
     database_url: Optional[str] = Field(default=None, env="DATABASE_URL")
     env: str = Field(default="development", env="ENV")
     openai_api_key: str = Field(default="", env="OPENAI_API_KEY")
-    clerk_webhook_secret: Optional[str] = Field(
-        default=None, env="CLERK_WEBHOOK_SECRET"
+    cognito_user_pool_id: Optional[str] = Field(
+        default=None, env="COGNITO_USER_POOL_ID"
     )
-    clerk_jwks_url: Optional[str] = Field(default=None, env="CLERK_JWKS_URL")
-    clerk_issuer: Optional[str] = Field(default=None, env="CLERK_ISSUER")
+    cognito_client_id: str = Field(default="", env="COGNITO_CLIENT_ID")
     admin_api_key: Optional[str] = Field(default=None, env="ADMIN_API_KEY")
     allowed_hosts: str = Field(default="", env="ALLOWED_HOSTS")
     allowed_origins: str = Field(default="", env="ALLOWED_ORIGINS")
@@ -27,20 +26,19 @@ class Env(BaseSettings):
     def is_production(self) -> bool:
         return self.env.lower() == "production"
 
-    def get_clerk_jwks_url(self) -> Optional[str]:
-        if self.clerk_jwks_url:
-            return self.clerk_jwks_url
-        if self.clerk_issuer:
-            return f"{self.clerk_issuer.rstrip('/')}/.well-known/jwks.json"
-        return None
+    def get_cognito_issuer(self) -> Optional[str]:
+        """Pool IDs start with their region, e.g. us-east-1_AbCdEf123."""
+        if not self.cognito_user_pool_id:
+            return None
+        region = self.cognito_user_pool_id.split("_")[0]
+        return f"https://cognito-idp.{region}.amazonaws.com/{self.cognito_user_pool_id}"
 
-    def get_clerk_webhook_secrets(self) -> list[str]:
-        """Clerk gives each webhook endpoint its own secret, so allow several."""
-        return [
-            secret.strip()
-            for secret in (self.clerk_webhook_secret or "").split(",")
-            if secret.strip()
-        ]
+    def get_cognito_jwks_url(self) -> Optional[str]:
+        issuer = self.get_cognito_issuer()
+        return f"{issuer}/.well-known/jwks.json" if issuer else None
+
+    def get_cognito_client_ids(self) -> list[str]:
+        return [c.strip() for c in self.cognito_client_id.split(",") if c.strip()]
 
     def get_allowed_hosts(self) -> list[str]:
         return [host.strip() for host in self.allowed_hosts.split(",") if host.strip()]

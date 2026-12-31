@@ -60,7 +60,7 @@ def run_app(code, **settings):
     """Load the app in a fresh process, since these settings are read at startup."""
     return subprocess.run(
         [sys.executable, "-c", code],
-        env={**os.environ, "OPENAI_API_KEY": "", "CLERK_ISSUER": "", **settings},
+        env={**os.environ, "OPENAI_API_KEY": "", "COGNITO_CLIENT_ID": "", **settings},
         capture_output=True,
         text=True,
     )
@@ -80,8 +80,13 @@ def test_sentence_checker_is_off_without_a_key_and_needs_login_with_one(key, sta
     assert result.stdout.strip() == status, result.stderr
 
 
-def test_production_refuses_to_start_without_an_issuer():
-    result = run_app("import app.main", ENV="production")
-    assert "CLERK_ISSUER must be set in production" in result.stderr
-    result = run_app("import app.main", ENV="production", CLERK_ISSUER="https://c.test")
+def test_production_refuses_to_start_without_cognito_settings():
+    result = run_app("import app.main", ENV="production", COGNITO_USER_POOL_ID="r_1")
+    assert "COGNITO_CLIENT_ID must be set in production" in result.stderr
+    result = run_app(
+        "import app.main",
+        ENV="production",
+        COGNITO_USER_POOL_ID="r_1",
+        COGNITO_CLIENT_ID="app",
+    )
     assert result.returncode == 0, result.stderr

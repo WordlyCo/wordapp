@@ -2,7 +2,7 @@ import asyncpg
 from app.models.base import PaginatedPayload, PageInfo
 from app.models.user import (
     UserCreate,
-    UserUpdate,
+    ProfileUpdate,
     WordProgressUpdate,
     WordProgress,
     UserStats,
@@ -33,6 +33,10 @@ class UserAlreadyExistsError(Exception):
     pass
 
 
+class UsernameTakenError(Exception):
+    pass
+
+
 class UserService:
     def __init__(self, pool: asyncpg.Pool, list_service: ListService):
         self.pool = pool
@@ -60,7 +64,7 @@ class UserService:
                 id=user_record["id"],
                 username=user_record["username"],
                 email=user_record["email"],
-                clerk_id=user_record["clerk_id"],
+                auth_id=user_record["auth_id"],
                 first_name=user_record["first_name"],
                 last_name=user_record["last_name"],
                 created_at=user_record["created_at"],
@@ -93,17 +97,17 @@ class UserService:
                 raise e
             raise Exception(f"Error fetching user by ID: {str(e)}")
 
-    async def get_user_by_clerk_id(self, clerk_id: str) -> User:
-        query = "SELECT * FROM users WHERE clerk_id = $1"
+    async def get_user_by_auth_id(self, auth_id: str) -> User:
+        query = "SELECT * FROM users WHERE auth_id = $1"
         try:
-            user_record = await self.pool.fetchrow(query, clerk_id)
+            user_record = await self.pool.fetchrow(query, auth_id)
             if user_record is None:
-                raise UserNotFoundError(f"User with Clerk ID {clerk_id} not found")
+                raise UserNotFoundError(f"User with auth ID {auth_id} not found")
             return User(
                 id=user_record["id"],
                 username=user_record["username"],
                 email=user_record["email"],
-                clerk_id=user_record["clerk_id"],
+                auth_id=user_record["auth_id"],
                 first_name=user_record["first_name"],
                 last_name=user_record["last_name"],
                 profile_picture_url=user_record["profile_picture_url"],
@@ -114,13 +118,13 @@ class UserService:
         except Exception as e:
             if isinstance(e, UserNotFoundError):
                 raise e
-            raise Exception(f"Error fetching user by Clerk ID: {str(e)}")
+            raise Exception(f"Error fetching user by auth ID: {str(e)}")
 
     async def create_user(self, user: UserCreate) -> User:
         query = """
-            INSERT INTO users (email, username, clerk_id, first_name, last_name) 
+            INSERT INTO users (email, username, auth_id, first_name, last_name) 
             VALUES ($1, $2, $3, $4, $5) 
-            RETURNING id, email, username, clerk_id, first_name, last_name, created_at, updated_at
+            RETURNING id, email, username, auth_id, first_name, last_name, created_at, updated_at
         """
         try:
             async with self.pool.acquire() as conn:
@@ -129,7 +133,7 @@ class UserService:
                         query,
                         user.email,
                         user.username,
-                        user.clerk_id,
+                        user.auth_id,
                         user.first_name,
                         user.last_name,
                     )
@@ -167,144 +171,34 @@ class UserService:
         except Exception as e:
             raise Exception(f"Error creating user: {str(e)}")
 
-    async def update_user_by_clerk_id(
-        self, clerk_id: str, user_update_data: UserUpdate
-    ) -> User:
-        update_fields = user_update_data.model_dump(exclude_unset=True)
-
-        if not update_fields:
-            return await self.get_user_by_clerk_id(clerk_id)
-
-        params = []
-        set_clauses = []
-        param_index = 1
-
-        for field, value in update_fields.items():
-            if field in [
-                "email",
-                "username",
-                "first_name",
-                "last_name",
-                "profile_picture_url",
-                "bio",
-            ]:
-                set_clauses.append(f"{field} = ${param_index}")
-                params.append(value)
-                param_index += 1
-
-        params.append(clerk_id)
-
-        query = f"""
-            UPDATE users
-            SET {', '.join(set_clauses)}, updated_at = CURRENT_TIMESTAMP
-            WHERE clerk_id = ${param_index}
-            RETURNING id, clerk_id, email, username, first_name, last_name, profile_picture_url, bio, created_at, updated_at
-        """
-
+    async def update_profile(self, user_id: int, update: ProfileUpdate) -> User:
+        changes = update.model_dump(exclude_none=True)
+        preferences = changes.pop("preferences", {})
         try:
-            user_record = await self.pool.fetchrow(query, *params)
-            if user_record is None:
-                raise UserNotFoundError(
-                    f"User with Clerk ID {clerk_id} not found for update"
-                )
-
-            if "preferences" in update_fields and update_fields["preferences"]:
-                current_prefs_query = """
-                    SELECT * FROM user_preferences 
-                    WHERE user_id = (SELECT id FROM users WHERE clerk_id = $1)
-                """
-                current_prefs = await self.pool.fetchrow(current_prefs_query, clerk_id)
-                if current_prefs is None:
-                    raise UserNotFoundError(
-                        f"User preferences not found for Clerk ID {clerk_id}"
-                    )
-
-                preference_mapping = {
-                    "daily_word_goal": "daily_word_goal",
-                    "daily_practice_time_goal": "daily_practice_time_goal",
-                    "notifications_enabled": "notifications_enabled",
-                    "theme": "theme",
-                    "time_zone": "time_zone",
-                    "difficulty_level": "difficulty_level",
-                    "profile_background_color": "profile_background_color",
-                }
-
-                updated_preferences = dict(current_prefs)
-
-                clerk_preferences = update_fields["preferences"]
-
-                for clerk_field, db_field in preference_mapping.items():
-                    if (
-                        clerk_field in clerk_preferences
-                        and clerk_preferences[clerk_field] is not None
+            async with self.pool.acquire() as conn:
+                async with conn.transaction():
+                    for table, id_column, values in (
+                        ("users", "id", changes),
+                        ("user_preferences", "user_id", preferences),
                     ):
-                        updated_preferences[db_field] = clerk_preferences[clerk_field]
-
-                preferences_params = []
-                preferences_set_clauses = []
-                pref_param_index = 1
-
-                for field, value in updated_preferences.items():
-                    if field in [
-                        "theme",
-                        "difficulty_level",
-                        "daily_word_goal",
-                        "daily_practice_time_goal",
-                        "notifications_enabled",
-                        "time_zone",
-                        "profile_background_color",
-                    ]:
-                        preferences_set_clauses.append(f"{field} = ${pref_param_index}")
-                        preferences_params.append(value)
-                        pref_param_index += 1
-
-                preferences_params.append(clerk_id)
-                preferences_query = f"""
-                    UPDATE user_preferences
-                    SET {', '.join(preferences_set_clauses)}, updated_at = CURRENT_TIMESTAMP
-                    WHERE user_id = (SELECT id FROM users WHERE clerk_id = ${pref_param_index})
-                    RETURNING 
-                        user_id, 
-                        theme, 
-                        difficulty_level, 
-                        daily_word_goal, 
-                        daily_practice_time_goal, 
-                        notifications_enabled, 
-                        time_zone, 
-                        created_at, 
-                        updated_at,
-                        profile_background_color
-                """
-                preferences_record = await self.pool.fetchrow(
-                    preferences_query, *preferences_params
-                )
-                if preferences_record is None:
-                    raise UserNotFoundError(
-                        f"User preferences with Clerk ID {clerk_id} not found for update"
-                    )
-                return User(
-                    **user_record, preferences=UserPreferences(**preferences_record)
-                )
-
-            return User(**user_record)
-
-        except asyncpg.UniqueViolationError as e:
-            if "users_email_key" in str(e):
-                raise UserAlreadyExistsError(
-                    f"Cannot update: email '{user_update_data.email}' already exists for another user."
-                )
-            elif "users_username_key" in str(e):
-                raise UserAlreadyExistsError(
-                    f"Cannot update: username '{user_update_data.username}' already exists for another user."
-                )
-            else:
-                raise UserAlreadyExistsError(
-                    f"Update failed due to unique constraint: {e}"
-                )
-        except Exception as e:
-            if isinstance(e, UserNotFoundError):
-                raise e
-            raise Exception(f"Error updating user with Clerk ID {clerk_id}: {str(e)}")
+                        if not values:
+                            continue
+                        # Column names come from the model's fields, never input.
+                        columns = ", ".join(
+                            f"{column} = ${i}" for i, column in enumerate(values, 2)
+                        )
+                        await conn.execute(
+                            f"""
+                            UPDATE {table}
+                            SET {columns}, updated_at = CURRENT_TIMESTAMP
+                            WHERE {id_column} = $1
+                            """,
+                            user_id,
+                            *values.values(),
+                        )
+        except asyncpg.UniqueViolationError:
+            raise UsernameTakenError("That username is taken")
+        return await self.get_user_by_id(user_id)
 
     async def delete_user(self, user_id: int) -> bool:
         query = "DELETE FROM users WHERE id = $1"
@@ -319,14 +213,6 @@ class UserService:
             if isinstance(e, UserNotFoundError):
                 raise e
             raise Exception(f"Error deleting user with ID {user_id}: {str(e)}")
-
-    async def delete_user_by_clerk_id(self, clerk_id: str) -> bool:
-        query = "DELETE FROM users WHERE clerk_id = $1"
-        try:
-            result = await self.pool.execute(query, clerk_id)
-            return result == "DELETE 1"
-        except Exception as e:
-            raise Exception(f"Error deleting user with Clerk ID {clerk_id}: {str(e)}")
 
     async def create_user_list(self, user_id: int, list_id: int) -> UserList:
         query = """
@@ -350,6 +236,8 @@ class UserService:
                 updated_at
             )
             VALUES ($1, $2, $3, $4, $5, $6, $7, CURRENT_TIMESTAMP - INTERVAL '30 days', CURRENT_TIMESTAMP - INTERVAL '30 days')
+            -- Lists can share words: keep the progress already made on them.
+            ON CONFLICT (user_id, word_id) DO NOTHING
         """
 
         check_stats_query = """
@@ -388,13 +276,24 @@ class UserService:
             DELETE FROM user_lists
             WHERE user_id = $1 AND list_id = $2
         """
-        word_progress_query = """   
+        # Keep progress on words that the user still has in another list.
+        word_progress_query = """
             DELETE FROM word_progress
             WHERE user_id = $1
+              AND word_id IN (SELECT word_id FROM list_words WHERE list_id = $2)
+              AND word_id NOT IN (
+                  SELECT lw.word_id
+                  FROM list_words lw
+                  JOIN user_lists ul ON ul.list_id = lw.list_id
+                  WHERE ul.user_id = $1
+              )
         """
         try:
-            await self.pool.execute(query, user_id, list_id)
-            await self.pool.execute(word_progress_query, user_id)
+            async with self.pool.acquire() as conn:
+                async with conn.transaction():
+                    result = await conn.execute(query, user_id, list_id)
+                    if result != "DELETE 0":
+                        await conn.execute(word_progress_query, user_id, list_id)
             return True
         except Exception as e:
             raise Exception(f"Error removing list from user lists: {str(e)}")

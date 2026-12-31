@@ -1,4 +1,4 @@
-"""Verification of Clerk session tokens against Clerk's published signing keys."""
+"""Verification of Cognito access tokens against the user pool's published signing keys."""
 
 import asyncio
 import time
@@ -11,7 +11,7 @@ from app.config.env import env
 
 KEY_CACHE_SECONDS = 3600
 # Minimum gap between key downloads, so that tokens with made-up key IDs (or a
-# Clerk outage) can't make us call Clerk once per request.
+# Cognito outage) can't make us call Cognito once per request.
 REFRESH_COOLDOWN_SECONDS = 30
 CLOCK_SKEW_SECONDS = 10
 
@@ -21,10 +21,10 @@ class InvalidTokenError(Exception):
 
 
 class KeysUnavailableError(Exception):
-    """Clerk's signing keys can't be loaded, so no token can be judged."""
+    """Cognito's signing keys can't be loaded, so no token can be judged."""
 
 
-class ClerkKeys:
+class CognitoKeys:
     def __init__(self) -> None:
         self._keys: Dict[str, Any] = {}
         self._fetched_at: Optional[float] = None
@@ -32,9 +32,9 @@ class ClerkKeys:
         self._lock = asyncio.Lock()
 
     async def _download(self) -> Dict[str, Any]:
-        url = env.get_clerk_jwks_url()
+        url = env.get_cognito_jwks_url()
         if not url:
-            raise KeysUnavailableError("CLERK_ISSUER is not configured")
+            raise KeysUnavailableError("COGNITO_USER_POOL_ID is not configured")
         async with httpx.AsyncClient(timeout=5) as client:
             response = await client.get(url)
             response.raise_for_status()
@@ -51,8 +51,8 @@ class ClerkKeys:
         try:
             key_set = jwt.PyJWKSet.from_dict(await self._download())
         except (httpx.HTTPError, ValueError, AttributeError, jwt.PyJWTError) as e:
-            # Keep using the keys we already have if Clerk is briefly down.
-            print(f"Could not load Clerk signing keys: {e!r}")
+            # Keep using the keys we already have if Cognito is briefly down.
+            print(f"Could not load Cognito signing keys: {e!r}")
             return
         self._keys = {k.key_id: k.key for k in key_set.keys if k.key_id}
         self._fetched_at = time.monotonic()
@@ -69,31 +69,42 @@ class ClerkKeys:
         if key_id in self._keys:
             return self._keys[key_id]
         if not self._keys:
-            raise KeysUnavailableError("No Clerk signing keys loaded")
+            raise KeysUnavailableError("No Cognito signing keys loaded")
         raise InvalidTokenError("Unknown signing key")
 
 
-clerk_keys = ClerkKeys()
+cognito_keys = CognitoKeys()
 
 
-async def verify_session_token(token: str) -> str:
-    """Return the Clerk user ID of a valid session token, or raise."""
-    if not env.clerk_issuer:
-        raise KeysUnavailableError("CLERK_ISSUER is not configured")
+async def verify_access_token(token: str) -> str:
+    """Return the Cognito user ID (sub) of a valid access token, or raise."""
+    issuer = env.get_cognito_issuer()
+    client_ids = env.get_cognito_client_ids()
+    if not issuer or not client_ids:
+        raise KeysUnavailableError(
+            "COGNITO_USER_POOL_ID and COGNITO_CLIENT_ID must be configured"
+        )
     try:
         key_id = jwt.get_unverified_header(token).get("kid")
         if not key_id:
             raise InvalidTokenError("Token has no key ID")
         payload = jwt.decode(
             token,
-            await clerk_keys.get(key_id),
+            await cognito_keys.get(key_id),
             algorithms=["RS256"],
-            issuer=env.clerk_issuer.rstrip("/"),
+            issuer=issuer,
             leeway=CLOCK_SKEW_SECONDS,
+            # Access tokens name their app in client_id, checked below, not aud.
             options={"require": ["exp", "iat", "iss", "sub"], "verify_aud": False},
         )
     except jwt.PyJWTError as e:
         raise InvalidTokenError(str(e))
+    # An ID token is signed by the same keys but is meant for the app to read,
+    # not as a pass to the API.
+    if payload.get("token_use") != "access":
+        raise InvalidTokenError("Not an access token")
+    if payload.get("client_id") not in client_ids:
+        raise InvalidTokenError("Token was issued to another app")
     if not payload["sub"]:
         raise InvalidTokenError("Token has no user ID")
     return payload["sub"]

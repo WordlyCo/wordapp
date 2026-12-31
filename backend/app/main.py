@@ -45,8 +45,10 @@ class HTTPSRedirectMiddleware(BaseHTTPMiddleware):
 
 
 if env.is_production():
-    if not env.clerk_issuer:
-        raise RuntimeError("CLERK_ISSUER must be set in production")
+    if not (env.cognito_user_pool_id and env.get_cognito_client_ids()):
+        raise RuntimeError(
+            "COGNITO_USER_POOL_ID and COGNITO_CLIENT_ID must be set in production"
+        )
     app.add_middleware(HTTPSRedirectMiddleware)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts)
 

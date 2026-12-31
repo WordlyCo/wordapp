@@ -4,9 +4,10 @@ import time
 import jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
 
-ISSUER = "https://clerk.test"
+POOL_ID = "us-east-1_TestPool"
+ISSUER = f"https://cognito-idp.us-east-1.amazonaws.com/{POOL_ID}"
+CLIENT_ID = "app-client-1"
 SIGNING_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-WEBHOOK_SECRET = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw"
 ADMIN_KEY = "test-admin-key"
 
 
@@ -16,12 +17,23 @@ def public_jwk(private_key, key_id):
 
 
 def make_token(key=SIGNING_KEY, key_id="key-1", algorithm="RS256", **changes):
-    """A valid Clerk-like token; pass claim=None to drop a claim."""
+    """A valid Cognito-like access token; pass claim=None to drop a claim."""
     now = int(time.time())
-    claims = {"sub": "user_1", "iss": ISSUER, "iat": now, "nbf": now, "exp": now + 60}
+    claims = {
+        "sub": "user_1",
+        "iss": ISSUER,
+        "client_id": CLIENT_ID,
+        "token_use": "access",
+        "iat": now,
+        "exp": now + 60,
+    }
     claims = {k: v for k, v in {**claims, **changes}.items() if v is not None}
     return jwt.encode(claims, key, algorithm=algorithm, headers={"kid": key_id})
 
 
 def bearer(token):
     return {"Authorization": f"Bearer {token}"}
+
+
+def signed_in(user):
+    return bearer(make_token(sub=user))
