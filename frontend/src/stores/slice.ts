@@ -1,5 +1,5 @@
 import { HAS_ONBOARDED_KEY } from "@/constants";
-import { authFetch } from "@/lib/api";
+import { authFetch, callApi } from "@/lib/api";
 import { clearSession, signOut } from "@/lib/session";
 import { Heist } from "@/src/types/heist";
 import { WordList, WordListCategory } from "@/src/types/lists";
@@ -31,8 +31,6 @@ export type ProfileChanges = {
   bio?: string;
   preferences?: Partial<UserPreferences>;
 };
-
-const CONNECTION_PROBLEM = "Couldn't connect. Please try again.";
 
 /** Everything that belongs to one person, and must go when they sign out. */
 const signedOutState = {
@@ -152,37 +150,22 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
     heist: null,
     heistError: null,
     fetchHeist: async () => {
-      try {
-        const response = await authFetch("/heist/today");
-        const data = await response.json();
-        if (data.success) {
-          set({ heist: data.payload, heistError: null });
-        } else {
-          set({ heistError: data.message ?? CONNECTION_PROBLEM });
-        }
-      } catch {
-        set({ heistError: CONNECTION_PROBLEM });
-      }
+      const { data, error } = await callApi<Heist>("/heist/today");
+      set(data ? { heist: data, heistError: null } : { heistError: error });
     },
     guessHeist: async (guess) => {
-      const heist = get().heist;
-      if (!heist) return CONNECTION_PROBLEM;
-      try {
-        const response = await authFetch("/heist/guess", {
-          method: "POST",
-          body: JSON.stringify({ day: heist.day, guess }),
-        });
-        const data = await response.json();
-        if (data.success) {
-          set({ heist: data.payload });
-          return null;
-        }
+      const day = get().heist?.day;
+      const { data, error } = await callApi<Heist>("/heist/guess", "POST", {
+        day,
+        guess,
+      });
+      if (data) {
+        set({ heist: data });
+      } else {
         // The day may have changed, or this round ended on another phone.
         await get().fetchHeist();
-        return data.message ?? CONNECTION_PROBLEM;
-      } catch {
-        return CONNECTION_PROBLEM;
       }
+      return error;
     },
 
     // USER

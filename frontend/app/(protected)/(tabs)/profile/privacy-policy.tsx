@@ -28,13 +28,19 @@ const PrivacyPolicyScreen = () => {
       style={[styles.container, { backgroundColor: colors.background }]}
     >
       <View style={styles.content}>
-        <Text style={styles.section}>Last updated: [04.17.2025]</Text>
+        <Text style={styles.section}>Last updated: December 2026</Text>
         <Text style={styles.paragraph}>
           WordApp collects only what’s needed to run and improve your learning
           experience—your email for account sign‑in and your quiz activity (word
-          lists, streaks & diamonds). We never sell or share your personal data.
-          You can delete your account at any time from settings and all your
+          lists, streaks & diamonds). We never sell your personal data. You can delete your account at any time from settings and all your
           data will be permanently removed.
+        </Text>
+        <Text style={styles.paragraph}>
+          Your username, photo and learning totals appear on the leaderboard.
+          Friends also see the fake definitions and duel sentences you write.
+          Sentences from Sentence Duel are sent to OpenAI to be scored, without
+          your name, username or email. Please don’t put personal details in
+          them.
         </Text>
         <Text style={styles.paragraph}>
           Questions? Reach us at privacy@wordapp.app.

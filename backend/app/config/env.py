@@ -14,6 +14,9 @@ class Env(BaseSettings):
     photos_bucket: Optional[str] = None
     env: str = Field(default="development", env="ENV")
     openai_api_key: str = Field(default="", env="OPENAI_API_KEY")
+    openai_model: str = "gpt-6-luna"
+    # Sentences one player can have scored each day, to cap the OpenAI bill.
+    daily_sentence_limit: int = 10
     cognito_user_pool_id: Optional[str] = Field(
         default=None, env="COGNITO_USER_POOL_ID"
     )

@@ -1,3 +1,4 @@
+import { GameScreen, Loading } from "@/src/components/GameScreen";
 import { Mascot, MascotMood } from "@/src/components/Mascot";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { ClueCard } from "@/src/features/heist/components/ClueCard";
@@ -6,21 +7,8 @@ import { Heist } from "@/src/types/heist";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  View,
-} from "react-native";
-import {
-  ActivityIndicator,
-  Button,
-  IconButton,
-  Text,
-  TextInput,
-} from "react-native-paper";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { Button, Text, TextInput } from "react-native-paper";
 
 const timeUntil = (date: string) => {
   const minutes = Math.max(
@@ -91,40 +79,11 @@ export default function HeistScreen() {
     reaction.cue === 0 && heist?.solved ? "happy" : reaction.mood;
 
   return (
-    <SafeAreaView
-      edges={["top", "bottom"]}
-      style={[styles.screen, { backgroundColor: colors.background }]}
-    >
-      <View style={styles.header}>
-        <IconButton
-          icon="arrow-left"
-          accessibilityLabel="Back"
-          onPress={() => router.back()}
-        />
-        <Text style={[styles.title, { color: colors.onBackground }]}>
-          Word Heist
-        </Text>
-        <View style={styles.headerSpace} />
-      </View>
-
+    <GameScreen title="Word Heist">
       {!heist ? (
-        <View style={styles.center}>
-          {heistError ? (
-            <>
-              <Text style={{ color: colors.onBackground }}>{heistError}</Text>
-              <Button mode="contained" onPress={fetchHeist}>
-                Try again
-              </Button>
-            </>
-          ) : (
-            <ActivityIndicator color={colors.primary} />
-          )}
-        </View>
+        <Loading error={heistError} onRetry={fetchHeist} />
       ) : (
-        <KeyboardAvoidingView
-          style={styles.screen}
-          behavior={Platform.OS === "ios" ? "padding" : undefined}
-        >
+        <>
           <ScrollView
             contentContainerStyle={styles.content}
             keyboardShouldPersistTaps="handled"
@@ -204,9 +163,9 @@ export default function HeistScreen() {
               </View>
             </View>
           )}
-        </KeyboardAvoidingView>
+        </>
       )}
-    </SafeAreaView>
+    </GameScreen>
   );
 }
 
@@ -236,10 +195,6 @@ const Result: React.FC<{ heist: Heist }> = ({ heist }) => {
 };
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  header: { flexDirection: "row", alignItems: "center" },
-  headerSpace: { width: 52 },
-  title: { flex: 1, textAlign: "center", fontSize: 20, fontWeight: "800" },
   center: { alignItems: "center", gap: 16, paddingVertical: 12 },
   content: { paddingHorizontal: 16, paddingBottom: 16, gap: 10 },
   intro: { textAlign: "center", fontSize: 16, fontWeight: "600" },

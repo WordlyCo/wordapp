@@ -70,20 +70,6 @@ def run_app(code, **settings):
     )
 
 
-STRANGER = """
-from fastapi.testclient import TestClient
-from app.main import app
-body = {"word": "apt", "sentence": "An apt test."}
-print(TestClient(app).post("/api/v1/llm/check-sentence", json=body).status_code)
-"""
-
-
-@pytest.mark.parametrize("key, status", [("", "404"), ("sk-test", "403")])
-def test_sentence_checker_is_off_without_a_key_and_needs_login_with_one(key, status):
-    result = run_app(STRANGER, OPENAI_API_KEY=key)
-    assert result.stdout.strip() == status, result.stderr
-
-
 def test_production_refuses_to_start_without_cognito_settings():
     result = run_app("import app.main", ENV="production", COGNITO_USER_POOL_ID="r_1")
     assert "COGNITO_CLIENT_ID must be set in production" in result.stderr

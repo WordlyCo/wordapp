@@ -42,7 +42,8 @@ TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/wordapp_test pyt
 - The app signs in with Amazon Cognito and sends the access token. The API checks it against the public keys of `COGNITO_USER_POOL_ID`, and that it was issued to `COGNITO_CLIENT_ID`.
 - A user's database record is created on their first request, from their verified Cognito email.
 - Adding or changing words, lists and quizzes needs the `ADMIN_API_KEY` value in an `X-Admin-Key` header.
-- The AI sentence checker is off unless `OPENAI_API_KEY` is set.
+- Sentence Duel is off unless `OPENAI_API_KEY` is set. `OPENAI_MODEL` picks the model
+  and `DAILY_SENTENCE_LIMIT` caps how many sentences each player can have scored a day.
 
 ### If you installed new libraries
 

@@ -28,3 +28,29 @@ export const authFetch = async (
 /** The backend stores photos as a path under its own address. */
 export const photoUrl = (path?: string | null) =>
   path ? `${API_URL}/${path}` : undefined;
+
+const CONNECTION_PROBLEM = "Couldn't connect. Please try again.";
+
+export type ApiResult<T> =
+  | { data: T; error: null }
+  | { data: null; error: string };
+
+/** Call a game endpoint. Any error is a message that's fine to show. */
+export const callApi = async <T>(
+  path: string,
+  method: "GET" | "POST" | "DELETE" = "GET",
+  body?: object
+): Promise<ApiResult<T>> => {
+  try {
+    const response = await authFetch(path, {
+      method,
+      body: body && JSON.stringify(body),
+    });
+    const reply = await response.json();
+    return reply.success
+      ? { data: reply.payload as T, error: null }
+      : { data: null, error: reply.message ?? CONNECTION_PROBLEM };
+  } catch {
+    return { data: null, error: CONNECTION_PROBLEM };
+  }
+};

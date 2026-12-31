@@ -59,10 +59,10 @@ const QUICK_ACTIONS: QuickAction[] = [
     },
   },
   {
-    id: "swipeable",
-    title: "Cap or No Cap?",
-    icon: "scale-balance",
-    route: "/(protected)/swipeable",
+    id: "fakes",
+    title: "Fake or Fact",
+    icon: "drama-masks",
+    route: "/(protected)/fakes",
     isNew: true,
     lightColor: {
       background: "#f59e0b",
@@ -74,9 +74,38 @@ const QUICK_ACTIONS: QuickAction[] = [
     },
   },
   {
+    id: "duels",
+    title: "Sentence Duel",
+    icon: "sword-cross",
+    route: "/(protected)/duels",
+    isNew: true,
+    lightColor: {
+      background: "#ef4444",
+      text: "#ffffff",
+    },
+    darkColor: {
+      background: "#f87171",
+      text: "#ffffff",
+    },
+  },
+  {
+    id: "friends",
+    title: "Friends",
+    icon: "account-group",
+    route: "/(protected)/friends",
+    lightColor: {
+      background: "#0ea5e9",
+      text: "#ffffff",
+    },
+    darkColor: {
+      background: "#38bdf8",
+      text: "#ffffff",
+    },
+  },
+  {
     id: "stats",
-    title: "Stats",
-    icon: "chart-line",
+    title: "Collection",
+    icon: "cards",
     route: "/(protected)/(tabs)/progress",
     lightColor: {
       background: "#ec4899",
@@ -150,11 +179,7 @@ const QuickActions: React.FC<QuickActionsProps> = ({
                             backgroundColor: "transparent",
                           },
                         ]}
-                        icon={
-                          action.id === "swipeable"
-                            ? () => <Text style={{ fontSize: 20 }}>🧢</Text>
-                            : action.icon
-                        }
+                        icon={action.icon}
                         contentStyle={styles.quickActionContent}
                         labelStyle={[
                           styles.quickActionLabel,

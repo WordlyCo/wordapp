@@ -10,28 +10,22 @@ from fastapi import Depends
 from app.config.db import get_pool
 from app.models.heist import Heist, HeistClue
 from app.models.word import Word
+from app.services.games import (
+    NoWordsError,
+    PlayerError,
+    collect_word,
+    pay,
+    today,
+    word_stem,
+)
 from app.services.users import UserService, get_user_service
 
 DIAMONDS_PER_CLUE_LEFT = 2
-MAX_USAGE_SCORE = 5
-
-
-class HeistError(Exception):
-    """The guess can't be used. The message is safe to show."""
-
-
-class NoWordsError(Exception):
-    pass
-
-
-def today() -> date:
-    return datetime.now(timezone.utc).date()
 
 
 def hide_word(word: str, text: str) -> str:
     """Blank out the word and its other forms: cite, cites, cited, citing."""
-    stem = word[:-1] if len(word) > 3 and word[-1] in "ey" else word
-    return re.sub(rf"\b{re.escape(stem)}\w*", "_____", text, flags=re.IGNORECASE)
+    return re.sub(rf"\b{re.escape(word_stem(word))}\w*", "_____", text, flags=re.IGNORECASE)
 
 
 def make_clues(word: Word) -> List[HeistClue]:
@@ -70,7 +64,7 @@ class HeistService:
 
     async def guess(self, user_id: int, day: date, guess: str) -> Heist:
         if day != today():
-            raise HeistError("A new word is out. Let's crack that one!")
+            raise PlayerError("A new word is out. Let's crack that one!")
         word = await self._get_daily_word(day)
         total = len(make_clues(word))
         guess = clean(guess)
@@ -90,9 +84,9 @@ class HeistService:
                 day,
             )
             if play["finished_at"]:
-                raise HeistError("You already finished today's heist.")
+                raise PlayerError("You already finished today's heist.")
             if guess and guess in play["guesses"]:
-                raise HeistError("You already tried that word.")
+                raise PlayerError("You already tried that word.")
 
             solved = guess == clean(word.word)
             guesses = [*play["guesses"], guess]
@@ -110,7 +104,10 @@ class HeistService:
                 finished,
             )
             if finished:
-                await self._collect(connection, user_id, word.id, solved, reward)
+                await collect_word(
+                    connection, user_id, word.id, solved, "usage_mastery_score"
+                )
+                await pay(connection, user_id, reward)
 
         if finished:
             await self.user_service.update_user_streak(user_id)
@@ -119,33 +116,6 @@ class HeistService:
     @staticmethod
     def _reward(total_clues: int, turns_used: int) -> int:
         return DIAMONDS_PER_CLUE_LEFT * (total_clues - turns_used)
-
-    @staticmethod
-    async def _collect(connection, user_id, word_id, solved, reward) -> None:
-        """Add the word to the player's collection and pay the reward."""
-        await connection.execute(
-            """INSERT INTO word_progress
-                (user_id, word_id, recognition_mastery_score, usage_mastery_score,
-                 practice_count, success_count)
-            VALUES ($1, $2, 0, $3, 1, $3)
-            ON CONFLICT (user_id, word_id) DO UPDATE SET
-                usage_mastery_score = GREATEST(
-                    word_progress.usage_mastery_score,
-                    LEAST(word_progress.usage_mastery_score + $3, $4)
-                ),
-                practice_count = word_progress.practice_count + 1,
-                success_count = word_progress.success_count + $3,
-                updated_at = CURRENT_TIMESTAMP""",
-            user_id,
-            word_id,
-            int(solved),
-            MAX_USAGE_SCORE,
-        )
-        await connection.execute(
-            "UPDATE user_stats SET diamonds = diamonds + $2 WHERE user_id = $1",
-            user_id,
-            reward,
-        )
 
     async def _get_daily_word(self, day: date) -> Word:
         query = """SELECT w.* FROM daily_words d JOIN words w ON w.id = d.word_id
