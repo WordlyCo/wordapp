@@ -6,6 +6,7 @@ import { Chips, GameButton, SearchBox, Txt } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { WordCard } from "@/src/features/progress/components/WordCard";
 import { useCards } from "@/src/features/progress/useCards";
+import { useWide } from "@/src/hooks/useWide";
 import { space } from "@/src/theme";
 import { useRouter } from "expo-router";
 import React, { useMemo, useState } from "react";
@@ -16,6 +17,7 @@ const FILTERS = ["All", "Gold", "Silver", "Bronze", "New"] as const;
 export default function CollectionScreen() {
   const { colors } = useAppTheme();
   const router = useRouter();
+  const wide = useWide();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const tier = filter === "All" ? null : filter;
   const [text, setText] = useState("");
@@ -74,13 +76,15 @@ export default function CollectionScreen() {
       <Chips options={FILTERS} selected={filter} onSelect={setFilter} />
       <FlatList
         data={cards ?? []}
-        numColumns={2}
+        // A list can only change its columns by starting again.
+        key={wide ? "wide" : "narrow"}
+        numColumns={wide ? 4 : 2}
         keyExtractor={(word) => String(word.id)}
         renderItem={({ item }) => (
           <WordCard item={item} leveledUp={leveledUp.includes(item.id)} />
         )}
         extraData={leveledUp}
-        columnWrapperStyle={styles.row}
+        columnWrapperStyle={wide ? styles.wideRow : styles.row}
         contentContainerStyle={styles.list}
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
@@ -97,5 +101,6 @@ const styles = StyleSheet.create({
   search: { paddingHorizontal: space[5], paddingVertical: space[3] },
   list: { padding: space[5], paddingTop: space[3], gap: space[4] },
   row: { justifyContent: "space-between" },
+  wideRow: { gap: "1.6%" },
   empty: { alignItems: "center", gap: space[4], paddingTop: space[7] },
 });

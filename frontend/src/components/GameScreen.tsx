@@ -1,5 +1,6 @@
 import { GameButton, Txt } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { COLUMN, useWide } from "@/src/hooks/useWide";
 import { gradients, palette, space } from "@/src/theme";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
@@ -35,6 +36,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
 }) => {
   const { colors } = useAppTheme();
   const router = useRouter();
+  const wide = useWide();
   const ink = vault ? palette.white : colors.text;
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
@@ -44,14 +46,20 @@ export const GameScreen: React.FC<GameScreenProps> = ({
           style={StyleSheet.absoluteFill}
         />
       )}
-      <SafeAreaView edges={["top", "bottom"]} style={styles.screen}>
+      <SafeAreaView
+        edges={["top", "bottom"]}
+        style={[styles.screen, wide && styles.wide]}
+      >
         <View style={styles.header}>
           <View style={styles.side}>
             <IconButton
               icon={back ? "arrow-left" : "close"}
               accessibilityLabel={back ? "Back" : "Close"}
               iconColor={ink}
-              onPress={() => router.back()}
+              onPress={() =>
+                // A page opened from its web address has nothing behind it.
+                router.canGoBack() ? router.back() : router.replace("/")
+              }
             />
           </View>
           <Txt
@@ -103,6 +111,12 @@ export const Loading: React.FC<LoadingProps> = ({ error, onRetry, color }) => {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  wide: {
+    width: "100%",
+    maxWidth: COLUMN,
+    alignSelf: "center",
+    paddingVertical: space[6],
+  },
   header: { flexDirection: "row", alignItems: "center", minHeight: 52 },
   side: { width: 92 },
   right: { alignItems: "flex-end", paddingRight: space[5] },

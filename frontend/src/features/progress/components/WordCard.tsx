@@ -1,5 +1,6 @@
 import { Bar, GameButton, Pressy, Sheet, Txt } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { useWide } from "@/src/hooks/useWide";
 import {
   CardLevel,
   cardLevel,
@@ -84,6 +85,7 @@ interface WordCardProps {
 export const WordCard: React.FC<WordCardProps> = ({ item, leveledUp }) => {
   const { colors } = useAppTheme();
   const [open, setOpen] = useState(false);
+  const wide = useWide();
   const spin = useSharedValue(0);
   const points = cardPoints(item);
   const level = cardLevel(points);
@@ -117,7 +119,7 @@ export const WordCard: React.FC<WordCardProps> = ({ item, leveledUp }) => {
         accessibilityLabel={`${item.word}, ${level} card, ${points} of ${MAX_POINTS} points`}
         accessibilityHint="Shows the meaning"
         onPress={() => setOpen(true)}
-        style={styles.cell}
+        style={wide ? styles.quarter : styles.cell}
       >
         <Animated.View style={spinStyle}>
           <LinearGradient colors={RINGS[level]} style={styles.ring}>
@@ -175,6 +177,7 @@ export const WordCard: React.FC<WordCardProps> = ({ item, leveledUp }) => {
 const styles = StyleSheet.create({
   // Half the row, so the last card stays the same size when it's alone.
   cell: { width: "48.2%" },
+  quarter: { width: "23.8%" },
   ring: { padding: 3, borderRadius: radius.lg },
   face: {
     minHeight: 150,

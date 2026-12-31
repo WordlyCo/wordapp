@@ -1,5 +1,7 @@
+import { SideMenu } from "@/src/components/SideMenu";
 import type { IconName } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { useWide } from "@/src/hooks/useWide";
 import { fonts, haptics, motion, radius } from "@/src/theme";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Tabs, useRouter } from "expo-router";
@@ -53,12 +55,13 @@ export default function TabsLayout() {
   const { colors } = useAppTheme();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const wide = useWide();
 
   // Opened from Play, so they get a header with a way back and no tab.
   const wordScreen = (title: string) => ({
     href: null,
     title,
-    headerShown: true,
+    headerShown: !wide,
     headerTitleAlign: "center" as const,
     headerShadowVisible: false,
     headerStyle: { backgroundColor: colors.bg },
@@ -80,8 +83,11 @@ export default function TabsLayout() {
   return (
     <Tabs
       backBehavior="history"
+      tabBar={wide ? () => <SideMenu /> : undefined}
       screenOptions={{
         headerShown: false,
+        sceneStyle: { backgroundColor: colors.bg },
+        tabBarPosition: wide ? "left" : "bottom",
         tabBarActiveTintColor: colors.link,
         tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: {

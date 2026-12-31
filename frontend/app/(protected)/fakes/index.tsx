@@ -5,13 +5,20 @@ import { Mascot, MascotMood } from "@/src/components/Mascot";
 import { PlayerMenu } from "@/src/components/PlayerMenu";
 import { Dots, GameButton, Txt } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { useWide } from "@/src/hooks/useWide";
 import { useStore } from "@/src/stores/store";
 import { haptics, palette, radius, space } from "@/src/theme";
 import { FakeCard, FakeResult } from "@/src/types/games";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import React, { useCallback, useEffect, useState } from "react";
-import { Dimensions, ScrollView, StyleSheet, View } from "react-native";
+import { useFocusEffect, useRouter } from "expo-router";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Dimensions,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 import {
   Gesture,
   GestureDetector,
@@ -27,13 +34,15 @@ import Animated, {
   withSpring,
 } from "react-native-reanimated";
 
-const SWIPE = Dimensions.get("window").width * 0.25;
+const SWIPE =
+  Platform.OS === "web" ? 100 : Dimensions.get("window").width * 0.25;
 const GOOD_ROUND = 0.7;
 const MAX_TILT = 12;
 
 export default function FakeOrFactScreen() {
   const { colors } = useAppTheme();
   const router = useRouter();
+  const wide = useWide();
   const getMe = useStore((state) => state.getMe);
 
   const [cards, setCards] = useState<FakeCard[] | null>(null);
@@ -85,6 +94,29 @@ export default function FakeOrFactScreen() {
     setMessage(null);
     setIndex(index + 1);
   };
+
+  // In a browser: arrows to answer, Enter for the next word.
+  const onKey = useRef<(key: string) => void>(undefined);
+  useEffect(() => {
+    onKey.current = (key) => {
+      if (key === "ArrowRight") answer(true);
+      else if (key === "ArrowLeft") answer(false);
+      else if (key === "Enter" && result) next();
+    };
+  });
+  useFocusEffect(
+    useCallback(() => {
+      if (Platform.OS !== "web") return;
+      const listen = (event: KeyboardEvent) => {
+        // Enter on a button already presses it.
+        const onButton =
+          event.key === "Enter" && document.activeElement !== document.body;
+        if (!event.repeat && !onButton) onKey.current?.(event.key);
+      };
+      window.addEventListener("keydown", listen);
+      return () => window.removeEventListener("keydown", listen);
+    }, [])
+  );
 
   const swipe = Gesture.Pan()
     .enabled(!result && !sending)
@@ -252,7 +284,10 @@ export default function FakeOrFactScreen() {
             </View>
           ) : (
             <Txt center color={colors.textSecondary}>
-              {message ?? "Swipe right for fact, left for fake"}
+              {message ??
+                (wide
+                  ? "Press → for fact, ← for fake"
+                  : "Swipe right for fact, left for fake")}
             </Txt>
           )}
         </ScrollView>

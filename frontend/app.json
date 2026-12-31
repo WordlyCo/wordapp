@@ -8,7 +8,8 @@
     "scheme": "wordapp",
     "platforms": [
       "ios",
-      "android"
+      "android",
+      "web"
     ],
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -24,6 +25,11 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#6C4CF1"
       }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
     },
     "experiments": {
       "typedRoutes": true
