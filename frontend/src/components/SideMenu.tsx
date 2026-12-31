@@ -1,4 +1,5 @@
 import { IconName, Txt } from "@/src/components/ui";
+import { APP_NAME } from "@/src/platform";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { MENU } from "@/src/hooks/useWide";
 import { palette, radius, space } from "@/src/theme";
@@ -65,7 +66,7 @@ export const SideMenu: React.FC = () => {
           style={styles.logo}
           accessibilityIgnoresInvertColors
         />
-        <Txt variant="h2">WordApp</Txt>
+        <Txt variant="h2">{APP_NAME}</Txt>
       </View>
       {PLACES.map(({ title, icon, path, route }) => {
         const on = here.startsWith(path);

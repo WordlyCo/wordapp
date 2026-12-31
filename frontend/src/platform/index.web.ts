@@ -1,5 +1,7 @@
 /** The browser's version of index.ts. */
 
+export const APP_NAME = "Word Heist";
+
 // Browsers have no Keychain. This is private to our own web address.
 export const readSecret = async (key: string) => localStorage.getItem(key);
 export const saveSecret = async (key: string, value: string) =>

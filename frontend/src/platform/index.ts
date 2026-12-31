@@ -3,6 +3,9 @@ import { File } from "expo-file-system";
 import * as SecureStore from "expo-secure-store";
 import { Alert, Share } from "react-native";
 
+/** What we call ourselves. The website already uses the new name. */
+export const APP_NAME = "WordApp";
+
 export const readSecret = (key: string) => SecureStore.getItemAsync(key);
 export const saveSecret = (key: string, value: string) =>
   SecureStore.setItemAsync(key, value);
