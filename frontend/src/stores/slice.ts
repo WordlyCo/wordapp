@@ -1,5 +1,6 @@
 import { HAS_ONBOARDED_KEY } from "@/constants";
-import { authFetch, clearCachedToken } from "@/lib/api";
+import { authFetch } from "@/lib/api";
+import { clearSession, signOut } from "@/lib/session";
 import { WordList, WordListCategory } from "@/src/types/lists";
 import {
   TopFiveUser,
@@ -9,6 +10,8 @@ import {
 } from "@/src/types/user";
 import { Word, WordProgressUpdate } from "@/src/types/words";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { File } from "expo-file-system";
+import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import { StateCreator } from "zustand";
 
 type QuizStats = {
@@ -20,6 +23,28 @@ type QuizStats = {
   totalTime: number;
   answerResults: Record<number, boolean>;
 };
+export type ProfileChanges = {
+  username?: string;
+  firstName?: string;
+  lastName?: string;
+  bio?: string;
+  preferences?: Partial<UserPreferences>;
+};
+
+/** Everything that belongs to one person, and must go when they sign out. */
+const signedOutState = {
+  user: null,
+  isAuthenticated: false,
+  authError: null,
+  topFiveUsers: [],
+  wordLists: [],
+  selectedList: null,
+  selectedListsByCategory: [],
+  userLists: [],
+  progressWords: [],
+  quizWords: [],
+};
+
 export interface WordAppSlice {
   // USER
   user: User | null;
@@ -30,9 +55,16 @@ export interface WordAppSlice {
   topFiveUsers: TopFiveUser[];
   isFetchingTopFiveUsers: boolean;
   setAuthError: (error: string) => void;
-  updatePreferences: (preferences: Partial<UserPreferences>) => void;
+  /** These return a message to show if it didn't work, or null if it did. */
+  updateProfile: (changes: ProfileChanges) => Promise<string | null>;
+  updatePreferences: (
+    preferences: Partial<UserPreferences>
+  ) => Promise<string | null>;
+  updatePhoto: (uri: string) => Promise<string | null>;
+  deleteAccount: () => Promise<string | null>;
   getMe: () => Promise<void>;
   logout: () => Promise<void>;
+  reset: () => void;
   setHasOnboarded: (hasOnboarded: boolean) => void;
   loadOnboardingStatus: () => Promise<void>;
   fetchTopFiveUsers: () => Promise<void>;
@@ -103,19 +135,6 @@ export interface WordAppSlice {
 }
 
 export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
-  const initializeStore = async () => {
-    try {
-      const storedHasOnboarded = await AsyncStorage.getItem(HAS_ONBOARDED_KEY);
-      if (storedHasOnboarded !== null) {
-        set({ hasOnboarded: JSON.parse(storedHasOnboarded) });
-      }
-    } catch (error) {
-      console.error("Failed to load onboarding status:", error);
-    }
-  };
-
-  initializeStore();
-
   return {
     // USER
     user: null,
@@ -190,17 +209,11 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
           return;
         }
 
-        set({
-          user: payload,
-          isAuthenticated: true,
-        });
+        set({ user: payload, isAuthenticated: true, authError: null });
       } catch (error) {
+        // Keep the user we remember: being offline isn't being signed out.
         console.log("Failed to get user", error);
-        set({
-          authError: "Failed to get user",
-          user: null,
-          isAuthenticated: false,
-        });
+        set({ authError: "Failed to get user" });
       } finally {
         set({ isFetchingUser: false });
       }
@@ -247,29 +260,83 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
     },
 
     logout: async () => {
-      clearCachedToken();
-
-      set({
-        user: null,
-        isAuthenticated: false,
-      });
+      await signOut();
     },
 
-    updatePreferences: async (newPreferences: Partial<UserPreferences>) => {
-      const state = get();
-      const currentUser = state.user;
+    reset: () => set(signedOutState),
 
-      if (currentUser && currentUser.preferences) {
-        set({
-          user: {
-            ...currentUser,
-            preferences: {
-              ...currentUser.preferences,
-              ...newPreferences,
-              updatedAt: new Date(),
-            },
-          },
+    updateProfile: async (changes) => {
+      try {
+        const response = await authFetch("/users/me", {
+          method: "PATCH",
+          body: JSON.stringify(changes),
         });
+        const data = await response.json();
+        if (data.success) {
+          set({ user: data.payload });
+          return null;
+        }
+        if (data.errorCode === "USERNAME_TAKEN") return data.message;
+        if (response.status === 422 && changes.username !== undefined)
+          return "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores.";
+        return "Those changes couldn't be saved.";
+      } catch (error) {
+        console.error("Failed to update profile:", error);
+        return "Couldn't save. Check your internet and try again.";
+      }
+    },
+
+    updatePreferences: async (newPreferences) => {
+      const user = get().user;
+      if (!user?.preferences) return "Please try again in a moment.";
+      const before = user.preferences;
+      // Show the change at once, and take it back if it can't be saved.
+      set({ user: { ...user, preferences: { ...before, ...newPreferences } } });
+      const problem = await get().updateProfile({
+        preferences: newPreferences,
+      });
+      const current = get().user;
+      if (problem && current) set({ user: { ...current, preferences: before } });
+      return problem;
+    },
+
+    updatePhoto: async (uri) => {
+      try {
+        // Phone photos are huge and often HEIC; a small JPEG is all we need.
+        const image = await ImageManipulator.manipulate(uri)
+          .resize({ width: 512 })
+          .renderAsync();
+        const small = await image.saveAsync({
+          compress: 0.8,
+          format: SaveFormat.JPEG,
+        });
+        const response = await authFetch("/users/me/photo", {
+          method: "PUT",
+          headers: { "Content-Type": "image/jpeg" },
+          body: await new File(small.uri).bytes(),
+        });
+        const data = await response.json();
+        if (!data.success) return "That photo couldn't be saved.";
+        set({ user: data.payload });
+        return null;
+      } catch (error) {
+        console.error("Failed to update photo:", error);
+        return "Couldn't upload the photo. Please try again.";
+      }
+    },
+
+    deleteAccount: async () => {
+      try {
+        const response = await authFetch("/users/me", { method: "DELETE" });
+        const data = await response.json();
+        if (!data.success)
+          return "Your account isn't fully deleted yet. Please try again.";
+        await get().setHasOnboarded(false);
+        await clearSession();
+        return null;
+      } catch (error) {
+        console.error("Failed to delete account:", error);
+        return "Couldn't delete your account. Please try again.";
       }
     },
 

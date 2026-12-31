@@ -1,3 +1,15 @@
+/** Wait until calls stop coming for `ms`, then make only the last one. */
+export const debounce = <T extends unknown[]>(
+  fn: (...args: T) => void,
+  ms: number
+) => {
+  let timer: ReturnType<typeof setTimeout>;
+  return (...args: T) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+};
+
 export function shuffleArray<T>(arr: T[]): T[] {
   const newArr = [...arr];
   let currIdx = newArr.length;

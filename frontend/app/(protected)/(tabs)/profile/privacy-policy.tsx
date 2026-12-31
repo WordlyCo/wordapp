@@ -1,45 +1,12 @@
 import { useAppTheme } from "@/src/contexts/ThemeContext";
-import MaterialCommunityIcons from "@expo/vector-icons/build/MaterialCommunityIcons";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import React from "react";
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Alert,
-} from "react-native";
-import { useUser } from "@clerk/clerk-expo";
+import { View, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
 import { Text } from "react-native-paper";
-import { router } from "expo-router";
-import { useStore } from "@/src/stores/store";
+import { confirmDeleteAccount } from "@/src/features/profile/confirmDeleteAccount";
 
 const PrivacyPolicyScreen = () => {
   const { colors } = useAppTheme();
-  const { user } = useUser();
-  const setHasOnboarded = useStore((state) => state.setHasOnboarded);
-  const handleDeleteAccount = async () => {
-    Alert.alert(
-      "Delete Account",
-      "Are you sure you want to delete your account?",
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Delete",
-          style: "destructive",
-          onPress: async () => {
-            try {
-              await user?.delete();
-              setHasOnboarded(false);
-              router.replace("/");
-            } catch (error) {
-              console.error("Error deleting account:", error);
-            }
-          },
-        },
-      ]
-    );
-  };
-
   const renderSettingItem = (
     icon: keyof typeof MaterialCommunityIcons.glyphMap,
     title: string,
@@ -82,7 +49,7 @@ const PrivacyPolicyScreen = () => {
         {renderSettingItem(
           "delete",
           "Delete Account",
-          handleDeleteAccount,
+          confirmDeleteAccount,
           colors.error
         )}
       </View>

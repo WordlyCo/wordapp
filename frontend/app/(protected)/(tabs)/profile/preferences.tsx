@@ -1,33 +1,29 @@
-import { formatTimezone, timezones } from "@/lib/utils";
+import { debounce, formatTimezone, timezones } from "@/lib/utils";
 import { CustomSnackbar } from "@/src/components/CustomSnackbar";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
 import { UserPreferences } from "@/src/types/user";
-import { useUser } from "@clerk/clerk-expo";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import { debounce } from "lodash";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import DropDownPicker from "react-native-dropdown-picker";
-import { Divider, List, Switch, Text, TextInput } from "react-native-paper";
+import { Divider, List, Switch, TextInput } from "react-native-paper";
 
 const PreferencesScreen = () => {
-  const { user } = useUser();
   const preferences = useStore((state) => state.user?.preferences);
   const updatePreferences = useStore((state) => state.updatePreferences);
   const { colors } = useAppTheme();
-  const [snackbarVisible, setSnackbarVisible] = useState(false);
 
-  const [notifications, setNotifications] = useState(
-    preferences?.notificationsEnabled ?? false
-  );
   const [dailyWordGoal, setDailyWordGoal] = useState(
-    preferences?.dailyWordGoal ?? 10
+    String(preferences?.dailyWordGoal ?? 10)
   );
   const [dailyPracticeTimeGoal, setDailyPracticeTimeGoal] = useState(
-    preferences?.dailyPracticeTimeGoal ?? 5
+    String(preferences?.dailyPracticeTimeGoal ?? 5)
   );
-  const [theme, setTheme] = useState(preferences?.theme ?? "light");
+  const [message, setMessage] = useState<string | null>(null);
+  const [isError, setIsError] = useState(false);
+  const notifications = preferences?.notificationsEnabled ?? false;
+  const theme = preferences?.theme ?? "light";
   const [timeZone, setTimeZone] = useState(
     preferences?.timeZone ?? "America/Los_Angeles"
   );
@@ -52,55 +48,23 @@ const PreferencesScreen = () => {
     }))
   );
 
-  const handleUpdatePreferences = (
-    newPreferences: Partial<UserPreferences>
-  ) => {
-    if (!user) return;
-
-    const oldPreferences = Object.assign({}, user.unsafeMetadata.preferences);
-
-    user.update({
-      unsafeMetadata: {
-        ...user.unsafeMetadata,
-        preferences: {
-          ...oldPreferences,
-          ...newPreferences,
-        },
-      },
-    });
-
-    updatePreferences({
-      ...preferences,
-      ...newPreferences,
-    });
-
-    setSnackbarVisible(true);
+  const save = async (changes: Partial<UserPreferences>) => {
+    const problem = await updatePreferences(changes);
+    setIsError(Boolean(problem));
+    setMessage(problem ?? "Preferences updated");
   };
 
-  const debouncedSave = useMemo(
-    () => debounce(handleUpdatePreferences, 500),
-    [handleUpdatePreferences]
-  );
+  const [saveSoon] = useState(() => debounce(save, 800));
 
-  useEffect(() => {
-    if (
-      notifications === preferences?.notificationsEnabled &&
-      dailyWordGoal === preferences?.dailyWordGoal &&
-      dailyPracticeTimeGoal === preferences?.dailyPracticeTimeGoal &&
-      timeZone === preferences?.timeZone &&
-      theme === preferences?.theme
-    ) {
-      return;
-    }
-
-    debouncedSave({
-      notificationsEnabled: notifications,
-      dailyWordGoal,
-      dailyPracticeTimeGoal,
-      timeZone,
-      theme,
-    });
-  }, [notifications, dailyWordGoal, dailyPracticeTimeGoal, timeZone, theme]);
+  /** Save once typing stops, and only sensible numbers. */
+  const saveGoal = (
+    name: "dailyWordGoal" | "dailyPracticeTimeGoal",
+    text: string
+  ) => {
+    const goal = Number(text);
+    if (Number.isInteger(goal) && goal >= 1 && goal <= 1000)
+      saveSoon({ [name]: goal });
+  };
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -153,8 +117,8 @@ const PreferencesScreen = () => {
           )}
           onSelectItem={(item) => {
             if (item?.value) {
-              setTimeZone(item.value);
               setOpen(false);
+              save({ timeZone: item.value });
             }
           }}
           zIndex={3000}
@@ -175,9 +139,9 @@ const PreferencesScreen = () => {
             right={() => (
               <Switch
                 value={notifications}
-                onValueChange={() => {
-                  setNotifications(!notifications);
-                }}
+                onValueChange={() =>
+                  save({ notificationsEnabled: !notifications })
+                }
               />
             )}
           />
@@ -200,9 +164,9 @@ const PreferencesScreen = () => {
             right={() => (
               <Switch
                 value={theme === "dark"}
-                onValueChange={() => {
-                  setTheme(theme === "light" ? "dark" : "light");
-                }}
+                onValueChange={() =>
+                  save({ theme: theme === "dark" ? "light" : "dark" })
+                }
               />
             )}
           />
@@ -213,9 +177,13 @@ const PreferencesScreen = () => {
             left={(props) => <List.Icon icon="target" />}
             right={() => (
               <TextInput
-                value={dailyWordGoal.toString()}
-                onChangeText={(text) => setDailyWordGoal(Number(text))}
+                value={dailyWordGoal}
+                onChangeText={(text) => {
+                  setDailyWordGoal(text);
+                  saveGoal("dailyWordGoal", text);
+                }}
                 keyboardType="number-pad"
+                style={styles.goal}
               />
             )}
           />
@@ -223,29 +191,28 @@ const PreferencesScreen = () => {
 
           <List.Item
             title="Daily Practice Time Goal"
-            description="Set your daily practice time goal"
+            description="Minutes to practice each day"
             left={(props) => <List.Icon icon="clock-outline" />}
             right={() => (
               <TextInput
-                value={dailyPracticeTimeGoal.toString()}
-                onChangeText={(text) => setDailyPracticeTimeGoal(Number(text))}
+                value={dailyPracticeTimeGoal}
+                onChangeText={(text) => {
+                  setDailyPracticeTimeGoal(text);
+                  saveGoal("dailyPracticeTimeGoal", text);
+                }}
                 keyboardType="number-pad"
+                style={styles.goal}
               />
             )}
           />
-
-          <Divider />
-          <Text>
-            Last updated at {preferences?.updatedAt?.toLocaleString()}
-          </Text>
         </List.Section>
       </ScrollView>
 
       <CustomSnackbar
-        visible={snackbarVisible}
-        message="Preferences updated"
-        type="success"
-        onDismiss={() => setSnackbarVisible(false)}
+        visible={Boolean(message)}
+        message={message ?? ""}
+        type={isError ? "error" : "success"}
+        onDismiss={() => setMessage(null)}
       />
     </View>
   );
@@ -265,6 +232,9 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 24,
     fontWeight: "bold",
+  },
+  goal: {
+    width: 80,
   },
   pickerContainer: {
     width: "100%",

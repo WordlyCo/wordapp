@@ -133,6 +133,7 @@ class ProfileUpdate(CamelModel):
     username: Optional[str] = Field(None, pattern=r"^[A-Za-z0-9_.-]{3,30}$")
     first_name: Optional[str] = Field(None, max_length=50)
     last_name: Optional[str] = Field(None, max_length=50)
+    bio: Optional[str] = Field(None, max_length=255)
     preferences: Optional[UserPreferencesUpdate] = None
 
 

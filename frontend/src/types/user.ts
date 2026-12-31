@@ -8,7 +8,6 @@ export type User = BaseEntity & {
   username: string;
   firstName?: string;
   lastName?: string;
-  clerkId?: string;
   profilePictureUrl?: string;
   bio?: string;
   preferences?: UserPreferences;

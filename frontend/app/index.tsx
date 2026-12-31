@@ -1,5 +1,4 @@
-import { Redirect } from "expo-router";
-
+/** Blank until AuthProvider knows where to send the user. */
 export default function Index() {
-  return <Redirect href="/(protected)/(tabs)/home" />;
+  return null;
 }

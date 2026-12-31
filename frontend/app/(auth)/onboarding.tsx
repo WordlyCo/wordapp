@@ -1,14 +1,9 @@
 import { formatTimezone, timezones } from "@/lib/utils";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
-import { useUser } from "@clerk/clerk-expo";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import * as FileSystem from "expo-file-system";
-import * as ImagePicker from "expo-image-picker";
-import { useRouter } from "expo-router";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
-  Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -19,166 +14,68 @@ import DropDownPicker from "react-native-dropdown-picker";
 import { Button, Switch, Text, TextInput } from "react-native-paper";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CustomSnackbar } from "@/src/components/CustomSnackbar";
+import { UserAvatar } from "@/src/components/UserAvatar";
+import { pickPhoto } from "@/src/features/profile/pickPhoto";
 
 export default function OnboardingScreen() {
-  const router = useRouter();
-  const { user, isLoaded } = useUser();
   const { colors } = useAppTheme();
-
+  const user = useStore((state) => state.user);
   const setHasOnboarded = useStore((state) => state.setHasOnboarded);
-  const preferences = useStore((state) => state.user?.preferences);
+  const updateProfile = useStore((state) => state.updateProfile);
   const updatePreferences = useStore((state) => state.updatePreferences);
+  const updatePhoto = useStore((state) => state.updatePhoto);
+  const isDark = user?.preferences?.theme === "dark";
 
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [timezone, setTimezone] = useState<string | null>(null);
-  const [profileImage, setProfileImage] = useState<string | null>(null);
+  // The backend starts everyone with a made-up name such as learner-1a2b3c4d.
+  const [username, setUsername] = useState(user?.username ?? "");
+  const [firstName, setFirstName] = useState(user?.firstName ?? "");
+  const [lastName, setLastName] = useState(user?.lastName ?? "");
+  const [bio, setBio] = useState(user?.bio ?? "");
+  const [photo, setPhoto] = useState<string | null>(null);
+  const [timezone, setTimezone] = useState<string>(
+    Intl.DateTimeFormat().resolvedOptions().timeZone
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [bio, setBio] = useState("");
+  const [problem, setProblem] = useState<string | null>(null);
 
   // Dropdown-picker state
   const [open, setOpen] = useState(false);
-  const [timezoneItems, setTimezoneItems] = useState(
-    timezones.map((tz: string) => ({
+  const [timezoneItems, setTimezoneItems] = useState(() =>
+    // The phone's own time zone may not be in our short list.
+    [...new Set([timezone, ...timezones])].map((tz) => ({
       label: formatTimezone(tz),
       value: tz,
     }))
   );
 
-  const fetchMe = useStore((state) => state.getMe);
-  const isFetchingUser = useStore((state) => state.isFetchingUser);
-
-  const [snackbarVisible, setSnackbarVisible] = useState(false);
-  const [snackbarMessage, setSnackbarMessage] = useState("");
-  const [snackbarType, setSnackbarType] = useState<"success" | "error">(
-    "success"
-  );
-
-  useEffect(() => {
-    if (!isFetchingUser) fetchMe();
-  }, [isFetchingUser]);
-
-  useEffect(() => {
-    if (isLoaded && user) {
-      setFirstName(user.firstName || "");
-      setLastName(user.lastName || "");
-
-      const userTz = user.unsafeMetadata?.timezone as string;
-      if (userTz) {
-        setTimezone(userTz);
-      } else {
-        setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone);
-      }
-    }
-  }, [isLoaded, user]);
-
-  const handleThemeChange = async () => {
-    try {
-      const newTheme = preferences?.theme === "dark" ? "light" : "dark";
-      updatePreferences({
-        theme: newTheme,
-      });
-      const currentMetadata = user?.unsafeMetadata || {};
-      const currentPreferences = currentMetadata.preferences || {};
-
-      await user?.update({
-        unsafeMetadata: {
-          ...currentMetadata,
-          preferences: {
-            ...currentPreferences,
-            theme: newTheme,
-          },
-        },
-      });
-    } catch (error) {
-      console.error("Update theme failed:", error);
-    }
-  };
-
-  const pickImage = async () => {
-    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (status !== "granted") {
-      setSnackbarMessage("Media library access is required");
-      setSnackbarType("error");
-      setSnackbarVisible(true);
-      return;
-    }
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.5,
-    });
-    if (!result.canceled && result.assets.length) {
-      setProfileImage(result.assets[0].uri);
-    }
-  };
-
-  const uploadProfileImage = async (): Promise<string | null> => {
-    if (!profileImage) return null;
-    const base64 = await FileSystem.readAsStringAsync(profileImage, {
-      encoding: FileSystem.EncodingType.Base64,
-    });
-    const ext = profileImage.endsWith(".png") ? "png" : "jpeg";
-    const dataUrl = `data:image/${ext};base64,${base64}`;
-    await user?.setProfileImage({ file: dataUrl });
-    return profileImage;
-  };
-
   const handleSubmit = async () => {
-    if (!isLoaded || !user) return;
     setIsSubmitting(true);
-    try {
-      if (profileImage) await uploadProfileImage();
-      await user.update({ firstName, lastName });
-
-      const oldPreferences = Object.assign({}, user.unsafeMetadata.preferences);
-
-      await user.update({
-        unsafeMetadata: {
-          ...user.unsafeMetadata,
-          preferences: {
-            ...oldPreferences,
-            timezone,
-            theme: preferences?.theme === "dark" ? "light" : "dark",
-          },
-        },
-      });
-      setSnackbarMessage("Setup complete!");
-      setSnackbarType("success");
-      setSnackbarVisible(true);
-      setHasOnboarded(true);
-      router.replace("/");
-    } catch (err) {
-      setSnackbarMessage(err instanceof Error ? err.message : String(err));
-      setSnackbarType("error");
-      setSnackbarVisible(true);
-    } finally {
-      setIsSubmitting(false);
-    }
+    let failure = await updateProfile({
+      username: username.trim(),
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      bio: bio.trim(),
+      preferences: { timeZone: timezone },
+    });
+    if (!failure && photo) failure = await updatePhoto(photo);
+    setIsSubmitting(false);
+    if (failure) setProblem(failure);
+    // AuthProvider moves on to the app once this is set.
+    else setHasOnboarded(true);
   };
 
   const handleSkip = () => {
+    // Streaks are counted in this time zone, so set it even when skipping.
+    updatePreferences({ timeZone: timezone });
     setHasOnboarded(true);
-    router.replace("/");
   };
+
+  const handleThemeChange = async () =>
+    setProblem(await updatePreferences({ theme: isDark ? "light" : "dark" }));
 
   const setLocalTimezone = () => {
     setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone);
   };
-
-  if (!isLoaded) {
-    return (
-      <SafeAreaView
-        style={[styles.container, { backgroundColor: colors.background }]}
-        edges={["top"]}
-      >
-        <View style={styles.loadingContainer}>
-          <Text>Loading...</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
 
   return (
     <SafeAreaView
@@ -213,15 +110,10 @@ export default function OnboardingScreen() {
           <View style={styles.formContainer}>
             {/* Profile Image */}
             <View style={styles.profileImageContainer}>
-              <Image
-                source={{
-                  uri: profileImage || user?.imageUrl,
-                }}
-                style={styles.profileImage}
-              />
+              <UserAvatar path={user?.profilePictureUrl} localUri={photo} />
               <Button
                 mode="contained"
-                onPress={pickImage}
+                onPress={async () => setPhoto((await pickPhoto()) ?? photo)}
                 style={styles.uploadButton}
               >
                 Choose Photo
@@ -229,6 +121,15 @@ export default function OnboardingScreen() {
             </View>
 
             {/* Name & Bio */}
+            <TextInput
+              mode="outlined"
+              label="Username"
+              value={username}
+              onChangeText={setUsername}
+              autoCapitalize="none"
+              autoCorrect={false}
+              style={styles.input}
+            />
             <TextInput
               mode="outlined"
               label="First Name"
@@ -248,6 +149,7 @@ export default function OnboardingScreen() {
               label="Bio"
               value={bio}
               onChangeText={setBio}
+              maxLength={255}
               multiline
               numberOfLines={3}
               style={styles.input}
@@ -318,11 +220,7 @@ export default function OnboardingScreen() {
           <View style={styles.themeContainer}>
             <View style={{ flexDirection: "row", alignItems: "center" }}>
               <MaterialCommunityIcons
-                name={
-                  preferences?.theme === "dark"
-                    ? "weather-night"
-                    : "weather-sunny"
-                }
+                name={isDark ? "weather-night" : "weather-sunny"}
                 size={24}
                 color={colors.primary}
                 style={{ marginRight: 8 }}
@@ -330,7 +228,7 @@ export default function OnboardingScreen() {
               <Text variant="bodyMedium">Theme</Text>
             </View>
             <Switch
-              value={preferences?.theme === "dark"}
+              value={isDark}
               onValueChange={handleThemeChange}
               color={colors.primary}
             />
@@ -357,10 +255,10 @@ export default function OnboardingScreen() {
         </ScrollView>
       </KeyboardAvoidingView>
       <CustomSnackbar
-        visible={snackbarVisible}
-        message={snackbarMessage}
-        type={snackbarType}
-        onDismiss={() => setSnackbarVisible(false)}
+        visible={Boolean(problem)}
+        message={problem ?? ""}
+        type="error"
+        onDismiss={() => setProblem(null)}
       />
     </SafeAreaView>
   );
@@ -369,11 +267,6 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   keyboardAvoidingView: { flex: 1 },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
   scrollViewContainer: {
     flexGrow: 1,
     gap: 15,
@@ -394,12 +287,6 @@ const styles = StyleSheet.create({
   profileImageContainer: {
     alignItems: "center",
     marginBottom: 20,
-  },
-  profileImage: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    marginBottom: 10,
   },
   uploadButton: {
     marginTop: 10,

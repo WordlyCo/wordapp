@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, View, Text, Platform } from "react-native";
+import { StyleSheet, View, Text, Platform, Pressable } from "react-native";
 import { Tabs } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
@@ -23,7 +23,7 @@ export default function AppLayout() {
             backgroundColor: colors.background,
             borderTopWidth: 0.2,
             borderTopColor: colors.outline,
-            height: 55,
+            height: 68,
             paddingBottom: 6,
             elevation: 0,
             shadowColor:
@@ -41,11 +41,11 @@ export default function AppLayout() {
             paddingBottom: 4,
           },
           tabBarButton: (props) => {
-            const { onPress, ...rest } = props;
+            const { onPress, ref, ...rest } = props;
             return (
-              <View
+              <Pressable
                 {...rest}
-                onTouchEnd={(event) => {
+                onPress={(event) => {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                   onPress?.(event);
                 }}
@@ -242,7 +242,7 @@ export default function AppLayout() {
             headerShadowVisible: false,
           }}
         />
-        <Tabs.Screen name="profile" />
+        <Tabs.Screen name="profile" options={{ title: "Profile" }} />
       </Tabs>
     </SafeAreaView>
   );

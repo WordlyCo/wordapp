@@ -1,13 +1,11 @@
 import { useAppTheme } from "@/src/contexts/ThemeContext";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   View,
   StyleSheet,
   ScrollView,
   FlatList,
   TouchableOpacity,
-  Image,
-  Alert,
 } from "react-native";
 import {
   Text,
@@ -19,35 +17,30 @@ import {
 } from "react-native-paper";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { useStore } from "@/src/stores/store";
-import { useUser } from "@clerk/clerk-expo";
 import { PROFILE_BACKGROUND_COLORS } from "@/constants/profileColors";
-import * as ImagePicker from "expo-image-picker";
-import * as FileSystem from "expo-file-system";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { UserAvatar } from "@/src/components/UserAvatar";
+import { confirmDeleteAccount } from "@/src/features/profile/confirmDeleteAccount";
+import { pickPhoto } from "@/src/features/profile/pickPhoto";
 
 const AccountSettingsScreen = () => {
   const { colors } = useAppTheme();
+  const user = useStore((state) => state.user);
+  const updateProfile = useStore((state) => state.updateProfile);
   const updatePreferences = useStore((state) => state.updatePreferences);
-  const preferences = useStore((state) => state.user?.preferences);
-  const setHasOnboarded = useStore((state) => state.setHasOnboarded);
-  const { user, isLoaded } = useUser();
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [username, setUsername] = useState("johndoe");
-  const [email, setEmail] = useState("john.doe@example.com");
-  const [profileImage, setProfileImage] = useState<string | null>(null);
-  const [, setError] = useState<string | null>(null);
-  const [bio, setBio] = useState("");
+  const updatePhoto = useStore((state) => state.updatePhoto);
+  const [firstName, setFirstName] = useState(user?.firstName ?? "");
+  const [lastName, setLastName] = useState(user?.lastName ?? "");
+  const [username, setUsername] = useState(user?.username ?? "");
+  const [bio, setBio] = useState(user?.bio ?? "");
   const [revealEmail, setRevealEmail] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
 
-  // Get initial selected color from preferences or default to first color
-  const [selectedColor, setSelectedColor] = useState<string>(
-    preferences?.profileBackgroundColor || PROFILE_BACKGROUND_COLORS[0]
-  );
+  const email = user?.email ?? "";
+  const selectedColor =
+    user?.preferences?.profileBackgroundColor ?? PROFILE_BACKGROUND_COLORS[0];
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -65,97 +58,29 @@ const AccountSettingsScreen = () => {
   };
 
   const handleSave = async () => {
-    try {
-      await user?.update({
-        firstName,
-        lastName,
-      });
-      showToast("Profile information saved successfully");
-    } catch (error) {
-      console.error("Error saving profile:", error);
-      showToast("Failed to save profile information");
-    }
-  };
-
-  const pickImage = async () => {
-    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-
-    if (status !== "granted") {
-      setError("Permission to access media library is required");
-      showToast("Permission to access media library is required");
-      return;
-    }
-
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.5,
+    setIsSaving(true);
+    const problem = await updateProfile({
+      username: username.trim(),
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      bio: bio.trim(),
     });
-
-    if (!result.canceled && result.assets && result.assets.length > 0) {
-      setProfileImage(result.assets[0].uri);
-      uploadProfileImage(result.assets[0].uri);
-    }
+    setIsSaving(false);
+    showToast(problem ?? "Profile information saved successfully");
   };
 
-  const uploadProfileImage = async (
-    imageUri: string
-  ): Promise<string | null> => {
-    if (!imageUri) return null;
-
+  const changePhoto = async () => {
+    const uri = await pickPhoto();
+    if (!uri) return;
     setIsUploading(true);
-    try {
-      const base64Image = await FileSystem.readAsStringAsync(imageUri, {
-        encoding: FileSystem.EncodingType.Base64,
-      });
-
-      const imageType = imageUri.endsWith(".png") ? "png" : "jpeg";
-      const formattedBase64 = `data:image/${imageType};base64,${base64Image}`;
-
-      await user?.setProfileImage({
-        file: formattedBase64,
-      });
-
-      showToast("Profile photo updated successfully");
-      return imageUri;
-    } catch (error) {
-      console.error("Error uploading profile image:", error);
-      showToast("Failed to upload profile photo");
-      throw error;
-    } finally {
-      setIsUploading(false);
-    }
+    const problem = await updatePhoto(uri);
+    setIsUploading(false);
+    showToast(problem ?? "Profile photo updated successfully");
   };
 
-  const handleColorSelect = async (colorValue: string) => {
-    setSelectedColor(colorValue);
-
-    // Update local state in the app
-    updatePreferences({
-      profileBackgroundColor: colorValue,
-    });
-
-    try {
-      // Update Clerk user metadata with the color value
-      const currentMetadata = user?.unsafeMetadata || {};
-      const currentPreferences = currentMetadata.preferences || {};
-
-      await user?.update({
-        unsafeMetadata: {
-          ...currentMetadata,
-          preferences: {
-            ...currentPreferences,
-            profileBackgroundColor: colorValue,
-          },
-        },
-      });
-
-      showToast("Profile background color updated");
-    } catch (error) {
-      console.error("Error updating profile color:", error);
-      showToast("Failed to update profile background color");
-    }
+  const handleColorSelect = async (color: string) => {
+    const problem = await updatePreferences({ profileBackgroundColor: color });
+    showToast(problem ?? "Profile background color updated");
   };
 
   const renderColorItem = ({ item }: { item: string }) => (
@@ -173,92 +98,20 @@ const AccountSettingsScreen = () => {
     </TouchableOpacity>
   );
 
-  const handleDeleteAccount = async () => {
-    Alert.alert(
-      "Delete Account",
-      "Are you sure you want to delete your account? This action cannot be undone.",
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Delete",
-          style: "destructive",
-          onPress: async () => {
-            try {
-              await user?.delete();
-              setHasOnboarded(false);
-              router.replace("/");
-            } catch (error) {
-              console.error("Error deleting account:", error);
-              showToast("Failed to delete account");
-            }
-          },
-        },
-      ]
-    );
-  };
-
-  useEffect(() => {
-    if (isLoaded && user) {
-      setFirstName(user?.firstName ?? "");
-      setLastName(user?.lastName ?? "");
-      setEmail(user?.emailAddresses[0].emailAddress ?? "");
-      setUsername(user?.username ?? "");
-      setProfileImage(user?.imageUrl ?? null);
-
-      // Get background color from user metadata if available
-      const userPreferences =
-        (user?.unsafeMetadata?.preferences as Record<string, any>) || {};
-      if (userPreferences.profileBackgroundColor) {
-        setSelectedColor(userPreferences.profileBackgroundColor);
-      }
-    }
-  }, [isLoaded, user]);
-
-  if (!isLoaded) {
-    return (
-      <View style={styles.container}>
-        <ActivityIndicator size="large" color={colors.primary} />
-      </View>
-    );
-  }
-
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView>
         {/* Profile Header Section */}
         <View style={styles.profileHeader}>
-          <View
-            style={[
-              styles.avatarContainer,
-              { backgroundColor: colors.onBackground },
-            ]}
-          >
-            {isUploading ? (
-              <ActivityIndicator
-                size="large"
-                color={colors.primary}
-                style={styles.uploadingIndicator}
-              />
-            ) : profileImage ? (
-              <Image
-                source={{ uri: profileImage }}
-                style={[
-                  styles.avatar,
-                  { backgroundColor: colors.onBackground },
-                ]}
-              />
-            ) : (
-              <MaterialCommunityIcons
-                name="account"
-                size={80}
-                color={colors.primary}
-              />
-            )}
-          </View>
+          {isUploading ? (
+            <ActivityIndicator size={120} color={colors.primary} />
+          ) : (
+            <UserAvatar path={user?.profilePictureUrl} />
+          )}
           <Button
             mode="outlined"
             style={styles.changePhotoButton}
-            onPress={pickImage}
+            onPress={changePhoto}
             disabled={isUploading}
           >
             {isUploading ? "Uploading..." : "Change Photo"}
@@ -273,6 +126,8 @@ const AccountSettingsScreen = () => {
             label="USERNAME"
             value={username}
             onChangeText={setUsername}
+            autoCapitalize="none"
+            autoCorrect={false}
             mode="outlined"
             style={styles.input}
           />
@@ -294,6 +149,7 @@ const AccountSettingsScreen = () => {
             label="Bio"
             value={bio}
             onChangeText={setBio}
+            maxLength={255}
             multiline={true}
             numberOfLines={5}
             mode="outlined"
@@ -304,10 +160,9 @@ const AccountSettingsScreen = () => {
             <TextInput
               label="EMAIL"
               value={revealEmail ? email : maskEmail(email)}
-              onChangeText={setEmail}
+              editable={false}
               mode="outlined"
               style={styles.input}
-              keyboardType="email-address"
             />
             <TouchableOpacity onPress={() => setRevealEmail(!revealEmail)}>
               <Text style={[styles.revealText, { color: colors.primary }]}>
@@ -333,6 +188,8 @@ const AccountSettingsScreen = () => {
           <Button
             mode="contained"
             onPress={handleSave}
+            loading={isSaving}
+            disabled={isSaving}
             style={styles.saveButton}
           >
             Save Profile Info
@@ -347,7 +204,7 @@ const AccountSettingsScreen = () => {
               icon="delete"
               textColor={colors.error}
               style={[styles.deleteButton, { borderColor: colors.error }]}
-              onPress={handleDeleteAccount}
+              onPress={confirmDeleteAccount}
             >
               Delete Account
             </Button>
@@ -377,22 +234,6 @@ const styles = StyleSheet.create({
   profileHeader: {
     alignItems: "center",
     paddingVertical: 30,
-  },
-  avatarContainer: {
-    borderRadius: 100,
-    padding: 4,
-    width: 128,
-    height: 128,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  avatar: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-  },
-  uploadingIndicator: {
-    position: "absolute",
   },
   changePhotoButton: {
     marginTop: 10,

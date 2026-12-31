@@ -1,154 +1,81 @@
-import { createContext, useContext, useState, useEffect } from "react";
-import { useRouter } from "expo-router";
+import { useEffect, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { Button, Text } from "react-native-paper";
+import { SplashScreen, useRouter } from "expo-router";
+import { restoreSession, useSession } from "@/lib/session";
+import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
-import { updateCachedToken, setClerkTokenGetter } from "@/lib/api";
-import { useAuth as useClerkAuth } from "@clerk/clerk-expo";
 
-interface AuthContextType {
-  isLoading: boolean;
-  logout: () => Promise<void>;
-}
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
+/** Decides which part of the app you see: welcome, onboarding or the app. */
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const {
-    isAuthenticated,
-    hasOnboarded,
-    getMe,
-    logout: logoutStore,
-    loadOnboardingStatus,
-  } = useStore();
-
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasInitialized, setHasInitialized] = useState(false);
-  const { isSignedIn, isLoaded, getToken, signOut } = useClerkAuth();
-
   const router = useRouter();
+  const { colors } = useAppTheme();
+  const status = useSession((state) => state.status);
+  const user = useStore((state) => state.user);
+  const hasOnboarded = useStore((state) => state.hasOnboarded);
+  const isFetchingUser = useStore((state) => state.isFetchingUser);
+  const authError = useStore((state) => state.authError);
+  const getMe = useStore((state) => state.getMe);
+  const logout = useStore((state) => state.logout);
+  const reset = useStore((state) => state.reset);
+  const loadOnboardingStatus = useStore((state) => state.loadOnboardingStatus);
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    if (isLoaded) {
-      const getMyToken = async () => {
-        try {
-          const token = await getToken();
-          return token;
-        } catch (error) {
-          console.error("Failed to get token:", error);
-          return null;
-        }
-      };
-
-      getMyToken();
-    }
-  }, [isLoaded, getToken]);
+    Promise.all([restoreSession(), loadOnboardingStatus()]).finally(() => {
+      setIsReady(true);
+      SplashScreen.hideAsync().catch(() => {});
+    });
+  }, [loadOnboardingStatus]);
 
   useEffect(() => {
-    if (isLoaded) {
-      try {
-        setClerkTokenGetter(() => getToken());
+    if (status === "signedIn") getMe();
+    // Don't leave one person's words on screen for the next.
+    if (status === "signedOut") reset();
+  }, [status, getMe, reset]);
 
-        if (isSignedIn) {
-          getToken()
-            .then((token) => {
-              if (token) updateCachedToken(token);
-            })
-            .catch((err) => {
-              console.error("Failed to initialize token:", err);
-            });
-        }
-      } catch (err) {
-        console.error("Error setting up token getter:", err);
-      }
-    }
-  }, [isLoaded, isSignedIn, getToken]);
-
-  const logout = async () => {
-    setIsLoading(true);
-    try {
-      if (isSignedIn) {
-        await signOut();
-      }
-      await logoutStore();
-      router.replace("/(auth)");
-    } catch (error) {
-      console.error("Logout failed:", error);
-      router.replace("/(auth)");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
+  const hasUser = Boolean(user);
   useEffect(() => {
-    if (!isLoaded) return;
+    if (!isReady) return;
+    if (status === "signedOut") router.replace("/(public)");
+    else if (hasUser && !hasOnboarded) router.replace("/(auth)/onboarding");
+    else if (hasUser) router.replace("/(protected)/(tabs)/home");
+  }, [isReady, status, hasUser, hasOnboarded, router]);
 
-    const initialize = async () => {
-      setIsLoading(true);
-      try {
-        try {
-          await loadOnboardingStatus();
-        } catch (error) {
-          console.error("Failed to load onboarding status:", error);
-        }
-
-        if (isSignedIn) {
-          try {
-            await getMe();
-          } catch (error) {
-            console.error("Failed to get user data:", error);
-          }
-        }
-      } catch (error) {
-        console.error("Auth initialization failed:", error);
-      } finally {
-        setIsLoading(false);
-        setHasInitialized(true);
-      }
-    };
-
-    initialize();
-  }, [isLoaded, isSignedIn, getMe, loadOnboardingStatus]);
-
-  useEffect(() => {
-    if (!hasInitialized || !isLoaded) return;
-
-    const routeUser = async () => {
-      try {
-        if (!isSignedIn) {
-          router.replace("/(public)");
-        } else if (isSignedIn && isAuthenticated && !hasOnboarded) {
-          router.replace("/(auth)/onboarding");
-        } else if (isSignedIn && isAuthenticated) {
-          router.replace("/(protected)/(tabs)/home");
-        }
-      } catch (error) {
-        console.error("Routing error:", error);
-        router.replace("/(public)");
-      }
-    };
-
-    routeUser();
-  }, [
-    isAuthenticated,
-    hasInitialized,
-    isSignedIn,
-    isLoaded,
-    hasOnboarded,
-    router,
-  ]);
+  const cannotLoad =
+    isReady &&
+    status === "signedIn" &&
+    !hasUser &&
+    !isFetchingUser &&
+    Boolean(authError);
 
   return (
-    <AuthContext.Provider value={{ isLoading, logout }}>
+    <>
       {children}
-    </AuthContext.Provider>
+      {cannotLoad && (
+        <View style={[styles.cover, { backgroundColor: colors.background }]}>
+          <Text variant="headlineSmall">Can&apos;t reach WordApp</Text>
+          <Text variant="bodyMedium" style={styles.text}>
+            Check your internet connection and try again. If that doesn&apos;t
+            help, the problem is on our side.
+          </Text>
+          <Button mode="contained" onPress={() => getMe()}>
+            Try again
+          </Button>
+          <Button onPress={() => logout()}>Log out</Button>
+        </View>
+      )}
+    </>
   );
 };
 
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
-};
-
-export default AuthContext;
+const styles = StyleSheet.create({
+  cover: {
+    ...StyleSheet.absoluteFill,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 16,
+    padding: 32,
+  },
+  text: { textAlign: "center" },
+});

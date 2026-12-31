@@ -105,7 +105,7 @@ const FeedbackScreen = () => {
   const rewardScaleAnim = useRef(new RNAnimated.Value(0)).current;
   const streakIncrementAnim = useRef(new RNAnimated.Value(0)).current;
 
-  const hapticTimeoutsRef = useRef<NodeJS.Timeout[]>([]);
+  const hapticTimeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const numberOfWords = quizWords.length || 0;
 

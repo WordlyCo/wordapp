@@ -1,21 +1,14 @@
 import React, { useState, useEffect } from "react";
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  Image,
-  RefreshControl,
-} from "react-native";
+import { View, StyleSheet, ScrollView, RefreshControl } from "react-native";
 import { Text, IconButton, Card } from "react-native-paper";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
 import { PROFILE_BACKGROUND_COLORS } from "@/constants/profileColors";
 import { useRouter } from "expo-router";
 import { LearningInsights } from "@/src/features/home/components";
-import { useUser } from "@clerk/clerk-expo";
+import { UserAvatar } from "@/src/components/UserAvatar";
 
 const ProfileScreen = () => {
-  const { user: clerkUser } = useUser();
   const user = useStore((state) => state.user);
   const getMe = useStore((state) => state.getMe);
   const isFetchingUser = useStore((state) => state.isFetchingUser);
@@ -77,6 +70,7 @@ const ProfileScreen = () => {
                   <View style={{ flex: 1 }} />
                   <IconButton
                     icon="cog"
+                    accessibilityLabel="Settings"
                     size={24}
                     iconColor="white"
                     onPress={() =>
@@ -97,10 +91,7 @@ const ProfileScreen = () => {
                     },
                   ]}
                 >
-                  <Image
-                    source={{ uri: clerkUser?.imageUrl }}
-                    style={styles.avatar}
-                  />
+                  <UserAvatar path={user?.profilePictureUrl} />
                 </View>
 
                 <Text style={[styles.userName, { color: colors.onSurface }]}>
@@ -229,11 +220,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 5,
-  },
-  avatar: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
   },
   avatarPlaceholder: {
     width: 120,

@@ -290,6 +290,8 @@ def test_starter_content_works_from_adding_a_list_to_the_daily_quiz(api):
     assert [item["wordCount"] for item in page["items"]] == [10] * 6
     body = {"listId": page["items"][0]["id"]}
     api.post("/api/v1/users/lists", json=body, headers=headers)
+    [mine] = api.get("/api/v1/users/lists", headers=headers).json()["payload"]
+    assert (mine["wordCount"], len(mine["categories"])) == (10, 1)
     quiz = api.get("/api/v1/quizzes/daily-quiz", headers=headers).json()["payload"]
     assert len(quiz) == 10
     assert all(len(word["quiz"]["options"]) == 4 for word in quiz)

@@ -34,12 +34,9 @@ export default function DiagnosticsScreen() {
 
       setEnvVars({
         API_URL: process.env.EXPO_PUBLIC_API_URL || "Not set",
-        CLERK_KEY: process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY
-          ? `${process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY.substring(
-              0,
-              8
-            )}...`
-          : "Not set",
+        COGNITO_REGION: process.env.EXPO_PUBLIC_COGNITO_REGION || "Not set",
+        COGNITO_CLIENT_ID:
+          process.env.EXPO_PUBLIC_COGNITO_CLIENT_ID || "Not set",
       });
     } catch (e) {
       console.error("Failed to load diagnostic data:", e);

@@ -1,10 +1,8 @@
 import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Alert } from "react-native";
 import { useRouter } from "expo-router";
-import { useUser } from "@clerk/clerk-expo";
 
 import { useAppTheme } from "@/src/contexts/ThemeContext";
-import { useAuth } from "@/src/contexts/AuthContext";
 import { useStore } from "@/src/stores/store";
 import {
   SettingSection,
@@ -16,54 +14,29 @@ import { CustomSnackbar } from "@/src/components/CustomSnackbar";
 const SettingsScreen = () => {
   const router = useRouter();
   const { colors } = useAppTheme();
-  const { logout } = useAuth();
-  const { user } = useUser();
+  const logout = useStore((state) => state.logout);
   const preferences = useStore((state) => state.user?.preferences);
   const updatePreferences = useStore((state) => state.updatePreferences);
   const setHasOnboarded = useStore((state) => state.setHasOnboarded);
   const [snackbarVisible, setSnackbarVisible] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
 
-  const handleUpdatePreferences = async () => {
-    try {
-      updatePreferences({
+  const showProblem = (problem: string | null) => {
+    if (!problem) return;
+    setSnackbarMessage(problem);
+    setSnackbarVisible(true);
+  };
+
+  const handleThemeChange = async () =>
+    showProblem(
+      await updatePreferences({
         theme: preferences?.theme === "dark" ? "light" : "dark",
-      });
-
-      const oldPreferences = Object.assign(
-        {},
-        user?.unsafeMetadata.preferences
-      );
-
-      await user?.update({
-        unsafeMetadata: {
-          ...user.unsafeMetadata,
-          preferences: {
-            ...oldPreferences,
-            theme: preferences?.theme === "dark" ? "light" : "dark",
-          },
-        },
-      });
-    } catch (error) {
-      console.error("Update preferences failed:", error);
-    }
-  };
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-    } catch (error) {
-      console.error("Logout failed:", error);
-    }
-  };
+      })
+    );
 
   const handleResetOnboarding = async () => {
-    try {
-      setHasOnboarded(false);
-      handleLogout();
-    } catch (error) {
-      console.error("Reset onboarding failed:", error);
-    }
+    await setHasOnboarded(false);
+    await logout();
   };
 
   return (
@@ -122,7 +95,7 @@ const SettingsScreen = () => {
             title={preferences?.theme === "dark" ? "Dark" : "Light"}
             titleColor={colors.onSurface}
             value={preferences?.theme === "dark"}
-            onValueChange={handleUpdatePreferences}
+            onValueChange={handleThemeChange}
           />
         </SettingSection>
 
@@ -163,7 +136,7 @@ const SettingsScreen = () => {
             icon="logout"
             title="Log out"
             titleColor={colors.onSurface}
-            onPress={handleLogout}
+            onPress={logout}
             iconColor={colors.error}
           />
         </SettingSection>

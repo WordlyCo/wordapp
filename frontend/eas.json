@@ -6,20 +6,24 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "environment": "development"
     },
     "debug": {
       "distribution": "internal",
       "env": {
         "APP_VARIANT": "debug",
         "EXPO_PUBLIC_ENABLE_DEBUG": "true"
-      }
+      },
+      "environment": "preview"
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "environment": "preview"
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "environment": "production"
     }
   },
   "submit": {

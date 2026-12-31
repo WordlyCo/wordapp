@@ -1,4 +1,3 @@
-import * as WebBrowser from "expo-web-browser";
 import React from "react";
 import { View, StyleSheet, Image, ScrollView } from "react-native";
 import { Text, Button } from "react-native-paper";
@@ -6,10 +5,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useAuthNavigation } from "@/src/features/auth/navigation";
 
-WebBrowser.maybeCompleteAuthSession();
-
 export default function WelcomeScreen() {
-  const { goToLogin } = useAuthNavigation();
+  const { goToLogin, goToRegister } = useAuthNavigation();
   const { colors } = useAppTheme();
 
   return (
@@ -45,7 +42,7 @@ export default function WelcomeScreen() {
           <View style={styles.buttonContainer}>
             <Button
               mode="contained"
-              onPress={goToLogin}
+              onPress={goToRegister}
               style={styles.button}
               contentStyle={styles.buttonContent}
             >

@@ -22,7 +22,7 @@ import Animated, {
   interpolate,
   Extrapolate,
 } from "react-native-reanimated";
-import debounce from "lodash/debounce";
+import { debounce } from "@/lib/utils";
 
 const FILTERS = [
   { id: "all", label: "All Lists" },

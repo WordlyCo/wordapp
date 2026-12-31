@@ -37,7 +37,16 @@ class ListService:
         try:
             async with self.pool.acquire() as conn:
                 list_data = await conn.fetchrow(
-                    "SELECT * FROM lists WHERE id = $1", list_id
+                    """
+                    SELECT lists.*,
+                        (SELECT count(*) FROM list_words
+                         WHERE list_id = lists.id) AS word_count,
+                        ARRAY(SELECT c.name FROM categories c
+                              JOIN list_categories lc ON lc.category_id = c.id
+                              WHERE lc.list_id = lists.id ORDER BY c.name) AS categories
+                    FROM lists WHERE id = $1
+                    """,
+                    list_id,
                 )
 
                 in_users_bank = False
@@ -62,6 +71,8 @@ class ListService:
                     icon_name=list_data["icon_name"],
                     created_at=list_data["created_at"],
                     updated_at=list_data["updated_at"],
+                    word_count=list_data["word_count"],
+                    categories=list_data["categories"],
                     in_users_bank=in_users_bank,
                     is_favorite=is_favorite,
                 )
@@ -299,9 +310,7 @@ class ListService:
 
         try:
             async with self.pool.acquire() as conn:
-                total_items_record = await conn.fetchrow(
-                    count_query, category_id
-                )
+                total_items_record = await conn.fetchrow(count_query, category_id)
                 total_items = total_items_record["count"] if total_items_record else 0
 
                 if total_items > 0:

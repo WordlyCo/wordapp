@@ -1,3 +1,4 @@
+import { photoUrl } from "@/lib/api";
 import { TopFiveUser } from "@/src/types/user";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { ScrollView, StyleSheet, View } from "react-native";
@@ -53,7 +54,7 @@ export const TopUsers: React.FC<TopUsersProps> = ({
                 {user.profilePictureUrl ? (
                   <Avatar.Image
                     size={50}
-                    source={{ uri: user.profilePictureUrl }}
+                    source={{ uri: photoUrl(user.profilePictureUrl) }}
                     style={styles.topUserAvatar}
                   />
                 ) : (

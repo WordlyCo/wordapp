@@ -47,7 +47,7 @@ export const WordListCard = ({
   const { colors } = useAppTheme();
   const difficultyColor = getDifficultyColor(list.difficultyLevel, colors);
 
-  const categoryIcon = getCategoryIcon(list.imageUrl || "");
+  const categoryIcon = getCategoryIcon(list.iconName || "");
 
   const renderButton = () => {
     if (shouldShowAddToListButton) {
