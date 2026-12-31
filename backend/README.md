@@ -38,6 +38,11 @@ The database tests are skipped unless you point them at an empty database whose 
 docker exec database createdb -U postgres wordapp_test
 TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/wordapp_test python -m pytest
 ```
+GitHub runs all of these, database tests included, on every pull request.
+
+### Deploy
+Merge into `main`, then approve the deploy on GitHub. See [infra/README.md](../infra/README.md#deploy-from-github).
+
 ### Who can call what
 - The app signs in with Amazon Cognito and sends the access token. The API checks it against the public keys of `COGNITO_USER_POOL_ID`, and that it was issued to `COGNITO_CLIENT_ID`.
 - A user's database record is created on their first request, from their verified Cognito email.

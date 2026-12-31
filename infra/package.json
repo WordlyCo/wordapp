@@ -4,8 +4,8 @@
   "scripts": {
     "check": "tsc --noEmit && node --import tsx --test test/*.test.ts",
     "synth": "cdk synth --quiet",
-    "diff": "cdk diff",
-    "deploy": "cdk deploy"
+    "diff": "cdk diff WordApp",
+    "deploy": "cdk deploy WordApp"
   },
   "dependencies": {
     "aws-cdk-lib": "^2.280.1",
