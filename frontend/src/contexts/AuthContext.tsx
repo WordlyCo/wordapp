@@ -4,6 +4,7 @@ import { Button, Text } from "react-native-paper";
 import { SplashScreen, useRouter, useSegments } from "expo-router";
 import { restoreSession, useSession } from "@/lib/session";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { APP_NAME } from "@/src/platform";
 import { useStore } from "@/src/stores/store";
 
 /** Decides which part of the app you see: welcome, onboarding or the app. */
@@ -56,7 +57,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       {children}
       {cannotLoad && (
         <View style={[styles.cover, { backgroundColor: colors.background }]}>
-          <Text variant="headlineSmall">Can&apos;t reach WordApp</Text>
+          <Text variant="headlineSmall">Can&apos;t reach {APP_NAME}</Text>
           <Text variant="bodyMedium" style={styles.text}>
             Check your internet connection and try again. If that doesn&apos;t
             help, the problem is on our side.

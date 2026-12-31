@@ -27,6 +27,8 @@
       }
     },
     "web": {
+      "name": "Word Heist",
+      "shortName": "Word Heist",
       "bundler": "metro",
       "output": "single",
       "favicon": "./assets/images/favicon.png"

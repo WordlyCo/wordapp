@@ -1,4 +1,5 @@
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { APP_NAME } from "@/src/platform";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import React from "react";
 import { View, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
@@ -30,7 +31,7 @@ const PrivacyPolicyScreen = () => {
       <View style={styles.content}>
         <Text style={styles.section}>Last updated: December 2026</Text>
         <Text style={styles.paragraph}>
-          WordApp collects only what’s needed to run and improve your learning
+          {APP_NAME} collects only what’s needed to run and improve your learning
           experience—your email for account sign‑in and your quiz activity (word
           lists, streaks & diamonds). We never sell your personal data. You can delete your account at any time from settings and all your
           data will be permanently removed.

@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
+import { APP_NAME } from "@/src/platform";
 import {
   SettingSection,
   SettingButton,
@@ -37,7 +38,7 @@ const SettingsScreen = () => {
     );
 
   const contactUs = () =>
-    Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=WordApp`).catch(() =>
+    Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(APP_NAME)}`).catch(() =>
       showProblem(`Email us at ${CONTACT_EMAIL}`)
     );
 

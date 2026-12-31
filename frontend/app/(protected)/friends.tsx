@@ -4,7 +4,7 @@ import { PlayerMenu } from "@/src/components/PlayerMenu";
 import { GameButton } from "@/src/components/ui";
 import { UserAvatar } from "@/src/components/UserAvatar";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
-import { confirm, shareText } from "@/src/platform";
+import { APP_NAME, confirm, shareText } from "@/src/platform";
 import { useStore } from "@/src/stores/store";
 import { Friend, Friends } from "@/src/types/games";
 import { fonts } from "@/src/theme";
@@ -97,7 +97,7 @@ export default function FriendsScreen() {
             <Button
               icon="share-variant"
               onPress={() =>
-                shareText(`Add me on WordApp! My username is ${username}`)
+                shareText(`Add me on ${APP_NAME}! My username is ${username}`)
               }
             >
               Share
