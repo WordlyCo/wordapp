@@ -10,15 +10,10 @@ type Props = {
   localUri?: string | null;
   size?: number;
   /** Behind the icon, for someone without a photo. */
-  color?: string;
+  color?: string | null;
 };
 
-export const UserAvatar = ({
-  path,
-  localUri,
-  size = 120,
-  color = palette.violet,
-}: Props) => {
+export const UserAvatar = ({ path, localUri, size = 120, color }: Props) => {
   const uri = localUri ?? photoUrl(path);
   return uri ? (
     <Avatar.Image size={size} source={{ uri }} />
@@ -27,7 +22,7 @@ export const UserAvatar = ({
       size={size}
       icon="account"
       color={palette.white}
-      style={{ backgroundColor: color }}
+      style={{ backgroundColor: color ?? palette.violet }}
     />
   );
 };

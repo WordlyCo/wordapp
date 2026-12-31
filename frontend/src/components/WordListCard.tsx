@@ -4,7 +4,13 @@ import { haptics, palette, radius, space } from "@/src/theme";
 import { WordList } from "@/src/types/lists";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import {
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  View,
+  ViewStyle,
+} from "react-native";
 
 export const listIcon = (name: string | undefined): IconName =>
   name && name in MaterialCommunityIcons.glyphMap
@@ -31,16 +37,18 @@ interface WordListCardProps {
     color: string;
     onPress: () => void;
   };
+  style?: StyleProp<ViewStyle>;
 }
 
 export const WordListCard: React.FC<WordListCardProps> = ({
   list,
   onPress,
   action,
+  style,
 }) => {
   const { colors } = useAppTheme();
   return (
-    <View>
+    <View style={style}>
       <Pressy
         accessibilityLabel={list.name}
         accessibilityHint={list.description}

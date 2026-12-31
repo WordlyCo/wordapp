@@ -1,4 +1,4 @@
-# WordApp (iPhone and Android)
+# WordApp (iPhone, Android and web)
 
 Expo SDK 58. Sign-in uses Amazon Cognito (`lib/cognito.ts`, `lib/session.ts`); everything else comes from our backend (`lib/api.ts`, `src/stores/slice.ts`).
 
@@ -36,3 +36,13 @@ First deploy the backend ([../infra/README.md](../infra/README.md)). It prints t
 Steps 3 to 5 need access to the Apple developer team that owns `com.nverkhachoyan.wordapp`.
 
 Before the next release, raise `version` in `app.json`. Expo raises the build number.
+
+## The website
+
+The same code also builds a website. Windows at least 900 pixels wide get a side menu and wider pages (`src/hooks/useWide.ts`); smaller ones look like the phone app. What a browser does differently, such as sharing and storing the sign-in, is in `src/platform/index.web.ts`.
+
+- Try it: `yarn web`
+- Build it: `yarn build:web`. The site is then in `dist`.
+- Publish `dist` with any static host. Every address has to return `index.html`, or reloading a page fails.
+
+The backend only answers websites it knows. Add the site's address, such as `https://example.com`, to `ALLOWED_ORIGINS` on the server, or signing in works but nothing loads.

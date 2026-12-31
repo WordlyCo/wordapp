@@ -3,9 +3,10 @@
  *
  * The access token proves who you are for an hour and lives only in memory.
  * The refresh token gets new access tokens for 90 days, so it is kept in the
- * phone's encrypted storage (Keychain on iPhone, Keystore on Android).
+ * phone's encrypted storage (Keychain on iPhone, Keystore on Android), or the
+ * browser's storage on the web.
  */
-import * as SecureStore from "expo-secure-store";
+import { deleteSecret, readSecret, saveSecret } from "@/src/platform";
 import { create } from "zustand";
 import * as cognito from "./cognito";
 
@@ -35,7 +36,7 @@ export const restoreSession = () => (restoring ??= loadSavedSession());
 
 const loadSavedSession = async () => {
   try {
-    refreshToken = await SecureStore.getItemAsync(STORAGE_KEY);
+    refreshToken = await readSecret(STORAGE_KEY);
   } catch (error) {
     // Happens when a phone backup is restored on another phone.
     console.error("Could not read the saved session:", error);
@@ -47,7 +48,7 @@ export const signIn = async (email: string, password: string) => {
   const tokens = await cognito.signIn(email, password);
   keepAccessToken(tokens);
   refreshToken = tokens.refreshToken ?? null;
-  if (refreshToken) await SecureStore.setItemAsync(STORAGE_KEY, refreshToken);
+  if (refreshToken) await saveSecret(STORAGE_KEY, refreshToken);
   useSession.setState({ status: "signedIn" });
 };
 
@@ -56,7 +57,7 @@ export const clearSession = async () => {
   accessToken = null;
   refreshing = null;
   useSession.setState({ status: "signedOut" });
-  await SecureStore.deleteItemAsync(STORAGE_KEY).catch((error) =>
+  await deleteSecret(STORAGE_KEY).catch((error) =>
     console.error("Could not remove the saved session:", error)
   );
 };

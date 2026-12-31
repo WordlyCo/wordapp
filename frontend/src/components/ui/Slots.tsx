@@ -1,4 +1,5 @@
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { COLUMN } from "@/src/hooks/useWide";
 import { palette, radius } from "@/src/theme";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -52,7 +53,10 @@ export const Slots: React.FC<SlotsProps> = ({
   const input = useRef<React.ComponentRef<typeof TextInput>>(null);
   const [focused, setFocused] = useState(false);
   const shake = useSharedValue(0);
-  const box = Math.min(48, (width - SIDES - GAP * (length - 1)) / length);
+  const box = Math.min(
+    48,
+    (Math.min(width, COLUMN) - SIDES - GAP * (length - 1)) / length
+  );
 
   useEffect(() => {
     if (!shakeCue) return;

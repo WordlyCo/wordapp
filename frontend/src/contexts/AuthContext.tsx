@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import { Button, Text } from "react-native-paper";
-import { SplashScreen, useRouter } from "expo-router";
+import { SplashScreen, useRouter, useSegments } from "expo-router";
 import { restoreSession, useSession } from "@/lib/session";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
@@ -9,6 +9,8 @@ import { useStore } from "@/src/stores/store";
 /** Decides which part of the app you see: welcome, onboarding or the app. */
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
+  // In a browser, a page can be reloaded or opened from its address.
+  const inside = useSegments()[0] === "(protected)" && Platform.OS === "web";
   const { colors } = useAppTheme();
   const status = useSession((state) => state.status);
   const user = useStore((state) => state.user);
@@ -39,7 +41,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     if (!isReady) return;
     if (status === "signedOut") router.replace("/(public)");
     else if (hasUser && !hasOnboarded) router.replace("/(auth)/onboarding");
-    else if (hasUser) router.replace("/(protected)/(tabs)/home");
+    else if (hasUser && !inside) router.replace("/(protected)/(tabs)/home");
   }, [isReady, status, hasUser, hasOnboarded, router]);
 
   const cannotLoad =
