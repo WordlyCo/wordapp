@@ -21,6 +21,8 @@ from app.services.games import (
 from app.services.users import UserService, get_user_service
 
 DIAMONDS_PER_CLUE_LEFT = 2
+# Everyone gets the same word, so it's neither too easy nor too rare.
+HEIST_LEVELS = (3, 7)
 
 
 def hide_word(word: str, text: str) -> str:
@@ -128,10 +130,12 @@ class HeistService:
                 SELECT $1, w.id FROM words w
                 LEFT JOIN daily_words d ON d.word_id = w.id
                 GROUP BY w.id
-                ORDER BY MAX(d.day) NULLS FIRST, RANDOM()
+                ORDER BY MAX(d.day) NULLS FIRST,
+                    w.level BETWEEN $2 AND $3 DESC, RANDOM()
                 LIMIT 1
                 ON CONFLICT DO NOTHING""",
                 day,
+                *HEIST_LEVELS,
             )
             record = await self.pool.fetchrow(query, day)
         if not record:

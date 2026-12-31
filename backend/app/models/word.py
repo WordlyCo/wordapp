@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import Optional, List
+from pydantic import Field
 from .base import BaseEntity
 from .quiz import QuizCreate
 from .quiz import Quiz
@@ -11,6 +12,7 @@ class Word(BaseEntity):
     definition: str
     part_of_speech: Optional[str] = None
     difficulty_level: str
+    level: Optional[int] = Field(None, ge=1, le=10)
     etymology: Optional[str] = None
     usage_notes: Optional[str] = None
     audio_url: Optional[str] = None

@@ -1,8 +1,6 @@
-import json
-
 import pytest
 
-from app.seed import CONTENT
+from app.content.bank import read_content
 from app.services.text_filter import is_offensive
 
 
@@ -19,14 +17,14 @@ def test_offensive_text_is_caught(text):
     "text",
     ["a bunch of grapes", "to snigger quietly", "a class assessment", "Scunthorpe",
      "a peacock", "the therapist", "learner-5a1c9f00", "a cocktail", "to push it hard",
-     "analysis of data", "a b c", "an assassin", "Dickens", "accumulate", ""],
+     "analysis of data", "a b c", "spiced tea and spices", "an assassin", "Dickens", "accumulate", ""],
 )  # fmt: skip
 def test_ordinary_text_is_allowed(text):
     assert not is_offensive(text)
 
 
 def test_our_own_words_pass():
-    for word_list in json.loads(CONTENT.read_text(encoding="utf-8"))["lists"]:
+    for word_list in read_content()["lists"]:
         for word in word_list["words"]:
             for text in (word["word"], word["definition"], *word["examples"]):
                 assert not is_offensive(text), text

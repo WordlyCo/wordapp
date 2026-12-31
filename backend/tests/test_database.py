@@ -291,10 +291,9 @@ def test_starter_content_works_from_adding_a_list_to_the_daily_quiz(api):
     run_seed()
     headers = signed_in("new")
     page = api.get("/api/v1/lists/?per_page=100", headers=headers).json()["payload"]
-    counts = [item["wordCount"] for item in page["items"]]
-    assert (len(counts), sum(counts)) == (28, 500)
-    [everyday] = [i for i in page["items"] if i["name"] == "Everyday Upgrades"]
-    body = {"listId": everyday["id"]}
+    assert sorted(item["wordCount"] for item in page["items"]) == [10] * 6 + [20] * 50
+    [first] = [i for i in page["items"] if i["name"] == "Everyday Upgrades"]
+    body = {"listId": first["id"]}
     api.post("/api/v1/users/lists", json=body, headers=headers)
     [mine] = api.get("/api/v1/users/lists", headers=headers).json()["payload"]
     assert (mine["wordCount"], len(mine["categories"])) == (10, 1)

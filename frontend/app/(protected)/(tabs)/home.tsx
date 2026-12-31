@@ -1,4 +1,5 @@
-import React, { useEffect } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
+import React, { useCallback, useEffect } from "react";
 import { View, StyleSheet } from "react-native";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import Animated, {
@@ -11,6 +12,7 @@ import {
   LearningInsights,
 } from "@/src/features/home/components";
 import { HeistCard } from "@/src/features/heist/components/HeistCard";
+import { LevelCard } from "@/src/features/levels/components/LevelCard";
 import { useStore } from "@/src/stores/store";
 import { usePulsate } from "@/src/hooks/usePulsate";
 
@@ -22,7 +24,25 @@ export default function HomeScreen() {
   const fetchUser = useStore((state) => state.getMe);
   const isFetchingUser = useStore((state) => state.isFetchingUser);
 
+  const router = useRouter();
+  const level = useStore((state) => state.level);
+  const fetchLevel = useStore((state) => state.fetchLevel);
+  // Null means they never took or skipped the check.
+  const needsLevel = useStore(
+    (state) => state.user?.preferences?.wordLevel === null
+  );
+
   const pulsate = usePulsate();
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchLevel();
+    }, [fetchLevel])
+  );
+
+  useEffect(() => {
+    if (needsLevel) router.push("/(protected)/level-check");
+  }, [needsLevel, router]);
 
   useEffect(() => {
     fetchUser();
@@ -50,6 +70,12 @@ export default function HomeScreen() {
           isLoading={isFetchingUser}
           pulsate={pulsate}
         />
+        {level && (
+          <LevelCard
+            level={level}
+            onPress={() => router.push("/(protected)/level-check")}
+          />
+        )}
         <HeistCard />
         <QuickActions isLoading={isFetchingUser} pulsate={pulsate} />
         <DailyProgress

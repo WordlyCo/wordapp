@@ -17,6 +17,9 @@ from app.services.users import UserService, get_user_service
 CARDS_PER_ROUND = 10
 CORRECT_REWARD = 1
 FOOLED_REWARD = 1
+# Levels between the word and the player; one either way makes no difference.
+HOW_FAR = """GREATEST(1, ABS(w.level - (
+    SELECT COALESCE(word_level, 1) FROM user_preferences WHERE user_id = $1)))"""
 
 
 def tidy(definition: str) -> str:
@@ -33,8 +36,8 @@ class FakeService:
     async def get_round(self, user_id: int) -> List[FakeCard]:
         """Words not answered today: friends' fakes and own words come first."""
         rows = await self.pool.fetch(
-            f"""SELECT w.id, w.word, w.part_of_speech, w.definition, f.fake, o.other
-            FROM words w
+            f"""WITH round AS MATERIALIZED (
+            SELECT w.*, f.fake FROM words w
             LEFT JOIN word_progress p ON p.word_id = w.id AND p.user_id = $1
             LEFT JOIN LATERAL (
                 SELECT d.definition AS fake FROM fake_definitions d
@@ -43,17 +46,23 @@ class FakeService:
                                   WHERE a.fake_id = d.id AND a.user_id = $1)
                 ORDER BY RANDOM() LIMIT 1
             ) f ON TRUE
+            WHERE NOT EXISTS (SELECT 1 FROM fake_answers a
+                WHERE a.user_id = $1 AND a.word_id = w.id AND a.day = $2)
+            ORDER BY f.fake IS NULL, p.word_id IS NULL, {HOW_FAR}, RANDOM()
+            LIMIT $3
+            )
+            SELECT w.id, w.word, w.part_of_speech, w.definition, w.fake, o.other
+            FROM round w
             LEFT JOIN LATERAL (
                 SELECT x.definition AS other FROM words x
                 WHERE x.definition <> w.definition
+                  -- A close meaning would make the card unfair.
+                  AND NOT (x.word::text || COALESCE(x.synonyms, '{{}}'))
+                      && (w.word::text || COALESCE(w.synonyms, '{{}}'))
                 ORDER BY x.part_of_speech IS NOT DISTINCT FROM w.part_of_speech DESC,
-                    RANDOM()
+                    ABS(x.level - w.level) > 1, RANDOM()
                 LIMIT 1
-            ) o ON TRUE
-            WHERE NOT EXISTS (SELECT 1 FROM fake_answers a
-                WHERE a.user_id = $1 AND a.word_id = w.id AND a.day = $2)
-            ORDER BY f.fake IS NULL, p.word_id IS NULL, RANDOM()
-            LIMIT $3""",
+            ) o ON TRUE""",
             user_id,
             today(),
             CARDS_PER_ROUND,
@@ -130,12 +139,12 @@ class FakeService:
 
     async def get_word_to_fake(self, user_id: int) -> Optional[WordToFake]:
         row = await self.pool.fetchrow(
-            """SELECT w.id AS word_id, w.word, w.part_of_speech, w.definition
+            f"""SELECT w.id AS word_id, w.word, w.part_of_speech, w.definition
             FROM words w
             LEFT JOIN word_progress p ON p.word_id = w.id AND p.user_id = $1
             WHERE NOT EXISTS (SELECT 1 FROM fake_definitions d
                 WHERE d.author_id = $1 AND d.word_id = w.id)
-            ORDER BY p.word_id IS NULL, RANDOM() LIMIT 1""",
+            ORDER BY p.word_id IS NULL, {HOW_FAR}, RANDOM() LIMIT 1""",
             user_id,
         )
         return WordToFake(**row) if row else None

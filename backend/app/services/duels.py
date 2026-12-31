@@ -121,7 +121,10 @@ class DuelService:
                 AND LEAST(d.challenger_id, d.opponent_id) = LEAST($1::int, $2::int)
                 AND GREATEST(d.challenger_id, d.opponent_id)
                     = GREATEST($1::int, $2::int)
-            ), p.word_id IS NULL, RANDOM() LIMIT 1""",
+            ), p.word_id IS NULL, ABS(w.level - (
+                SELECT MIN(COALESCE(word_level, 1)) FROM user_preferences
+                WHERE user_id IN ($1, $2)
+            )), RANDOM() LIMIT 1""",
             user_id,
             friend_id,
         )

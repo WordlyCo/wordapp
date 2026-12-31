@@ -18,6 +18,7 @@ from app.models.word import Word
 from app.config.db import get_pool
 from fastapi import Depends
 from app.models.user import User, UserList, UserPreferences
+from app.services.games import move_up
 from app.services.lists import ListService, get_list_service
 from app.services.safety import hidden
 from app.models.list import WordList
@@ -432,6 +433,7 @@ class UserService:
                     progress_data.success_count or 0,
                     progress_data.number_of_times_to_practice or 5,
                 )
+                await move_up(self.pool, user_id)
                 await self.update_user_streak(user_id)
                 return WordProgress(**new_record)
 
@@ -477,6 +479,7 @@ class UserService:
             """
 
             updated_record = await self.pool.fetchrow(update_query, *params)
+            await move_up(self.pool, user_id)
             await self.update_user_streak(user_id)
             return WordProgress(**updated_record)
 

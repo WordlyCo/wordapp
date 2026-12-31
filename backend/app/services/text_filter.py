@@ -16,7 +16,7 @@ WHOLE = (
     "vagina", "cum", "jizz", "nazi", "kys", "paki", "dyke", "boner", "anal", "pedo",
     "bastard", "piss", "ass", "arse", "sex", "sexy", "nude", "nudes",
 )  # fmt: skip
-HARMLESS = re.compile(r"snigger|shitake|matsushita")
+HARMLESS = re.compile(r"snigger|shitake|matsushita|spice[sd]")
 LOOKALIKES = str.maketrans("013457@$!", "oieastasi")
 
 ANYWHERE_PATTERN = re.compile("|".join(ANYWHERE))

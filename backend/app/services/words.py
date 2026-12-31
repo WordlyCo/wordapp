@@ -5,6 +5,10 @@ from typing import List
 from fastapi import Depends
 
 
+# For words added without an exact level.
+LEVELS = {"beginner": 2, "intermediate": 5, "advanced": 9}
+
+
 class WordService:
     def __init__(self, pool: asyncpg.Pool):
         self.pool = pool
@@ -27,8 +31,9 @@ class WordService:
                     etymology,
                     usage_notes,
                     audio_url,
-                    image_url
-                    ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+                    image_url,
+                    level
+                    ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
                     RETURNING *
                     """,
                         word.word,
@@ -43,6 +48,7 @@ class WordService:
                         word.usage_notes,
                         word.audio_url,
                         word.image_url,
+                        word.level or LEVELS.get(word.difficulty_level, 1),
                     )
                     return Word(**db_word)
         except asyncpg.UniqueViolationError:

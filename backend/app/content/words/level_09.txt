@@ -1,0 +1,105 @@
+# Debate Club | Study | podium | Demanding words for argument and analysis
+abstruse | a | very hard to understand because it is so complex | arcane, esoteric | straightforward | Few readers finished his abstruse book on logic.
+adamant | a | refusing to change your mind | unyielding, resolute | flexible | She was adamant that she had locked the door.
+assuage | v | to make a bad feeling less strong | soothe, relieve | intensify | Nothing could assuage his guilt.
+circumspect | a | thinking carefully before acting or speaking | wary, guarded | rash | Bankers have become more circumspect about lending.
+cogent | a | strong and convincing | persuasive, forceful | unconvincing | She made a cogent case for lower fees.
+conundrum | n | a confusing and difficult problem | puzzle, riddle | - | How to feed everyone is still a conundrum.
+corroborate | v | to give evidence that supports a claim | confirm, back up | contradict | Two neighbors were able to corroborate her story.
+dichotomy | n | a sharp split between two different things | division, contrast | unity | There is a dichotomy between what he says and does.
+disingenuous | a | pretending to know less or be more honest than you are | insincere, two-faced | sincere | It is disingenuous to claim you never saw the memo.
+equivocal | a | having more than one possible meaning, often on purpose | noncommittal, ambiguous | unequivocal | He gave an equivocal reply about his plans.
+exacerbate | v | to make a problem more severe | intensify, worsen | soothe | Closing the road will exacerbate the traffic problem.
+extrapolate | v | to use known facts to guess what comes next | project, forecast | - | We can extrapolate future sales from these figures.
+fallacious | a | based on a mistaken belief | erroneous, flawed | sound | The whole argument rests on a fallacious assumption.
+incongruous | a | out of place with what is around it | out of place, jarring | fitting | The plastic chair looked incongruous in the palace.
+incontrovertible | a | so clearly true that nobody can argue | undeniable, indisputable | debatable | The photo is incontrovertible proof that he was there.
+nebulous | a | not clear or exact | vague, hazy | definite | He has only a nebulous idea of what he wants.
+ostensible | a | seeming to be true but perhaps not | apparent, supposed | real | The ostensible reason for her visit was to return a book.
+specious | a | seeming right but actually wrong | misleading, unsound | genuine | Do not be fooled by such specious logic.
+substantiate | v | to support a claim with facts | prove, validate | disprove | Can you substantiate these charges?
+tenuous | a | very weak or thin | flimsy, shaky | solid | The link between the two cases is tenuous.
+# Difficult People | Everyday | emoticon-devil-outline | Pointed words for human faults
+abrasive | a | rude in a way that annoys people | caustic, harsh | gentle | His abrasive manner lost him many friends.
+avarice | n | an extreme desire for money | greed, acquisitiveness | generosity | The miser was known for his avarice.
+belligerent | a | eager to fight or argue | aggressive, combative | peaceable | A belligerent customer started to shout.
+cantankerous | a | often angry and always complaining | bad-tempered, crotchety | good-natured | The cantankerous old man yelled at the birds.
+churlish | a | rude in a sulky, unfriendly way | boorish, surly | gracious | It would be churlish to refuse her kind offer.
+complicit | a | involved with others in doing wrong | implicated, involved | innocent | The guard was complicit in the escape.
+contentious | a | likely to cause argument | controversial, debatable | uncontroversial | Parking is a contentious issue in our street.
+deride | v | to laugh at someone as if they are worthless | ridicule, mock | respect | Critics were quick to deride his first film.
+duplicitous | a | saying one thing and doing another | two-faced, deceitful | straightforward | The duplicitous agent worked for both sides.
+haughty | a | proud and unfriendly to those you think are below you | arrogant, snobbish | humble | The haughty duchess ignored the cook.
+hypocrite | n | a person who does not practice what they preach | phony, fraud | - | He called me a hypocrite for smoking after my health talk.
+indolent | a | avoiding effort or activity | lazy, slothful | industrious | The indolent cat slept all afternoon.
+insolent | a | rude to someone who should be respected | impudent, cheeky | respectful | The insolent pupil laughed at the head teacher.
+irascible | a | becoming angry very easily | short-tempered, testy | easygoing | His irascible father shouted at the television.
+narcissist | n | a person who admires themselves far too much | egotist, self-admirer | - | A narcissist rarely says sorry.
+negligent | a | failing to take proper care | careless, neglectful | careful | The hospital was found negligent.
+obstinate | a | refusing to change even when it is wise to | pigheaded, headstrong | compliant | The obstinate mule would not move an inch.
+petulant | a | sulky and bad-tempered like a child | sulky, peevish | good-humored | The petulant star walked off the set.
+sycophant | n | a person who flatters the powerful to gain favor | flatterer, yes-man | - | The king trusted no sycophant at court.
+unscrupulous | a | having no moral principles | dishonest, unprincipled | honorable | Unscrupulous traders sold fake tickets.
+# Noble Qualities | Everyday | shield-star-outline | Uplifting words for admirable people
+affable | a | pleasant and easy to talk to | genial, good-natured | unfriendly | Our affable guide knew everyone in town.
+assiduous | a | working hard with constant care | hardworking, industrious | lazy | Years of assiduous study made her an expert.
+clemency | n | mercy shown to someone who has done wrong | mercy, leniency | ruthlessness | The prisoner begged the governor for clemency.
+decorum | n | polite and proper behavior | propriety, good manners | impropriety | The judge asked for decorum in the courtroom.
+discerning | a | showing good taste and judgment | discriminating, perceptive | undiscerning | This is a shop for discerning tea drinkers.
+ebullient | a | full of joyful energy | exuberant, bubbly | downcast | The ebullient winner hugged the judges.
+equanimity | n | calmness even under stress | composure, calm | agitation | He accepted the bad news with equanimity.
+erudite | a | having great knowledge from study | learned, scholarly | ignorant | The erudite professor speaks nine languages.
+fortitude | n | strength of mind in pain or trouble | endurance, backbone | weakness | She faced her illness with fortitude.
+gallant | a | brave, noble and polite | chivalrous, heroic | cowardly | The gallant soldiers held the bridge.
+ingenious | a | very clever and original | inventive, brilliant | unimaginative | He made an ingenious trap out of string.
+integrity | n | the quality of being honest and having strong morals | honesty, uprightness | dishonesty | No one doubts the judge's integrity.
+intrepid | a | without fear, especially when exploring | fearless, daring | fearful | The intrepid climbers set off at dawn.
+judicious | a | showing wise and careful choices | wise, prudent | unwise | With judicious planning, the food lasted all winter.
+lenient | a | not strict when punishing | merciful, soft | strict | The teacher was lenient with the late students.
+perspicacious | a | quick to see and understand things clearly | insightful, astute | unobservant | A perspicacious detective noticed the clean shoes.
+philanthropy | n | giving money and help to those in need | charity, generosity | - | His philanthropy paid for three hospitals.
+sagacious | a | wise in a deep, experienced way | wise, sage | foolish | The sagacious chief avoided a war.
+unassuming | a | quiet and not wanting attention | modest, unpretentious | showy | The famous author is surprisingly unassuming.
+vivacious | a | lively and attractive in spirit | animated, spirited | listless | The vivacious host kept us laughing.
+# Passing Moments | Study | timer-sand | Words for time, change and memory
+antiquated | a | too old to be useful now | old-fashioned, outmoded | up-to-date | The school still uses an antiquated heating system.
+archaic | a | belonging to a much earlier time | ancient, primitive | contemporary | Thou is an archaic form of you.
+commemorate | v | to honor the memory of a person or event | honor, celebrate | - | A statue was built to commemorate the victory.
+contemporary | a | living or happening now | present-day, current | old-fashioned | She collects contemporary art.
+cursory | a | quick and without attention to detail | hasty, superficial | thorough | He gave the letter a cursory glance.
+fleeting | a | passing very quickly | momentary, short-lived | lasting | I caught a fleeting look at the thief.
+harbinger | n | a sign that something is coming | herald, omen | - | The robin is a harbinger of spring.
+hiatus | n | a pause in an activity | break, gap | continuation | The band returned after a five-year hiatus.
+impending | a | going to happen soon, often something bad | forthcoming, looming | remote | He was nervous about the impending exam.
+inaugurate | v | to open or begin something with a ceremony | launch, install | close | They will inaugurate the new stadium in May.
+interim | a | meant to last only until something final is ready | provisional, stopgap | permanent | An interim manager will run the club until June.
+lapse | n | a short failure in attention or memory | slip, failing | - | A brief lapse in concentration cost him the game.
+obliterate | v | to destroy something completely | wipe out, annihilate | build | A single bomb could obliterate the town.
+perennial | a | lasting or returning year after year | enduring, everlasting | short-lived | Lack of money is a perennial problem for the theater.
+precipitate | v | to make something bad happen sooner than expected | trigger, bring on | delay | One careless word could precipitate a crisis.
+precursor | n | something that comes before and leads to another thing | forerunner, predecessor | successor | The typewriter was a precursor of the computer.
+relic | n | an object that survives from the distant past | artifact, antique | - | The rusty sword is a relic of an old battle.
+retrospect | n | the act of looking back on the past | hindsight, review | prospect | In retrospect, we should have left earlier.
+tardy | a | late in arriving or happening | overdue, belated | punctual | He sent a tardy reply to my invitation.
+transient | a | staying only for a short time | passing, short-lived | permanent | The hostel serves a transient population of students.
+# The Expert's Desk | Work | briefcase-check-outline | High-level words for law, trade and policy
+accolade | n | an award or an expression of praise | honor, tribute | criticism | The Nobel Prize is the highest accolade in science.
+accrue | v | to increase bit by bit over time, like interest | accumulate, build up | decrease | Interest will accrue on the unpaid amount.
+acumen | n | the ability to judge well and decide quickly | shrewdness, sharpness | ignorance | Her business acumen made the shop a success.
+appease | v | to calm someone by giving them what they want | placate, pacify | enrage | A small refund did not appease the customer.
+apprise | v | to tell someone about something | inform, notify | - | Please apprise me of any changes.
+circumvent | v | to find a way around a rule or problem | bypass, sidestep | comply with | He tried to circumvent the tax laws.
+clout | n | the power to influence people | influence, pull | - | The union has a lot of clout in this city.
+culpable | a | deserving blame | guilty, at fault | blameless | The report found the driver culpable.
+defunct | a | no longer existing or working | extinct, discontinued | operational | He collects stamps from defunct countries.
+embezzle | v | to steal money you were trusted to look after | misappropriate, pilfer | - | The clerk managed to embezzle thousands.
+exonerate | v | to say officially that someone is not guilty | acquit, clear | convict | The new evidence will exonerate him.
+exorbitant | a | far more expensive than is fair | outrageous, sky-high | reasonable | The hotel charges exorbitant prices for water.
+indemnity | n | protection against possible loss or damage | insurance, security | - | The policy provides indemnity against fire.
+moratorium | n | an agreed stop to an activity for a time | suspension, freeze | - | The government declared a moratorium on whale hunting.
+nominal | a | very small compared with the usual amount | token, minimal | considerable | We pay a nominal rent of one dollar a year.
+onerous | a | needing a lot of tiring effort or worry | burdensome, taxing | easy | Caring for ten horses is an onerous duty.
+pecuniary | a | relating to money | financial, monetary | - | He had no pecuniary interest in the sale.
+remuneration | n | payment for work done | pay, salary | - | The post offers generous remuneration.
+rescind | v | to take back a law, order or offer | revoke, cancel | enact | The company may rescind its offer.
+stipulate | v | to state exactly what must be done | specify, set out | - | The rules stipulate that players must wear white.

@@ -1,14 +1,12 @@
-import json
 import re
-from pathlib import Path
 
 import pytest
 
+from app.content.bank import read_content
 from app.models.word import Word
 from app.services.heist import hide_word, make_clues
 
-CONTENT = Path(__file__).parent.parent / "app" / "content" / "starter.json"
-WORDS = [w for li in json.loads(CONTENT.read_text())["lists"] for w in li["words"]]
+WORDS = [w for word_list in read_content()["lists"] for w in word_list["words"]]
 
 
 @pytest.mark.parametrize("entry", WORDS, ids=lambda w: w["word"])

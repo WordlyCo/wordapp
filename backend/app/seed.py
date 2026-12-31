@@ -1,4 +1,4 @@
-"""Load the word lists in app/content/starter.json into the database.
+"""Load the word bank in app/content into the database.
 
     python -m app.seed
 
@@ -7,17 +7,24 @@ deletes anything, so users keep their lists and progress.
 """
 
 import asyncio
-import json
-from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 import asyncpg
 
 from app.config.env import env
+from app.content.bank import difficulty, read_content
 
-CONTENT = Path(__file__).parent / "content" / "starter.json"
 # Any fixed number: stops two containers that start together from both loading.
 LOCK_ID = 726_001
+WORD_COLUMNS = (
+    "definition",
+    "part_of_speech",
+    "difficulty_level",
+    "level",
+    "examples",
+    "synonyms",
+    "antonyms",
+)
 
 
 async def load(connection: asyncpg.Connection, content: Dict[str, Any]) -> None:
@@ -43,6 +50,14 @@ async def load(connection: asyncpg.Connection, content: Dict[str, Any]) -> None:
                 category["accent_color"],
             )
 
+        words = [w for word_list in content["lists"] for w in word_list["words"]]
+        await save_words(connection, words)
+        word_ids = {
+            row["word"]: row["id"]
+            for row in await connection.fetch("SELECT id, word FROM words")
+        }
+        await save_quizzes(connection, words, word_ids)
+
         for word_list in content["lists"]:
             list_id = await save_list(connection, word_list)
             for name in word_list["categories"]:
@@ -54,27 +69,26 @@ async def load(connection: asyncpg.Connection, content: Dict[str, Any]) -> None:
                     list_id,
                     category_ids[name],
                 )
-            for word in word_list["words"]:
-                word_id = await save_word(
-                    connection, word, word_list["difficulty_level"]
+            added = await connection.fetch(
+                """
+                INSERT INTO list_words (list_id, word_id)
+                SELECT $1, unnest($2::int[])
+                ON CONFLICT DO NOTHING RETURNING word_id
+                """,
+                list_id,
+                [word_ids[word["word"]] for word in word_list["words"]],
+            )
+            if added:
+                await give_to_existing_owners(
+                    connection, list_id, [row["word_id"] for row in added]
                 )
-                added = await connection.fetchval(
-                    """
-                    INSERT INTO list_words (list_id, word_id)
-                    VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING word_id
-                    """,
-                    list_id,
-                    word_id,
-                )
-                if added:
-                    await give_to_existing_owners(connection, list_id, word_id)
 
 
 async def save_list(connection: asyncpg.Connection, word_list: Dict[str, Any]) -> int:
     values = (
         word_list["name"],
         word_list["description"],
-        word_list["difficulty_level"],
+        difficulty(word_list["level"]),
         word_list["icon_name"],
     )
     # List names aren't unique in the database, so ON CONFLICT can't be used.
@@ -94,79 +108,93 @@ async def save_list(connection: asyncpg.Connection, word_list: Dict[str, Any]) -
     )
 
 
-async def save_word(
-    connection: asyncpg.Connection, word: Dict[str, Any], difficulty_level: str
-) -> int:
-    word_id = await connection.fetchval(
-        """
-        INSERT INTO words
-            (word, definition, part_of_speech, difficulty_level,
-             examples, synonyms, antonyms, tags)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, '{}')
+async def save_words(
+    connection: asyncpg.Connection, words: List[Dict[str, Any]]
+) -> None:
+    """Write only what differs, so a restart with the same words is quick."""
+    columns = ", ".join(WORD_COLUMNS)
+    saved = {
+        row["word"]: tuple(row)[1:]
+        for row in await connection.fetch(f"SELECT word, {columns} FROM words")
+    }
+    changed = []
+    for word in words:
+        word = {**word, "difficulty_level": difficulty(word["level"])}
+        values = tuple(word[column] for column in WORD_COLUMNS)
+        if saved.get(word["word"]) != values:
+            changed.append((word["word"], *values))
+    await connection.executemany(
+        f"""
+        INSERT INTO words (word, {columns}, tags)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, '{{}}')
         ON CONFLICT (word) DO UPDATE SET
-            definition = EXCLUDED.definition,
-            part_of_speech = EXCLUDED.part_of_speech,
-            difficulty_level = EXCLUDED.difficulty_level,
-            examples = EXCLUDED.examples,
-            synonyms = EXCLUDED.synonyms,
-            antonyms = EXCLUDED.antonyms
-        RETURNING id
+            {", ".join(f"{column} = EXCLUDED.{column}" for column in WORD_COLUMNS)}
         """,
-        word["word"],
-        word["definition"],
-        word["part_of_speech"],
-        difficulty_level,
-        word["examples"],
-        word["synonyms"],
-        word["antonyms"],
+        changed,
     )
-    for quiz in word["quizzes"]:
-        values = (word_id, quiz["question"], quiz["options"], quiz["correct_options"])
-        updated = await connection.fetchval(
-            """
-            UPDATE quizzes SET options = $3, correct_options = $4
-            WHERE word_id = $1 AND question = $2 RETURNING id
-            """,
-            *values,
-        )
-        if not updated:
-            await connection.execute(
-                """
-                INSERT INTO quizzes
-                    (word_id, question, options, correct_options, quiz_type)
-                VALUES ($1, $2, $3, $4, $5)
-                """,
-                *values,
-                quiz["quiz_type"],
-            )
-    return word_id
+
+
+async def save_quizzes(
+    connection: asyncpg.Connection,
+    words: List[Dict[str, Any]],
+    word_ids: Dict[str, int],
+) -> None:
+    saved = {
+        (row["word_id"], row["question"]): (row["options"], row["correct_options"])
+        for row in await connection.fetch("SELECT * FROM quizzes")
+    }
+    new, changed = [], []
+    for word in words:
+        for quiz in word["quizzes"]:
+            key = (word_ids[word["word"]], quiz["question"])
+            answers = (quiz["options"], quiz["correct_options"])
+            if key not in saved:
+                new.append((*key, *answers, quiz["quiz_type"]))
+            elif saved[key] != answers:
+                changed.append((*key, *answers))
+    await connection.executemany(
+        """
+        INSERT INTO quizzes (word_id, question, options, correct_options, quiz_type)
+        VALUES ($1, $2, $3, $4, $5)
+        """,
+        new,
+    )
+    await connection.executemany(
+        """
+        UPDATE quizzes SET options = $3, correct_options = $4
+        WHERE word_id = $1 AND question = $2
+        """,
+        changed,
+    )
 
 
 async def give_to_existing_owners(
-    connection: asyncpg.Connection, list_id: int, word_id: int
+    connection: asyncpg.Connection, list_id: int, word_ids: List[int]
 ) -> None:
-    """A word added to a list later should also reach people who have the list."""
+    """Words added to a list later should also reach people who have the list."""
     await connection.execute(
         """
         INSERT INTO word_progress
             (user_id, word_id, recognition_mastery_score, usage_mastery_score,
              practice_count, success_count)
-        SELECT user_id, $2, 0, 0, 0, 0 FROM user_lists WHERE list_id = $1
+        SELECT user_id, unnest($2::int[]), 0, 0, 0, 0
+        FROM user_lists WHERE list_id = $1
         ON CONFLICT DO NOTHING
         """,
         list_id,
-        word_id,
+        word_ids,
     )
 
 
 async def main() -> None:
-    content = json.loads(CONTENT.read_text(encoding="utf-8"))
+    content = read_content()
     connection = await asyncpg.connect(env.database_url)
     try:
         await load(connection, content)
     finally:
         await connection.close()
-    print(f"Loaded {len(content['lists'])} word lists")
+    words = sum(len(word_list["words"]) for word_list in content["lists"])
+    print(f"Loaded {words} words in {len(content['lists'])} lists")
 
 
 if __name__ == "__main__":

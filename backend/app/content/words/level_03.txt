@@ -1,0 +1,105 @@
+# Get Things Done | Work | check-circle-outline | Action words for busy days
+accomplish | v | to finish something with success | achieve, complete | fail | You can accomplish a lot in one morning.
+arrange | v | to plan something or put it in order | organize, set up | disturb | Can you arrange a meeting for Friday?
+assist | v | to help someone | aid, support | hinder | A guide will assist you at the gate.
+attempt | v | to try to do something | try, seek | - | He will attempt the climb again in May.
+avoid | v | to stay away from someone or something | dodge, evade | face, seek | Take this road to avoid the traffic.
+complete | v | to finish something | finish, conclude | begin | Please complete the form in blue ink.
+consider | v | to think carefully about something | ponder, weigh | ignore | You should consider her offer.
+create | v | to make something new | make, produce | destroy | They want to create a garden on the roof.
+demand | v | to ask for something in a strong way | insist, require | offer | The workers demand better pay.
+encourage | v | to give someone hope or support | support, inspire | discourage | Good teachers encourage their students.
+establish | v | to start something meant to last | found, set up | close | They plan to establish a school here.
+manage | v | to be in charge of something | run, direct | - | She will manage the new store.
+obtain | v | to get something | acquire, gain | lose | You must obtain a permit to fish here.
+prevent | v | to stop something from happening | stop, block | allow | Washing your hands can prevent illness.
+provide | v | to give what is needed | supply, give | withhold | The hotel will provide clean towels.
+replace | v | to put a new thing where the old one was | substitute, change | keep | We need to replace the battery.
+require | v | to need something | need, call for | - | These plants require a lot of light.
+reveal | v | to show something that was hidden | show, uncover | hide | The artist will reveal her work tonight.
+solve | v | to find the answer to something | work out, crack | - | It took me an hour to solve the puzzle.
+struggle | v | to try very hard when something is not easy | battle, strive | breeze through | Many people struggle to wake up early.
+# Sizes and Shapes | Everyday | ruler | Words for how things look
+enormous | a | very, very big | huge, giant | tiny | An enormous whale swam past the boat.
+tiny | a | very, very small | minute, little | huge, enormous | A tiny spider sat on the leaf.
+broad | a | very wide | wide, extensive | narrow | He has broad shoulders.
+delicate | a | easy to break or damage | fragile, dainty | strong, tough | Be careful with that delicate glass.
+dull | a | not bright or interesting | dreary, boring | bright, exciting | It was a dull, gray morning.
+filthy | a | very dirty | dirty, grimy | spotless | His boots were filthy after the hike.
+flexible | a | able to bend or change easily | bendy, adaptable | rigid | The new branch is thin and flexible.
+massive | a | very large and heavy | huge, gigantic | tiny | A massive rock blocked the road.
+smooth | a | flat with no rough parts | even, sleek | rough, bumpy | The stone was smooth and round.
+solid | a | hard and firm, not liquid or gas | firm, hard | liquid, hollow | The ice was solid enough to walk on.
+spotless | a | perfectly clean | immaculate, clean | filthy, dirty | Her kitchen is always spotless.
+transparent | a | easy to see through | clear, see-through | opaque | The fish has a transparent body.
+crooked | a | not straight | bent, twisted | straight | The picture on the wall is crooked.
+hollow | a | with empty space inside | empty, vacant | solid | Owls live in the hollow tree.
+loose | a | not tight or fixed firmly | slack, free | tight | One of the screws is loose.
+sharp | a | able to cut easily | pointed, keen | blunt | Use a sharp knife to cut the bread.
+soaked | a | completely wet | drenched, sodden | dry | We were soaked by the rain.
+curved | a | bending like part of a circle | bent, arched | straight | The bird has a long, curved beak.
+dense | a | with things very close together | thick, compact | sparse | Little light gets through the dense forest.
+fragile | a | easily broken | delicate, breakable | sturdy, strong | These old plates are very fragile.
+# Tell a Story | Study | script-text-outline | Words for stories and events
+adventure | n | an exciting and unusual experience | exploit, quest | routine | Their trip down the river was a real adventure.
+ancient | a | very, very old | aged, antique | modern | We visited an ancient temple.
+courage | n | the power to face danger or fear | bravery, nerve | cowardice | It took courage to speak in front of everyone.
+curiosity | n | the wish to know about something | interest, inquisitiveness | indifference | The sealed letter filled me with curiosity.
+disaster | n | an event that causes great harm | catastrophe, tragedy | blessing | The storm was a disaster for the farmers.
+enemy | n | a person who wants to harm you | foe, opponent | friend, ally | The king made peace with his enemy.
+escape | v | to get away from a place or danger | flee, get away | capture | The parrot tried to escape from its cage.
+fortune | n | a very large amount of money | wealth, riches | poverty | He made a fortune selling umbrellas.
+hero | n | a person admired for being brave | champion, idol | villain | The firefighter was a hero to the whole town.
+legend | n | an old story that may not be true | myth, tale | fact | A legend says a dragon sleeps under the hill.
+mystery | n | something that cannot be explained | puzzle, riddle | - | Where the painting went is still a mystery.
+rescue | v | to save someone from danger | save, free | endanger | A boat came to rescue the swimmers.
+secret | n | something only a few people know | confidence, mystery | public knowledge | Can you keep a secret?
+treasure | n | a store of gold, jewels or other valuable things | riches, valuables | junk | The pirates buried their treasure on the beach.
+villain | n | the bad person in a story | scoundrel, baddie | hero | The villain laughed as the bridge fell.
+wander | v | to walk around with no clear plan | roam, stroll | - | I love to wander through old streets.
+witness | n | a person who saw something happen | observer, onlooker | - | The police spoke to a witness.
+threat | n | a sign that something bad may happen | danger, warning | promise | Fire is a threat to the forest.
+victory | n | winning a game or fight | win, triumph | defeat | The team danced to celebrate their victory.
+vanish | v | to go out of sight suddenly | disappear, fade | appear | The magician made the coin vanish.
+# Say It Clearly | Everyday | message-text-outline | Words for talking with people
+admit | v | to agree that something bad is true | confess, own up | deny | I admit that I was wrong.
+advice | n | what you tell someone to help them decide | guidance, suggestion | - | My aunt gives good advice.
+apologize | v | to say you are sorry | say sorry, atone | - | You should apologize for being late.
+argue | v | to speak angrily because you do not agree | quarrel, fight | agree | My brothers argue about everything.
+complain | v | to say you are not happy with something | grumble, moan | praise | The guests began to complain about the noise.
+confess | v | to say that you did something wrong | admit, own up | deny | He had to confess that he broke the vase.
+convince | v | to make someone believe something | persuade, assure | dissuade | I tried to convince her to stay.
+deny | v | to say that something is not true | reject, contradict | admit | The boys deny that they took the cake.
+gossip | n | talk about other people's private lives | rumors, hearsay | - | Don't believe the office gossip.
+insult | v | to say something rude to someone | offend, abuse | compliment | I didn't mean to insult your cooking.
+interrupt | v | to stop someone while they are speaking | cut in, disturb | - | Please don't interrupt me when I am talking.
+mention | v | to speak about something briefly | refer to, bring up | - | Did she mention where she was going?
+persuade | v | to get someone to do something by giving reasons | convince, coax | discourage | We must persuade him to see a doctor.
+praise | v | to say that someone did well | compliment, applaud | criticize | Parents should praise children for trying.
+refuse | v | to say no to something | decline, reject | accept | I refuse to pay for bad service.
+respond | v | to answer someone | reply, answer | ignore | She did not respond to my message.
+scold | v | to speak angrily to someone who did wrong | tell off, rebuke | praise | Dad will scold us if we are late.
+suggest | v | to offer an idea | propose, recommend | - | I suggest a walk before dinner.
+thank | v | to tell someone you are happy they helped | show gratitude | - | I want to thank you for your help.
+warn | v | to tell someone about a danger | alert, caution | - | The signs warn drivers about the ice.
+# Time and Change | Study | clock-outline | Words for when and how things change
+annual | a | happening once every year | yearly | - | The town holds its annual fair in May.
+constant | a | happening all the time | continuous, steady | occasional | The constant noise gave me a headache.
+current | a | happening now | present, existing | past | Her current job is in Rome.
+decade | n | a period of ten years | ten years | - | They have lived here for a decade.
+eventually | r | after a long time | finally, in the end | immediately | We eventually found the right house.
+frequent | a | happening often | regular, common | rare | Buses are frequent in the city center.
+gradually | r | slowly, over a period of time | little by little, slowly | suddenly | The sky gradually turned pink.
+immediately | r | at once, without waiting | instantly, right away | later | Call me immediately if she wakes up.
+modern | a | of the present time | contemporary, current | old-fashioned, ancient | They live in a modern apartment.
+occasionally | r | sometimes, but not often | now and then, sometimes | constantly | We occasionally eat out.
+permanent | a | lasting for a very long time or forever | lasting, enduring | temporary | The accident left a permanent scar.
+previous | a | coming before this one | earlier, former | next, following | The previous owner painted the walls red.
+rarely | r | not often | seldom, hardly ever | often | He rarely drinks coffee.
+recent | a | happening a short time ago | new, latest | old | I liked her recent book more than the first.
+schedule | n | a plan of when things will happen | timetable, program | - | The schedule says the train leaves at nine.
+seldom | r | almost never | rarely, infrequently | often | It seldom snows in this part of the country.
+temporary | a | lasting only for a limited time | short-term, passing | permanent | She found a temporary job for the summer.
+transform | v | to change completely | convert, alter | preserve | A coat of paint can transform a room.
+urgent | a | needing action right now | pressing, critical | unimportant | I have an urgent message for the captain.
+postpone | v | to move an event to a later time | delay, put off | bring forward | Rain forced us to postpone the match.

@@ -1,0 +1,105 @@
+# Nature Watch | Everyday | leaf | Words for weather and the wild
+shelter | n | a place that protects you from weather or danger | refuge, cover | exposure | We found shelter under a big tree.
+flood | n | a lot of water covering land that is usually dry | deluge, overflow | drought | The flood damaged many homes.
+breeze | n | a light wind | puff, draft | gale | A cool breeze came off the sea.
+freeze | v | to turn to ice | ice over, solidify | melt, thaw | The lake will freeze by January.
+melt | v | to change from solid to liquid with heat | thaw, dissolve | freeze | The snow began to melt in the sun.
+harvest | n | the time when crops are collected | reaping, picking | planting | Everyone helps with the grape harvest.
+seed | n | the small part of a plant that grows into a new one | kernel, grain | - | Plant each seed two inches deep.
+bloom | v | to open into flowers | blossom, flower | wither | The roses bloom in June.
+shallow | a | not deep | surface-level | deep | The children played in shallow water.
+steep | a | rising or falling sharply | sheer | gentle, gradual | The path was too steep for my bike.
+rough | a | not smooth or even | bumpy, uneven | smooth | The rough road shook the car.
+wild | a | living in nature, not kept by people | untamed, natural | tame | We saw wild horses near the river.
+creature | n | a living thing that can move | animal, being | - | The strangest creature lives deep in the sea.
+insect | n | a small animal with six legs | bug | - | An insect landed on my arm.
+shade | n | a cool place out of the sun | cool spot, cover | sunlight | Let's sit in the shade for a while.
+soil | n | the earth in which plants grow | dirt, earth | - | This soil is good for tomatoes.
+lightning | n | a bright flash in the sky during a storm | bolt, flash | - | We saw lightning over the hills.
+sunset | n | the time when the sun goes down | dusk, nightfall | sunrise | We watched the sunset from the roof.
+desert | n | a hot, dry land with little rain | wasteland, dry land | - | Few plants can live in the desert.
+stream | n | a small, narrow river | brook, creek | - | We drank cold water from the stream.
+# School Days | Study | book-open-variant | Words for learning
+improve | v | to make or become better | better, enhance | worsen | Reading every day will improve your English.
+practice | n | doing something again and again to get better | training, drill | - | Playing the piano well takes practice.
+compare | v | to look at how things are alike or different | contrast, match | - | Compare the two pictures and find five changes.
+describe | v | to say what something is like | portray, depict | - | Can you describe the man you saw?
+discuss | v | to talk about something with others | debate, talk over | - | We met to discuss the plan.
+subject | n | something you study or talk about | topic, theme | - | History is my best subject.
+knowledge | n | the things a person knows | learning, understanding | ignorance | Her knowledge of birds is amazing.
+skill | n | the ability to do something well | talent, ability | inability | Cooking is a useful skill.
+effort | n | the energy you use to do something | work, exertion | ease | It took a lot of effort to move the piano.
+success | n | getting the result you wanted | victory, triumph | failure | The school play was a great success.
+failure | n | not getting the result you wanted | defeat, flop | success | His first business was a failure.
+attention | n | careful listening, looking or thinking | focus, notice | neglect | Please pay attention to the teacher.
+correct | a | with no mistakes | right, accurate | wrong, incorrect | Only one answer is correct.
+lesson | n | a time when you are taught something | class, session | - | My first driving lesson was scary.
+topic | n | what a talk or text is about | subject, theme | - | The topic of her speech was sleep.
+library | n | a place where you can read and borrow books | book collection | - | The library closes at six.
+language | n | the words people use to speak and write | speech, tongue | - | She is learning a new language.
+report | n | a text or talk that gives information | account, summary | - | He wrote a report about whales.
+memory | n | the power to keep things in your mind | recall, recollection | forgetfulness | My grandmother has an excellent memory.
+goal | n | something you want to achieve | aim, target | - | Her goal is to run ten miles.
+# Shop and Spend | Everyday | cart | Words for money and shopping
+afford | v | to have enough money for something | pay for, manage | - | We can't afford a new car this year.
+bargain | n | something sold for less than its usual price | deal, good buy | rip-off | These boots were a real bargain.
+cheap | a | costing little money | inexpensive, low-priced | expensive | Fruit is cheap in summer.
+expensive | a | costing a lot of money | costly, pricey | cheap | The hotel was too expensive for us.
+customer | n | a person who buys something | buyer, shopper | seller | The customer asked for a smaller size.
+owe | v | to have to pay someone back | be in debt | - | I owe my brother twenty dollars.
+receipt | n | a paper that shows what you paid | proof of purchase, bill | - | Keep the receipt in case you want a refund.
+discount | n | an amount taken off a price | reduction, markdown | increase | Students get a discount on books.
+wealthy | a | having a lot of money | rich, well-off | poor | A wealthy family owns the island.
+poor | a | having very little money | needy, broke | rich, wealthy | The poor farmer had only one cow.
+waste | v | to use more than you need or use badly | squander, misuse | save | Don't waste water when you brush your teeth.
+exchange | v | to give one thing and get another | swap, trade | keep | I want to exchange this shirt for a blue one.
+quality | n | how good or bad something is | standard, grade | - | The quality of the cloth is excellent.
+amount | n | how much of something there is | quantity, sum | - | Add a small amount of salt.
+item | n | one thing in a list or group | object, article | - | Each item in the shop costs five dollars.
+deliver | v | to take something to a person or place | bring, drop off | collect | They deliver the milk before breakfast.
+order | v | to ask for food or goods | request, book | cancel | Let's order a pizza tonight.
+price | n | how much money something costs | cost, charge | - | The price of bread has gone up.
+purse | n | a small bag for money | wallet, pouch | - | She took a coin from her purse.
+budget | n | a plan for how to spend money | spending plan | - | We made a budget for our trip.
+# Body and Health | Health | heart-pulse | Words for staying well
+ache | n | a pain that lasts for some time | pain, soreness | comfort | I have a dull ache in my back.
+healthy | a | well and not sick | fit, well | sick, unhealthy | Eating vegetables keeps you healthy.
+injury | n | harm done to a body | wound, hurt | - | A knee injury stopped him from playing.
+medicine | n | something you take when you are ill | drug, remedy | - | Take this medicine twice a day.
+rest | v | to stop work and relax | relax, unwind | work | Sit down and rest for a while.
+breathe | v | to take air in and let it out | inhale, respire | - | It is hard to breathe up in the mountains.
+swallow | v | to make food go down your throat | gulp, down | spit | Chew your food before you swallow it.
+muscle | n | a part of the body that makes you move | sinew | - | He pulled a muscle in his leg.
+weak | a | not strong | feeble, frail | strong | She felt weak after her illness.
+strength | n | how strong someone or something is | power, might | weakness | He used all his strength to lift the rock.
+exercise | n | moving your body to stay fit | workout, training | inactivity | Swimming is good exercise.
+tired | a | needing to sleep or rest | sleepy, exhausted | rested, awake | I was too tired to cook.
+thirsty | a | needing a drink | parched, dry | - | The long walk made us thirsty.
+hungry | a | wanting to eat | starving, peckish | full | The hungry dog barked at the door.
+fever | n | a body temperature that is too high | high temperature | - | The child has a fever and must stay in bed.
+cough | v | to push air from your throat with a loud sound | hack, clear your throat | - | The smoke made him cough.
+wound | n | a cut or hole in the skin | cut, injury | - | The nurse cleaned the wound.
+recover | v | to get well again | heal, get better | worsen | It took her a week to recover from the flu.
+patient | n | a person being treated by a doctor | case, sick person | doctor | The doctor spoke to each patient.
+pale | a | with less color than usual | white, colorless | rosy, dark | You look pale; are you ill?
+# How It Feels | Everyday | emoticon-happy-outline | First words for feelings
+afraid | a | feeling fear | scared, frightened | brave | My sister is afraid of spiders.
+angry | a | feeling mad about something | mad, furious | calm, pleased | He was angry about the broken window.
+bored | a | having nothing interesting to do | uninterested, fed up | interested, excited | The kids were bored on the long drive.
+calm | a | relaxed and not worried | peaceful, relaxed | nervous, upset | Stay calm and wait for help.
+excited | a | very happy about something coming | thrilled, eager | bored | She is excited about the party.
+jealous | a | unhappy because you want what another person has | covetous, resentful | content | He was jealous of his brother's new bike.
+lonely | a | sad because you are by yourself | isolated, friendless | befriended | The old man felt lonely after his wife died.
+nervous | a | worried about what may happen | tense, uneasy | calm, relaxed | I was nervous before the exam.
+surprised | a | feeling something you did not expect | amazed, shocked | unsurprised | We were surprised by the good news.
+worried | a | thinking about bad things that may happen | concerned, troubled | relaxed | Her parents were worried when she came home late.
+cheerful | a | happy and showing it | merry, jolly | sad, miserable | His cheerful voice made us smile.
+upset | a | sad or angry about something | hurt, distressed | happy, calm | She was upset about losing her ring.
+confused | a | not able to understand | puzzled, baffled | certain | I was confused by the map.
+curious | a | wanting to know more | inquiring, interested | uninterested | The curious cat looked inside the box.
+disappointed | a | sad because something was not as good as you hoped | let down, saddened | satisfied | We were disappointed by the film.
+guilty | a | feeling bad because you did wrong | sorry, ashamed | innocent | I felt guilty for lying to him.
+hopeful | a | thinking good things will happen | optimistic, positive | hopeless | We are hopeful that she will win.
+embarrassed | a | feeling silly in front of others | ashamed, self-conscious | proud | He was embarrassed when he forgot her name.
+grumpy | a | in a bad mood | cranky, cross | cheerful | Dad is grumpy before his morning coffee.
+relieved | a | glad that something bad is over or did not happen | reassured, comforted | worried | I was relieved to find my passport.

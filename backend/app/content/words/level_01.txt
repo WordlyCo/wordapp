@@ -1,0 +1,105 @@
+# Around the House | Everyday | home | Handy words for home life
+borrow | v | to take something and give it back later | take, use | lend | Can I borrow your pen for a minute?
+empty | a | with nothing inside | bare, vacant | full | The box was empty.
+repair | v | to fix something that is broken | fix, restore | break | He can repair old bikes.
+corner | n | the place where two walls or streets meet | angle, bend | middle | The lamp stands in the corner.
+narrow | a | not wide | thin, tight | wide, broad | The street is too narrow for a bus.
+heavy | a | hard to lift because it weighs a lot | weighty | light | This bag is too heavy for me.
+quiet | a | with very little noise | silent, still | loud, noisy | The house is quiet at night.
+damp | a | a little wet | moist | dry | The towel is still damp.
+store | v | to keep something for later | save, keep | discard | We store the boxes under the bed.
+spill | v | to let a liquid fall out by accident | drip, pour | contain | Try not to spill the milk.
+neighbor | n | a person who lives near you | local | stranger | My neighbor feeds the cat when I am away.
+furniture | n | things like tables, chairs and beds | furnishings | - | They bought new furniture for the living room.
+blanket | n | a warm cover for a bed | cover, quilt | - | She put a blanket over the baby.
+drawer | n | a box in a desk or cupboard that slides out | compartment | - | The keys are in the top drawer.
+sweep | v | to clean a floor with a brush | brush, clean | - | I sweep the kitchen every evening.
+shelf | n | a flat board on a wall for holding things | ledge, rack | - | Put the book back on the shelf.
+ladder | n | two long bars joined by steps for climbing | steps | - | He climbed the ladder to reach the roof.
+bucket | n | a round, open container with a handle | pail | - | Fill the bucket with warm water.
+curtain | n | cloth that hangs over a window | drape | - | She closed the curtain to keep out the sun.
+tidy | a | neat and in order | neat, orderly | messy | His desk is always tidy.
+# Daily Actions | Everyday | run | Verbs you need every day
+arrive | v | to get to a place | come, reach | leave, depart | We arrive at noon.
+choose | v | to decide which one you want | pick, select | reject | You can choose any color.
+carry | v | to hold something and take it somewhere | bring, transport | drop | Can you carry this chair upstairs?
+return | v | to come or go back | come back | leave | They return from their trip on Sunday.
+follow | v | to go behind someone | trail, chase | lead | The ducklings follow their mother.
+explain | v | to make something easy to understand | clarify, describe | confuse | Can you explain the rules to me?
+forget | v | to not remember | overlook | remember | Please don't forget your keys.
+invite | v | to ask someone to come to an event | ask | exclude | Let's invite Sam to dinner.
+join | v | to become part of a group | enter, enroll | quit, leave | I want to join the chess club.
+promise | v | to say you will certainly do something | swear, vow | - | I promise to call you tomorrow.
+share | v | to let others use or have part of something | split, divide | hoard | The boys share a bedroom.
+shout | v | to speak very loudly | yell, scream | whisper | You don't need to shout; I can hear you.
+whisper | v | to speak very softly | murmur | shout, yell | They whisper so the baby won't wake up.
+hurry | v | to move or act fast | rush, race | dawdle | We must hurry or we will miss the train.
+search | v | to look carefully for something | hunt, look | - | They search the beach for shells.
+count | v | to say numbers in order or find how many | number, total | - | Let me count the chairs.
+throw | v | to send something flying from your hand | toss, fling | catch | Don't throw stones at the birds.
+push | v | to move something away from you with force | shove, press | pull | Push the door hard to open it.
+wake | v | to stop sleeping | rouse, stir | sleep | I wake at six every morning.
+greet | v | to say hello to someone | welcome, hail | ignore | She stood at the door to greet her guests.
+# People and Family | Everyday | account-group | Words for the people around you
+brave | a | not afraid of danger | bold, courageous | cowardly, afraid | The brave girl saved the dog.
+polite | a | showing good manners | courteous, respectful | rude | It is polite to say thank you.
+honest | a | telling the truth | truthful, sincere | dishonest | Be honest and tell me what happened.
+shy | a | nervous about meeting people | timid, bashful | confident, outgoing | The shy boy hid behind his father.
+lazy | a | not wanting to work | idle | hardworking, active | He is too lazy to wash his cup.
+clever | a | quick to learn and understand | smart, bright | foolish | That was a clever answer.
+proud | a | pleased with something you did | pleased, satisfied | ashamed | She was proud of her drawing.
+selfish | a | thinking only about yourself | greedy, self-centered | generous | It was selfish to eat all the cake.
+friendly | a | kind and easy to talk to | warm, kind | unfriendly, cold | The new teacher is very friendly.
+rude | a | not polite | impolite, disrespectful | polite, courteous | It is rude to interrupt people.
+stranger | n | a person you do not know | outsider, unknown person | friend | A stranger asked me for directions.
+cousin | n | the child of your aunt or uncle | relative | - | My cousin and I are the same age.
+guest | n | a person you have asked to your home | visitor | host | Our guest stayed for three nights.
+adult | n | a grown person | grown-up | child | Each child must come with an adult.
+crowd | n | a large group of people in one place | mob, throng | - | A crowd waited outside the shop.
+leader | n | the person in charge of a group | head, chief | follower | The leader told us where to go.
+partner | n | a person you do something with | teammate, companion | rival | Find a partner for the next game.
+habit | n | something you do often without thinking | custom, routine | - | Biting your nails is a bad habit.
+wedding | n | the event where two people get married | marriage ceremony | - | We danced all night at the wedding.
+childhood | n | the time when you are young | youth, early years | adulthood | He spent his childhood on a farm.
+# Out and About | Travel | map-marker | Words for getting around
+journey | n | a trip from one place to another | trip, voyage | - | The journey takes five hours by train.
+ticket | n | a paper that lets you travel or enter | pass | - | I bought a ticket for the concert.
+delay | n | a time when you must wait longer than planned | wait, holdup | - | There was a long delay at the airport.
+bridge | n | a road or path built over a river | overpass, crossing | - | The bridge is closed for repairs.
+luggage | n | the bags you take on a trip | baggage, bags | - | Our luggage was lost for two days.
+crowded | a | full of people | packed, busy | empty, deserted | The bus is crowded in the morning.
+distance | n | how far it is between two places | gap, length | closeness | The distance to the school is short.
+direction | n | the way someone or something goes | way, course | - | We walked in the wrong direction.
+abroad | r | in or to another country | overseas | home | She wants to study abroad next year.
+passenger | n | a person riding in a car, bus or plane | traveler, rider | driver | Each passenger must wear a seat belt.
+map | n | a drawing that shows where places are | chart, plan | - | We looked at the map to find the lake.
+nearby | a | not far away | close, neighboring | distant | We ate at a nearby cafe.
+cross | v | to go from one side to the other | pass over | - | Look both ways before you cross the road.
+island | n | land with water all around it | isle | - | The island has only one village.
+village | n | a very small town | hamlet, settlement | city | Everyone in the village knows him.
+forest | n | a large area full of trees | woods, woodland | - | They got lost in the forest.
+beach | n | sand or stones beside the sea | shore, coast | - | We played on the beach all day.
+hill | n | high land that is smaller than a mountain | slope, rise | valley | The church is on top of the hill.
+station | n | a place where trains or buses stop | terminal, depot | - | Meet me at the station at four.
+tourist | n | a person who visits a place for fun | visitor, sightseer | local | A tourist asked us to take her photo.
+# Simple Ideas | Study | lightbulb-outline | Small words for big ideas
+answer | n | what you say or write when asked something | reply, response | question | I don't know the answer.
+problem | n | something that is hard to deal with | difficulty, trouble | solution | We have a problem with the car.
+reason | n | why something happens | cause, explanation | result | He gave no reason for being late.
+chance | n | an occasion when you can do something | opportunity | - | This is your last chance to win.
+example | n | one thing that shows what others are like | sample, case | - | Can you give me an example?
+mistake | n | something done wrong | error, slip | - | I made one mistake on the test.
+idea | n | a thought or plan | thought, notion | - | Going by boat was a great idea.
+truth | n | what is real and not a lie | fact, reality | lie | She always tells the truth.
+safe | a | not in danger | secure, protected | dangerous | You are safe here with us.
+early | a | before the usual time | premature | late | We had an early dinner.
+simple | a | easy to do or understand | easy, plain | hard, complicated | The recipe is very simple.
+possible | a | able to happen or be done | likely, doable | impossible | It is possible to walk there.
+wrong | a | not correct | incorrect, mistaken | right, correct | I got on the wrong bus.
+useful | a | helping you do something | helpful, handy | useless | A map is useful in a new city.
+strange | a | not usual or normal | odd, weird | normal, familiar | I heard a strange noise last night.
+special | a | different from others in a good way | unique, exceptional | ordinary | Today is a special day for our family.
+alone | a | with no other people | by yourself, solo | together | He was alone in the big house.
+enough | a | as much as you need | adequate, sufficient | lacking | We have enough food for everyone.
+favorite | a | liked more than all the others | best-loved, preferred | least-liked | Blue is my favorite color.
+sudden | a | happening quickly when you do not expect it | unexpected, abrupt | gradual | There was a sudden bang outside.

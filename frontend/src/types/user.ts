@@ -24,6 +24,8 @@ export type UserPreferences = BaseEntity & {
   theme: StatusBarStyle;
   profileBackgroundColor: string;
   timeZone: string;
+  /** Null until they take or skip the level check. */
+  wordLevel: number | null;
 };
 
 export type DailyProgress = BaseEntity & {

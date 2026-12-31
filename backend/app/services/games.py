@@ -3,6 +3,13 @@
 from datetime import date, datetime, timezone
 
 MAX_SCORE = 5
+TOP_LEVEL = 10
+WORDS_TO_MOVE_UP = 30
+
+# Words the player got right at least once, at their level or harder.
+LEARNED = """(SELECT COUNT(*) FROM word_progress p JOIN words w ON w.id = p.word_id
+    WHERE p.user_id = $1 AND p.success_count > 0
+      AND w.level >= COALESCE(u.word_level, 1))"""
 
 
 class PlayerError(Exception):
@@ -51,6 +58,19 @@ async def collect_word(
         word_id,
         int(success),
         MAX_SCORE,
+    )
+    if success:
+        await move_up(connection, user_id)
+
+
+async def move_up(connection, user_id: int) -> None:
+    """Raise the player's level once they know enough words at it."""
+    await connection.execute(
+        f"""UPDATE user_preferences u SET word_level = COALESCE(word_level, 1) + 1
+        WHERE user_id = $1 AND COALESCE(word_level, 1) < $2 AND {LEARNED} >= $3""",
+        user_id,
+        TOP_LEVEL,
+        WORDS_TO_MOVE_UP,
     )
 
 

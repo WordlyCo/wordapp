@@ -1,0 +1,105 @@
+# Power Verbs | Work | flash | Strong verbs for clear writing
+adapt | v | to change to fit a new situation | adjust, modify | resist change | Animals must adapt to the cold.
+allocate | v | to set something aside for a purpose | assign, distribute | withhold | We must allocate more money to schools.
+anticipate | v | to expect something and prepare for it | expect, foresee | - | We anticipate a busy weekend.
+assess | v | to judge the value or state of something | evaluate, appraise | - | Experts will assess the damage tomorrow.
+assemble | v | to put the parts of something together | build, construct | dismantle | It took an hour to assemble the bed.
+clarify | v | to make something clearer | explain, spell out | confuse | Could you clarify your last point?
+compensate | v | to pay someone for a loss | repay, reimburse | - | The airline will compensate us for the delay.
+compile | v | to collect information into one list or book | gather, put together | scatter | She will compile a list of local artists.
+coordinate | v | to make people or things work well together | organize, synchronize | disorganize | One person should coordinate the volunteers.
+derive | v | to get something from a source | obtain, draw | - | Many English words derive from Latin.
+eliminate | v | to remove something completely | remove, get rid of | add | The new filter will eliminate the smell.
+emphasize | v | to show that something is important | stress, highlight | play down | I want to emphasize the need for safety.
+enhance | v | to make something better | improve, boost | diminish | Fresh herbs enhance the flavor of the soup.
+ensure | v | to make certain that something happens | guarantee, make sure | - | Please ensure that the windows are shut.
+generate | v | to produce something | create, produce | - | Wind turbines generate clean power.
+implement | v | to put a plan into action | carry out, execute | abandon | The city will implement the new rules in June.
+initiate | v | to make something begin | start, launch | end | He was too shy to initiate a conversation.
+monitor | v | to watch something over time | observe, track | ignore | Nurses monitor his heart day and night.
+restrict | v | to put a limit on something | limit, confine | free | The school will restrict phone use.
+retain | v | to keep something | keep, preserve | lose | A thick coat helps the dog retain heat.
+# Trouble Ahead | Everyday | alert-outline | Words for problems and dangers
+hazard | n | something that could hurt you | danger, risk | safeguard | Wet floors are a hazard in the kitchen.
+crisis | n | a time of great danger or trouble | emergency, catastrophe | calm | The drought became a national crisis.
+conflict | n | a serious disagreement or fight | dispute, clash | harmony | The conflict between the two clubs lasted years.
+obstacle | n | something that blocks your way | barrier, hurdle | aid | Fear is the biggest obstacle to learning.
+burden | n | something heavy or hard to bear | load, weight | relief | He didn't want to be a burden to his family.
+chaos | n | a state with no order at all | disorder, confusion | order | The kitchen was in chaos after the party.
+collapse | v | to fall down suddenly | cave in, crumble | stand | The old roof could collapse at any time.
+consequence | n | something that happens because of an action | result, outcome | cause | Tooth decay is a consequence of eating too much sugar.
+controversy | n | strong public disagreement | debate, dispute | agreement | The new statue caused controversy in the town.
+decline | n | a slow fall in amount or quality | drop, decrease | increase | There has been a decline in bird numbers.
+dilemma | n | a hard choice between two things | predicament, quandary | - | I faced a dilemma: tell the truth or protect my friend.
+flaw | n | a fault that makes something less than perfect | defect, fault | strength | There is a flaw in your argument.
+harsh | a | severe and unpleasant | severe, tough | gentle, mild | Few trees survive the harsh winter.
+hostile | a | unfriendly and ready to fight | aggressive, unfriendly | friendly | The crowd became hostile when the band left.
+inevitable | a | certain to happen | unavoidable, certain | avoidable | With so little sleep, mistakes were inevitable.
+interfere | v | to get involved when you are not wanted | meddle, intrude | leave alone | Don't interfere in their argument.
+neglect | v | to fail to take care of something | ignore, disregard | care for | If you neglect the garden, weeds will take over.
+panic | n | sudden, strong fear | alarm, terror | calm | The loud bang caused panic in the street.
+shortage | n | a lack of something needed | lack, scarcity | surplus | A water shortage closed the pool.
+vulnerable | a | easily hurt or attacked | defenseless, exposed | protected | Young birds are vulnerable to cats.
+# Building Arguments | Study | scale-balance | Words for essays and debates
+accurate | a | correct in every detail | exact, precise | inaccurate | The map is old but still accurate.
+adequate | a | good enough for what is needed | sufficient, satisfactory | inadequate | The room has adequate light for reading.
+arbitrary | a | decided without any real reason | random, unplanned | reasoned | The rule seems arbitrary to most students.
+bias | n | an unfair preference for one side | prejudice, favoritism | fairness | A good judge shows no bias.
+coherent | a | clear and well organized | logical, consistent | incoherent, muddled | He was too tired to give a coherent answer.
+considerable | a | large enough to matter | substantial, sizable | slight | They spent a considerable sum on the house.
+contradict | v | to say the opposite of what someone said | dispute, deny | confirm | The two reports contradict each other.
+critical | a | saying what is wrong with something | disapproving, faultfinding | complimentary | The review was critical of the ending.
+distinct | a | clearly different from others | separate, different | similar | There are three distinct kinds of tea here.
+evidence | n | facts that show something is true | proof, support | - | There is no evidence that the medicine works.
+explicit | a | said very clearly | clear, direct | vague, implied | She gave explicit instructions not to open it.
+implicit | a | suggested but not said directly | implied, unspoken | explicit | There was an implicit threat in his words.
+justify | v | to give a good reason for something | defend, explain | - | How can you justify such a high price?
+perspective | n | a way of thinking about something | viewpoint, outlook | - | Travel gave her a new perspective on life.
+plausible | a | seeming likely to be true | believable, credible | unlikely | His excuse sounded plausible.
+relevant | a | connected with the topic | related, pertinent | irrelevant | Only include relevant facts in your essay.
+subtle | a | not obvious or easy to notice | slight, understated | obvious | There is a subtle difference between the two colors.
+sufficient | a | as much as is needed | enough, adequate | insufficient | Do we have sufficient fuel for the trip?
+valid | a | based on truth or good reason | sound, acceptable | invalid | You made a valid point about the cost.
+verify | v | to check that something is true | confirm, check | disprove | Please verify your email address.
+# Moods and Manners | Everyday | emoticon-cool-outline | Finer words for how people act
+apprehensive | a | worried about something coming | anxious, uneasy | confident | She was apprehensive about flying alone.
+bewildered | a | completely confused | puzzled, baffled | certain | The bewildered tourist stared at the sign.
+composed | a | calm and in control | collected, cool | flustered | She stayed composed during the interview.
+courteous | a | polite and respectful | polite, gracious | rude | The staff were courteous and quick.
+cynical | a | believing people care only about themselves | distrustful, scornful | trusting | He is cynical about politicians.
+defiant | a | openly refusing to obey | rebellious, disobedient | obedient | The defiant child would not sit down.
+devoted | a | giving a lot of love or time | dedicated, loyal | indifferent | He is a devoted father.
+enthusiastic | a | full of interest and energy | keen, passionate | apathetic | The enthusiastic crowd sang along.
+furious | a | extremely angry | enraged, livid | calm, pleased | She was furious when the train left early.
+hospitable | a | kind and welcoming to guests | welcoming, warm | unfriendly | Our hospitable hosts cooked every night.
+impatient | a | not able to wait calmly | restless, hurried | patient | The impatient driver honked his horn.
+insecure | a | not sure of yourself | unconfident, unsure | confident | He feels insecure about his accent.
+melancholy | a | sad in a quiet, lasting way | mournful, wistful | cheerful | The violin played a melancholy tune.
+nostalgic | a | thinking fondly of the past | wistful, sentimental | forward-looking | Old songs make my parents nostalgic.
+obedient | a | doing what you are told | compliant, dutiful | disobedient | The obedient dog sat at once.
+optimistic | a | expecting good things to happen | hopeful, positive | pessimistic | Doctors are optimistic about her recovery.
+pessimistic | a | expecting bad things to happen | gloomy, negative | optimistic | Don't be so pessimistic; we may still win.
+sarcastic | a | saying the opposite of what you mean to mock someone | mocking, ironic | sincere | His sarcastic remark hurt her feelings.
+sympathetic | a | showing you understand someone's troubles | caring, understanding | unfeeling | The boss was sympathetic when I was ill.
+tolerant | a | accepting people who are different | open-minded, accepting | intolerant | The city is known as a tolerant place.
+# The Living World | Study | earth | Words from science and nature
+absorb | v | to take in a liquid or other thing | soak up, take in | release | Plants absorb water through their roots.
+atmosphere | n | the layer of gases around a planet | air, sky | - | The rocket left the atmosphere in minutes.
+climate | n | the usual weather of a place | weather pattern | - | Olives grow well in a warm climate.
+conserve | v | to use something carefully so it lasts | save, protect | waste | Turn off the lights to conserve energy.
+decay | v | to be slowly destroyed by nature | rot, decompose | grow | Fallen leaves decay and feed the soil.
+drought | n | a long time with no rain | dry spell | flood | The crops died in the drought.
+environment | n | the natural world around us | surroundings, nature | - | Plastic waste harms the environment.
+evaporate | v | to turn from liquid into gas | dry up, vaporize | condense | The puddles will evaporate in the sun.
+evolve | v | to change slowly over a long time | develop, progress | stay the same | Birds evolve to suit their surroundings.
+extinct | a | no longer existing as a kind of animal or plant | died out, gone | living | Dodos have been extinct for centuries.
+fertile | a | good for growing plants | productive, rich | barren | The river leaves fertile land behind it.
+habitat | n | the natural home of a plant or animal | home, environment | - | Cutting down trees destroys the owl's habitat.
+migrate | v | to move to another place with the seasons | travel, relocate | stay | Geese migrate south for the winter.
+organism | n | a single living thing | creature, life form | - | A virus needs a living organism to grow.
+pollution | n | harmful things in air, water or land | contamination, dirt | purity | Air pollution is worst near the factory.
+predator | n | an animal that hunts others | hunter, carnivore | prey | The shark is a skilled predator.
+prey | n | an animal hunted by others | quarry, victim | hunter | The hawk circled above its prey.
+renewable | a | able to be used without running out | sustainable, unlimited | finite | Solar power is a renewable form of energy.
+species | n | a group of living things of the same kind | kind, type | - | Scientists found a new species of frog.
+toxic | a | containing poison | poisonous, harmful | harmless | The factory released toxic smoke.

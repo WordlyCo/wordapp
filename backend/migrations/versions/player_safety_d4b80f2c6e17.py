@@ -1,8 +1,8 @@
 """player_safety
 
 Revision ID: d4b80f2c6e17
-Revises: c3e91a7d5b24
-Create Date: 2026-12-31 12:00:00
+Revises: d5a2f86c0e13
+Create Date: 2026-12-31 16:00:00
 
 """
 
@@ -11,7 +11,7 @@ from typing import Sequence, Union
 from alembic import op
 
 revision: str = "d4b80f2c6e17"
-down_revision: Union[str, None] = "c3e91a7d5b24"
+down_revision: Union[str, None] = "d5a2f86c0e13"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

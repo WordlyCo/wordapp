@@ -1,0 +1,105 @@
+# The Critic's Kit | Study | feather | Words for judging books, art and ideas
+banal | a | so ordinary that it is boring | trite, commonplace | original | The songs have pretty tunes but banal words.
+compelling | a | so interesting that you can't look away | gripping, riveting | dull | The film tells a compelling story of survival.
+contrived | a | seeming forced and not natural | artificial, strained | natural | The happy ending felt contrived.
+derivative | a | copied from others and not original | unoriginal, imitative | original | Critics called his paintings derivative.
+didactic | a | meant to teach, often in a preachy way | instructive, moralizing | - | The play is too didactic to be fun.
+evocative | a | bringing strong memories or feelings to mind | suggestive, expressive | unmoving | The smell of pine is evocative of winter.
+insipid | a | without flavor or interest | flavorless, vapid | flavorful | The tea was weak and insipid.
+irony | n | a situation that is the opposite of what you expect | paradox, incongruity | - | The irony is that the fire station burned down.
+lucid | a | easy to understand because it is clearly expressed | intelligible, clear | confusing | He gave a lucid account of the accident.
+mundane | a | ordinary and not exciting | routine, everyday | extraordinary | She escaped her mundane job by writing novels.
+nuance | n | a very small difference in meaning or feeling | subtlety, shade | - | An actor must catch every nuance of the line.
+paradox | n | a statement that seems impossible but may be true | contradiction, puzzle | - | It is a paradox that standing still can be tiring.
+poignant | a | causing a deep feeling of sadness | touching, moving | unaffecting | The film ends with a poignant farewell.
+profound | a | showing deep thought or meaning | deep, weighty | superficial | The book had a profound effect on me.
+prolific | a | producing a great amount of work | productive, fruitful | unproductive | She was a prolific writer of short stories.
+satire | n | humor used to show people's faults | mockery, parody | - | The show is a satire of modern politics.
+succinct | a | using few words to say something clearly | concise, terse | wordy | Please keep your answer succinct.
+superficial | a | looking only at the surface of things | shallow, cursory | thorough | The article gives only a superficial view of the problem.
+tedious | a | long, slow and boring | monotonous, tiresome | exciting | Filling in the forms was tedious.
+verbose | a | using more words than needed | wordy, long-winded | concise | His verbose emails take ages to read.
+# Power and Politics | Study | bank | Words from the news and history
+abolish | v | to officially end a law or system | end, do away with | establish | Many countries chose to abolish the death penalty.
+allegiance | n | loyalty to a country, leader or group | loyalty, fidelity | treachery | The knights swore allegiance to the queen.
+amend | v | to change a law or text to improve it | revise, correct | - | They voted to amend the constitution.
+autonomy | n | the right to govern or decide for yourself | independence, self-rule | dependence | The region wants more autonomy.
+bureaucracy | n | a system with too many official rules and steps | red tape, officialdom | - | It took months to get through the bureaucracy.
+clandestine | a | done in secret, often because it is not allowed | covert, undercover | open | The rebels held clandestine meetings in a barn.
+coalition | n | groups that join together for a purpose | alliance, bloc | - | Three parties formed a coalition government.
+coerce | v | to make someone do something by using threats | intimidate, pressure | - | No one may coerce you into signing.
+corruption | n | dishonest behavior by people in power | dishonesty, bribery | integrity | The minister was jailed for corruption.
+diplomatic | a | careful not to upset people | tactful, polite | tactless | She gave a diplomatic answer to the rude question.
+dissent | n | open disagreement with an official view | opposition, protest | assent | The ruler allowed no dissent.
+faction | n | a small group within a larger one that disagrees with it | splinter group, camp | - | One faction of the party wanted a new leader.
+impartial | a | not supporting any side | unbiased, neutral | biased | A referee must be impartial.
+legitimate | a | allowed by law or accepted as right | lawful, rightful | illegitimate | The court ruled that he is the legitimate owner.
+mandate | n | the authority to do something, given by voters | authorization, approval | - | The election gave her a mandate for change.
+propaganda | n | information spread to push a political idea | disinformation, spin | - | The posters were wartime propaganda.
+ratify | v | to approve an agreement officially | approve, confirm | reject | Each state must ratify the treaty.
+sanction | n | a punishment for breaking a rule or law | penalty, embargo | reward | The country faced a trade sanction.
+sovereignty | n | the power of a country to govern itself | self-government, supremacy | - | The islands fought to keep their sovereignty.
+tyranny | n | cruel and unfair rule by one person or group | oppression, despotism | democracy | The people rose up against tyranny.
+# Character Study | Everyday | drama-masks | Richer words for personalities
+altruistic | a | caring about others more than yourself | selfless, charitable | selfish | Giving the prize away was an altruistic act.
+astute | a | quick to understand a situation and use it | perceptive, canny | naive | An astute investor saw the crash coming.
+audacious | a | willing to take surprising risks | daring, bold | timid | They made an audacious plan to cross the desert.
+callous | a | not caring that others suffer | heartless, unfeeling | caring | His callous joke made her cry.
+capricious | a | changing mood or mind for no clear reason | fickle, unpredictable | steady | The capricious boss changed the plan daily.
+charismatic | a | having a charm that attracts people | magnetic, charming | dull | The charismatic singer won over the crowd.
+conceited | a | too proud of yourself | vain, big-headed | modest | He is so conceited that he signs his own photos.
+condescending | a | acting as if you are better than others | patronizing, superior | respectful | I dislike her condescending tone.
+conscientious | a | careful to do your duty well | dutiful, thorough | careless | A conscientious student checks every answer.
+cunning | a | clever at getting what you want by tricks | sly, crafty | naive | The cunning fox waited until dark.
+docile | a | quiet and easy to control | submissive, tame | unruly | The docile horse let the child ride it.
+eccentric | a | strange in an interesting way | odd, quirky | conventional | My eccentric uncle keeps a pet crab.
+fastidious | a | hard to please about cleanliness or detail | fussy, picky | sloppy | He is fastidious about his shoes.
+impetuous | a | acting quickly with strong feeling and little thought | impulsive, hotheaded | cautious | Their impetuous marriage lasted a month.
+introverted | a | preferring to be alone or with few people | reserved, withdrawn | extroverted | My introverted friend dislikes big parties.
+jovial | a | cheerful and full of good humor | jolly, merry | gloomy | A jovial waiter joked with every table.
+pragmatic | a | dealing with problems in a practical way | practical, realistic | idealistic | Let's be pragmatic and fix the roof first.
+pretentious | a | trying to seem more important than you are | showy, pompous | unpretentious | The menu was full of pretentious French names.
+stoic | a | bearing pain or trouble without complaint | uncomplaining, unemotional | emotional | She remained stoic throughout the operation.
+vindictive | a | wanting to hurt someone who hurt you | vengeful, spiteful | forgiving | His vindictive ex-partner cut up his suits.
+# Clear Thinking | Study | thought-bubble-outline | Words for reasoning well
+abstract | a | based on ideas and not on real things | theoretical, conceptual | concrete | Justice is an abstract idea.
+anomaly | n | something that does not fit the usual pattern | irregularity, oddity | norm | The warm day in January was an anomaly.
+arduous | a | needing a great deal of effort | strenuous, grueling | effortless | The arduous trek took eleven days.
+benchmark | n | a standard used to judge other things | yardstick, standard | - | This phone set the benchmark for all others.
+conjecture | n | an opinion based on little evidence | guesswork, supposition | fact | What happened next is pure conjecture.
+correlation | n | a link between two things that change together | connection, relationship | - | There is a correlation between sleep and memory.
+deduce | v | to work something out from known facts | infer, conclude | - | From the tracks we could deduce that a bear had passed.
+discern | v | to notice something that is not easy to see | detect, perceive | overlook | I could just discern a figure in the fog.
+empirical | a | based on tests and observation | observed, experimental | theoretical | The theory lacks empirical support.
+fallacy | n | a false idea that many people believe | misconception, myth | truth | It is a fallacy that bulls hate the color red.
+finite | a | having an end or a limit | limited, restricted | infinite | The earth has a finite supply of oil.
+hierarchy | n | a system with people or things ranked in levels | ranking, pecking order | - | Wolves live in a strict social hierarchy.
+inherent | a | being a natural part of something | built-in, intrinsic | acquired | There are risks inherent in every sport.
+intrinsic | a | belonging to a thing by its very nature | essential, innate | extrinsic | Gold has little intrinsic use, yet people love it.
+notion | n | a belief or idea, often a vague one | concept, impression | - | She had a notion that someone was watching.
+precedent | n | an earlier case used as a guide for later ones | model, prior example | - | The ruling set a precedent for future trials.
+presume | v | to believe something is so because it is likely | assume, suppose | - | I presume you two have already met.
+redundant | a | not needed because there is more than enough | unnecessary, superfluous | essential | The last sentence is redundant.
+rigorous | a | done very carefully and strictly | strict, exacting | lax | Each toy goes through rigorous safety tests.
+synthesis | n | the mixing of different ideas into a whole | combination, fusion | separation | Her style is a synthesis of jazz and folk.
+# Rise and Fall | Work | trending-up | Verbs for growth, loss and change
+abate | v | to become less strong | subside, ease | intensify | We waited in the cave for the storm to abate.
+aggravate | v | to make a bad thing worse | worsen, inflame | relieve | Scratching will only aggravate the rash.
+alleviate | v | to make pain or trouble less severe | ease, relieve | aggravate | This cream should alleviate the itching.
+augment | v | to increase something by adding to it | supplement, boost | reduce | He drives a taxi to augment his income.
+bolster | v | to give support to something | strengthen, reinforce | weaken | The good news will bolster his confidence.
+curtail | v | to cut something short or limit it | cut back, reduce | extend | Illness forced her to curtail the tour.
+deplete | v | to use up most of a supply | exhaust, drain | replenish | Farming can deplete the soil.
+deter | v | to make someone decide not to do something | discourage, put off | encourage | Bright lights may deter thieves.
+dwindle | v | to become smaller little by little | shrink, decrease | grow | Our food began to dwindle by the third week.
+escalate | v | to become quickly more serious | intensify, worsen | calm down | A small argument can escalate into a fight.
+expedite | v | to make a process happen faster | speed up, hasten | delay | Paying extra will expedite the delivery.
+flourish | v | to do well and grow strongly | prosper, bloom | wither | Small shops flourish in this street.
+hinder | v | to make it hard for something to happen | hamper, impede | help | Strong winds will hinder the rescue.
+impede | v | to slow the progress of something | obstruct, hold back | facilitate | Fallen trees impede traffic on the road.
+plummet | v | to fall suddenly and very far | plunge, nosedive | soar | Temperatures plummet at night in the desert.
+proliferate | v | to grow quickly in number | multiply, mushroom | dwindle | Coffee shops proliferate near the college.
+stimulate | v | to make something become more active | arouse, energize | dampen | Lower taxes may stimulate the economy.
+surge | v | to increase or move forward suddenly | rush, soar | drop | Sales surge just before the holidays.
+surpass | v | to do better than someone or something | exceed, outdo | fall short of | She hopes to surpass her own record.
+thwart | v | to stop a plan from succeeding | foil, frustrate | assist | Guards managed to thwart the robbery.

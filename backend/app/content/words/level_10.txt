@@ -1,0 +1,105 @@
+# Words Apart | Study | diamond-stone | Rare gems for word lovers
+acquiesce | v | to accept something without arguing | consent, go along | resist | He had to acquiesce in the plan to keep the peace.
+alacrity | n | cheerful readiness to do something | eagerness, willingness | reluctance | She accepted the invitation with alacrity.
+anachronism | n | something that belongs to another time | misplacement in time, throwback | - | A watch in a film about Rome is an anachronism.
+apocryphal | a | well known but probably not true | fictitious, unverified | authentic | The story about the apple is probably apocryphal.
+beguile | v | to charm someone, sometimes to trick them | enchant, captivate | repel | His stories could beguile a crowd for hours.
+bucolic | a | relating to pleasant country life | pastoral, rural | urban | The painting shows a bucolic scene with sheep.
+cacophony | n | an ugly mix of loud sounds | din, racket | harmony | A cacophony of horns rose from the street.
+chimerical | a | wildly imagined and impossible | fanciful, imaginary | realistic | He wasted years on chimerical schemes to make gold.
+diaphanous | a | so light and thin you can almost see through it | sheer, gauzy | thick | The dancer wore a diaphanous veil.
+effervescent | a | bubbly, like a drink or a lively person | fizzy, sparkling | flat | Her effervescent laugh filled the room.
+halcyon | a | happy and peaceful, usually in the past | golden, carefree | troubled | He often recalls the halcyon days of his youth.
+ineffable | a | too great to be put into words | indescribable, beyond words | describable | They felt an ineffable joy at the birth.
+labyrinth | n | a confusing network of paths | maze, tangle | - | The old town is a labyrinth of narrow lanes.
+luminous | a | shining in the dark | glowing, radiant | dark | The clock has luminous hands.
+mellifluous | a | sweet and smooth to hear | honeyed, melodious | grating | The poet read in a mellifluous voice.
+nefarious | a | wicked or criminal | villainous, wicked | virtuous | The spy had a nefarious plan.
+panacea | n | a cure for every problem | cure-all, universal remedy | - | Technology is not a panacea for poor teaching.
+penchant | n | a strong liking for something | fondness, taste | dislike | He has a penchant for silly hats.
+quintessential | a | being the most typical example of its kind | archetypal, classic | atypical | Fish and chips is the quintessential English meal.
+sonorous | a | deep, rich and full in sound | resonant, booming | thin | The bell gave a sonorous clang.
+# Scholar's Choice | Study | book-education-outline | Academic words at the highest level
+antithesis | n | the exact opposite of something | opposite, reverse | epitome | War is the antithesis of reason.
+axiomatic | a | so clearly true it needs no proof | self-evident, unquestioned | questionable | It is axiomatic that prices rise when goods are scarce.
+conflate | v | to treat two different ideas as one | merge, confuse | distinguish | People often conflate fame with talent.
+delineate | v | to describe or mark the exact limits of something | outline, define | blur | The contract should delineate the duties of each side.
+dogmatic | a | sure you are right and unwilling to consider other views | opinionated, doctrinaire | open-minded | He is dogmatic about how to make coffee.
+enigmatic | a | mysterious and hard to understand | cryptic, inscrutable | plain | The Mona Lisa has an enigmatic smile.
+epistemic | a | relating to knowledge and how we know things | cognitive, knowledge-related | - | Science demands a kind of epistemic honesty.
+esoteric | a | understood by only a small group with special knowledge | arcane, abstruse | mainstream | They discussed esoteric points of grammar.
+exegesis | n | a careful explanation of a text | interpretation, commentary | - | The priest wrote a long exegesis of the psalm.
+heuristic | n | a simple rule that helps you solve a problem | rule of thumb, shortcut | - | Trying the easiest step first is a useful heuristic.
+inchoate | a | just begun and not fully formed | undeveloped, embryonic | developed | She had an inchoate plan to start a school.
+juxtapose | v | to place different things side by side to compare them | set side by side, contrast | separate | The artist likes to juxtapose old and new photos.
+obfuscate | v | to make something hard to understand on purpose | muddle, cloud | clarify | Some officials use jargon to obfuscate the facts.
+orthodox | a | following accepted beliefs or methods | conventional, traditional | unorthodox | His treatment is not based on orthodox medicine.
+paradigm | n | a typical pattern or way of thinking | model, framework | - | The discovery created a new paradigm in physics.
+pedantic | a | caring too much about small rules or details | nitpicking, hairsplitting | easygoing | It seems pedantic to correct a birthday card.
+polemic | n | a strong written or spoken attack on an idea | diatribe, tirade | defense | Her book is a polemic against fast fashion.
+prescient | a | knowing about things before they happen | farsighted, prophetic | shortsighted | His warning about the flood proved prescient.
+tautology | n | saying the same thing twice in different words | repetition, redundancy | - | Free gift is a tautology, since every gift is free.
+ontological | a | relating to the nature of being | metaphysical, existential | - | Whether numbers exist is an ontological question.
+# Sharp Tongues | Everyday | sword-cross | Fierce words for criticism and conflict
+acerbic | a | sharp and critical in a clever way | biting, cutting | mild | The critic is known for her acerbic reviews.
+acrimonious | a | full of anger and bitter words | bitter, rancorous | cordial | The acrimonious debate ended in shouting.
+animosity | n | strong dislike or hatred | hostility, enmity | goodwill | There is no animosity between the two teams.
+bellicose | a | wanting to start a war or fight | warlike, combative | peaceful | The general's bellicose speech worried the neighbors.
+bombastic | a | using grand words with little meaning | pompous, inflated | understated | The senator gave a bombastic speech.
+castigate | v | to criticize or punish someone severely | chastise, lambaste | praise | The press will castigate the minister for his mistake.
+contumacious | a | stubbornly refusing to obey authority | rebellious, insubordinate | obedient | The judge fined the contumacious witness.
+diatribe | n | a long and angry speech against something | tirade, harangue | tribute | She launched into a diatribe against litter.
+excoriate | v | to criticize someone or something extremely harshly | lambaste, savage | acclaim | Reviewers will excoriate a film this bad.
+fractious | a | easily upset and hard to control | unruly, quarrelsome | cooperative | The fractious toddler refused to nap.
+fulminate | v | to protest loudly and angrily | rail, thunder | - | He used to fulminate against modern music.
+inimical | a | harmful or unfriendly to something | hostile, adverse | favorable | High taxes can be inimical to growth.
+invective | n | rude and angry language used to attack someone | abuse, vitriol | praise | The crowd hurled invective at the referee.
+odious | a | extremely unpleasant and deserving hate | hateful, repulsive | delightful | He found the task odious but necessary.
+pugnacious | a | quick to argue or fight | quarrelsome, scrappy | peaceable | The pugnacious little dog barked at the wolf.
+recalcitrant | a | stubborn and difficult to manage | uncooperative, defiant | cooperative | The recalcitrant child would not wear shoes.
+truculent | a | bad-tempered and ready to argue | surly, defiant | agreeable | A truculent guard blocked our way.
+venomous | a | full of hate or poison | poisonous, spiteful | harmless | She gave him a venomous look.
+vilify | v | to say bad things so others think badly of someone | defame, malign | glorify | The newspapers tried to vilify the young queen.
+vitriolic | a | full of cruel and bitter criticism | scathing, hateful | kind | He received vitriolic letters after the show.
+# Quiet Depths | Health | weather-night | Subtle words for mood and temperament
+abstemious | a | eating and drinking very little | self-denying, moderate | gluttonous | The abstemious monk drank only water.
+ascetic | a | living simply, without comfort or pleasure | austere, self-disciplined | self-indulgent | He led an ascetic life in a bare room.
+despondent | a | very sad and without hope | disheartened, dejected | hopeful | She grew despondent after months without work.
+diffident | a | lacking confidence and quiet | bashful, unassertive | self-assured | The diffident student never raised his hand.
+ennui | n | boredom from having nothing that interests you | boredom, listlessness | excitement | He traveled the world to escape his ennui.
+forlorn | a | sad, lonely and left behind | abandoned, wretched | joyful | A forlorn dog waited at the empty house.
+imperturbable | a | always calm and never upset | unflappable, unruffled | excitable | The imperturbable pilot landed in the storm.
+insouciant | a | showing a cheerful lack of worry | carefree, nonchalant | anxious | He gave an insouciant shrug and walked off.
+languid | a | moving slowly with little energy | sluggish, unhurried | energetic | We spent a languid afternoon by the pool.
+lethargy | n | a state of having no energy or interest | sluggishness, torpor | vigor | The heat filled everyone with lethargy.
+lugubrious | a | sad and serious, often in an exaggerated way | mournful, doleful | cheerful | The hound had a lugubrious face.
+maudlin | a | sad in a silly, tearful way | mawkish, sentimental | unsentimental | He became maudlin after two glasses of wine.
+mercurial | a | changing mood quickly and often | changeable, volatile | constant | Her mercurial temper kept us guessing.
+morose | a | unhappy, silent and bad-tempered | sullen, glum | cheerful | He was morose for days after the defeat.
+pensive | a | deep in serious thought | thoughtful, reflective | carefree | She sat by the window with a pensive look.
+phlegmatic | a | not easily excited or made emotional | unemotional, impassive | excitable | The phlegmatic farmer barely looked up at the tornado.
+sanguine | a | hopeful and confident, even in hard times | optimistic, buoyant | pessimistic | He is sanguine about his chances of winning.
+sedentary | a | spending a lot of time sitting | inactive, desk-bound | active | A sedentary job can harm your back.
+soporific | a | making you want to sleep | sleep-inducing, hypnotic | stimulating | The teacher's soporific voice made my eyes close.
+wistful | a | sadly wishing for something you can't have | longing, yearning | satisfied | He cast a wistful glance at the last cookie.
+# Mastery | Work | trophy-outline | The final climb for expert speakers
+abrogate | v | to end a law or agreement by official act | repeal, annul | uphold | Neither side may abrogate the treaty alone.
+anathema | n | something you hate completely | abomination, bugbear | - | Waste was anathema to my grandmother.
+arcane | a | known or understood by very few | mysterious, hidden | commonplace | The game has many arcane rules.
+capitulate | v | to stop resisting and accept defeat | surrender, yield | resist | The city had to capitulate after a long siege.
+desiccated | a | completely dried out | dehydrated, parched | moist | We found the desiccated remains of a frog.
+exigent | a | needing attention at once | pressing, demanding | trivial | The police may enter only in exigent circumstances.
+fecund | a | able to produce many young, crops or ideas | fruitful, fertile | sterile | Her fecund mind produced a story a week.
+fortuitous | a | happening by lucky chance | lucky, accidental | planned | A fortuitous meeting led to their marriage.
+germane | a | closely connected to the matter at hand | pertinent, relevant | irrelevant | That question is not germane to our discussion.
+hegemony | n | control by one country or group over others | dominance, supremacy | subordination | The empire's hegemony lasted for two centuries.
+impecunious | a | having little or no money | penniless, needy | wealthy | The impecunious artist paid his rent in paintings.
+intransigent | a | refusing to compromise at all | uncompromising, immovable | compromising | Talks failed because both sides were intransigent.
+largesse | n | generous giving, especially of money | bounty, generosity | miserliness | The museum depends on the largesse of its donors.
+myriad | n | a very large number of things | multitude, host | handful | The market offers a myriad of spices.
+nascent | a | just coming into existence | emerging, budding | mature | The nascent film industry needs support.
+parsimonious | a | extremely unwilling to spend money | miserly, tightfisted | generous | Our parsimonious landlord never turns on the heat.
+perfunctory | a | done quickly as a duty, without interest | mechanical, unthinking | heartfelt | The guard gave my bag a perfunctory check.
+propitious | a | giving a good chance of success | favorable, auspicious | unfavorable | It was a propitious time to open a bookshop.
+superfluous | a | more than is needed or wanted | surplus, excess | necessary | Cut any superfluous words from your essay.
+vicissitude | n | a change from good to bad luck, or back | reversal, ups and downs | constancy | Their friendship survived every vicissitude of life.
