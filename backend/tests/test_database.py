@@ -14,6 +14,7 @@ import asyncpg
 import pytest
 from fastapi.testclient import TestClient
 
+from app import seed
 from app.config.env import env
 from app.main import app
 from app.services.cognito import CognitoRejectedError, CognitoUnavailableError
@@ -260,6 +261,43 @@ def test_category_shows_only_its_own_lists(api, lists):
     page = api.get(url, headers=headers).json()["payload"]
     assert [item["name"] for item in page["items"]] == ["Trees"]
     assert page["pageInfo"]["totalItems"] == 1
+
+
+# Starter content
+
+
+def run_seed():
+    asyncio.run(seed.main())
+
+
+def test_starter_content_works_from_adding_a_list_to_the_daily_quiz(api):
+    run_seed()
+    headers = signed_in("new")
+    page = api.get("/api/v1/lists/?per_page=100", headers=headers).json()["payload"]
+    assert [item["wordCount"] for item in page["items"]] == [10] * 6
+    body = {"listId": page["items"][0]["id"]}
+    api.post("/api/v1/users/lists", json=body, headers=headers)
+    quiz = api.get("/api/v1/quizzes/daily-quiz", headers=headers).json()["payload"]
+    assert len(quiz) == 10
+    assert all(len(word["quiz"]["options"]) == 4 for word in quiz)
+
+
+def test_loading_again_repairs_without_duplicates_or_lost_progress(api):
+    run_seed()
+    list_id = sql("SELECT id FROM lists WHERE name = 'Words for Work'")[0]["id"]
+    body = {"listId": list_id}
+    api.post("/api/v1/users/lists", json=body, headers=signed_in("new"))
+    practise_everything(api, "new")
+    counts = "SELECT (SELECT count(*) FROM words) w, (SELECT count(*) FROM lists) l, (SELECT count(*) FROM quizzes) q, (SELECT count(*) FROM list_words) lw"
+    before = sql(counts)
+    sql("UPDATE words SET definition = 'typo' WHERE word = 'concise'")
+    sql("DELETE FROM words WHERE word = 'delegate'")
+    run_seed()
+    assert sql(counts) == before
+    assert sql("SELECT 1 FROM words WHERE definition = 'typo'") == []
+    # The re-added word reaches the user; the rest of their progress is intact.
+    assert scores().pop("delegate") == 0
+    assert sorted(scores().values()) == [0] + [3] * 9
 
 
 # Migration

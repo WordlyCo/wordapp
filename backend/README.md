@@ -18,6 +18,12 @@ docker-compose up -d
 alembic upgrade head
 ```
 
+#### Load the starter word lists:
+```bash
+python -m app.seed
+```
+They live in `app/content/starter.json`. Edit that file and run the command again to add or fix words. The Docker image does this every time it starts.
+
 ### Step 3: Run the FastAPI server
 ```bash
 uvicorn app.main:app --reload

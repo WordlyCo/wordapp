@@ -1,0 +1,2774 @@
+{
+  "categories": [
+    {
+      "name": "Everyday",
+      "description": "Words for daily life",
+      "icon_name": "home-heart",
+      "accent_color": "#40BAA4"
+    },
+    {
+      "name": "Work",
+      "description": "Words for the workplace",
+      "icon_name": "briefcase",
+      "accent_color": "#FFB142"
+    },
+    {
+      "name": "Study",
+      "description": "Words for school and exams",
+      "icon_name": "school",
+      "accent_color": "#6460CD"
+    }
+  ],
+  "lists": [
+    {
+      "name": "Everyday Upgrades",
+      "description": "Simple swaps for words you already use every day.",
+      "difficulty_level": "beginner",
+      "icon_name": "coffee",
+      "categories": [
+        "Everyday"
+      ],
+      "words": [
+        {
+          "word": "brief",
+          "part_of_speech": "adjective",
+          "definition": "lasting only a short time",
+          "examples": [
+            "We had a brief chat before class.",
+            "Her answer was brief but helpful."
+          ],
+          "synonyms": [
+            "short",
+            "quick"
+          ],
+          "antonyms": [
+            "long",
+            "lengthy"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"brief\" mean?",
+              "options": [
+                "lasting only a short time",
+                "more than enough",
+                "strong and not easily broken",
+                "very bright, clear or detailed"
+              ],
+              "correct_options": [
+                "lasting only a short time"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The meeting was _____; it ended after five minutes.",
+              "options": [
+                "brief",
+                "endless",
+                "noisy",
+                "crowded"
+              ],
+              "correct_options": [
+                "brief"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "vivid",
+          "part_of_speech": "adjective",
+          "definition": "very bright, clear or detailed",
+          "examples": [
+            "He has vivid memories of that summer.",
+            "She painted the wall a vivid blue."
+          ],
+          "synonyms": [
+            "bright",
+            "striking"
+          ],
+          "antonyms": [
+            "dull",
+            "faint"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"vivid\" mean?",
+              "options": [
+                "very bright, clear or detailed",
+                "strong and not easily broken",
+                "lasting only a short time",
+                "more than enough"
+              ],
+              "correct_options": [
+                "very bright, clear or detailed"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The dream was so _____ that she remembered every detail.",
+              "options": [
+                "vivid",
+                "blurry",
+                "silent",
+                "ordinary"
+              ],
+              "correct_options": [
+                "vivid"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "gather",
+          "part_of_speech": "verb",
+          "definition": "to come together or collect things",
+          "examples": [
+            "Friends gather at our house on Sundays.",
+            "Please gather your books before you leave."
+          ],
+          "synonyms": [
+            "collect",
+            "assemble"
+          ],
+          "antonyms": [
+            "scatter",
+            "spread"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"gather\" mean?",
+              "options": [
+                "to come together or collect things",
+                "to repair something broken or torn",
+                "to grow or develop very well",
+                "to stay longer than expected"
+              ],
+              "correct_options": [
+                "to come together or collect things"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "We need to _____ enough wood to build a fire.",
+              "options": [
+                "gather",
+                "ignore",
+                "melt",
+                "whisper"
+              ],
+              "correct_options": [
+                "gather"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "sturdy",
+          "part_of_speech": "adjective",
+          "definition": "strong and not easily broken",
+          "examples": [
+            "This is a sturdy table.",
+            "You will need sturdy boots for the hike."
+          ],
+          "synonyms": [
+            "solid",
+            "strong"
+          ],
+          "antonyms": [
+            "fragile",
+            "flimsy"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"sturdy\" mean?",
+              "options": [
+                "strong and not easily broken",
+                "very bright, clear or detailed",
+                "more than enough",
+                "very busy and full of hurried activity"
+              ],
+              "correct_options": [
+                "strong and not easily broken"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The bridge is _____ enough to hold heavy trucks.",
+              "options": [
+                "sturdy",
+                "fragile",
+                "narrow",
+                "colorful"
+              ],
+              "correct_options": [
+                "sturdy"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "mend",
+          "part_of_speech": "verb",
+          "definition": "to repair something broken or torn",
+          "examples": [
+            "She used a needle and thread to mend his coat.",
+            "It took weeks to mend the fence."
+          ],
+          "synonyms": [
+            "repair",
+            "fix"
+          ],
+          "antonyms": [
+            "break",
+            "tear"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"mend\" mean?",
+              "options": [
+                "to repair something broken or torn",
+                "to stay longer than expected",
+                "to grow or develop very well",
+                "to come together or collect things"
+              ],
+              "correct_options": [
+                "to repair something broken or torn"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "Grandma offered to _____ the hole in my sweater.",
+              "options": [
+                "mend",
+                "paint",
+                "borrow",
+                "enlarge"
+              ],
+              "correct_options": [
+                "mend"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "hectic",
+          "part_of_speech": "adjective",
+          "definition": "very busy and full of hurried activity",
+          "examples": [
+            "Mornings are hectic with three children.",
+            "It has been a hectic week at the shop."
+          ],
+          "synonyms": [
+            "frantic",
+            "chaotic"
+          ],
+          "antonyms": [
+            "calm",
+            "quiet"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"hectic\" mean?",
+              "options": [
+                "very busy and full of hurried activity",
+                "more than enough",
+                "lasting only a short time",
+                "strong and not easily broken"
+              ],
+              "correct_options": [
+                "very busy and full of hurried activity"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "After a _____ day without a single break, she fell asleep at once.",
+              "options": [
+                "hectic",
+                "peaceful",
+                "lazy",
+                "dull"
+              ],
+              "correct_options": [
+                "hectic"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "linger",
+          "part_of_speech": "verb",
+          "definition": "to stay longer than expected",
+          "examples": [
+            "The smell of bread will linger for hours.",
+            "We like to linger over dinner."
+          ],
+          "synonyms": [
+            "remain",
+            "stay"
+          ],
+          "antonyms": [
+            "leave",
+            "hurry"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"linger\" mean?",
+              "options": [
+                "to stay longer than expected",
+                "to repair something broken or torn",
+                "to grow or develop very well",
+                "to come together or collect things"
+              ],
+              "correct_options": [
+                "to stay longer than expected"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "Guests often _____ after the party because they enjoy talking.",
+              "options": [
+                "linger",
+                "rush",
+                "vanish",
+                "argue"
+              ],
+              "correct_options": [
+                "linger"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "glimpse",
+          "part_of_speech": "noun",
+          "definition": "a quick, incomplete look",
+          "examples": [
+            "I caught a glimpse of the singer.",
+            "The photo offers a glimpse of village life."
+          ],
+          "synonyms": [
+            "peek",
+            "glance"
+          ],
+          "antonyms": [
+            "stare"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"glimpse\" mean?",
+              "options": [
+                "a quick, incomplete look",
+                "lasting only a short time",
+                "to stay longer than expected",
+                "very bright, clear or detailed"
+              ],
+              "correct_options": [
+                "a quick, incomplete look"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "We only caught a _____ of the deer before it ran away.",
+              "options": [
+                "glimpse",
+                "recording",
+                "sculpture",
+                "lecture"
+              ],
+              "correct_options": [
+                "glimpse"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "thrive",
+          "part_of_speech": "verb",
+          "definition": "to grow or develop very well",
+          "examples": [
+            "These plants thrive in full sun.",
+            "Small shops thrive when neighbors support them."
+          ],
+          "synonyms": [
+            "flourish",
+            "prosper"
+          ],
+          "antonyms": [
+            "struggle",
+            "wither"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"thrive\" mean?",
+              "options": [
+                "to grow or develop very well",
+                "to come together or collect things",
+                "to stay longer than expected",
+                "to repair something broken or torn"
+              ],
+              "correct_options": [
+                "to grow or develop very well"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "Tomatoes _____ in warm, sunny weather.",
+              "options": [
+                "thrive",
+                "freeze",
+                "shrink",
+                "complain"
+              ],
+              "correct_options": [
+                "thrive"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "ample",
+          "part_of_speech": "adjective",
+          "definition": "more than enough",
+          "examples": [
+            "There is ample parking behind the store.",
+            "You will have ample time to finish."
+          ],
+          "synonyms": [
+            "plentiful",
+            "abundant"
+          ],
+          "antonyms": [
+            "scarce",
+            "insufficient"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"ample\" mean?",
+              "options": [
+                "more than enough",
+                "lasting only a short time",
+                "strong and not easily broken",
+                "very bright, clear or detailed"
+              ],
+              "correct_options": [
+                "more than enough"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "With two hours left, we had _____ time to catch the train.",
+              "options": [
+                "ample",
+                "little",
+                "insufficient",
+                "painful"
+              ],
+              "correct_options": [
+                "ample"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feelings and Moods",
+      "description": "Say exactly how you feel.",
+      "difficulty_level": "beginner",
+      "icon_name": "emoticon-outline",
+      "categories": [
+        "Everyday"
+      ],
+      "words": [
+        {
+          "word": "content",
+          "part_of_speech": "adjective",
+          "definition": "quietly happy and satisfied",
+          "examples": [
+            "He was content with a book and some tea.",
+            "She felt content after a long walk."
+          ],
+          "synonyms": [
+            "satisfied",
+            "pleased"
+          ],
+          "antonyms": [
+            "dissatisfied",
+            "unhappy"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"content\" mean?",
+              "options": [
+                "quietly happy and satisfied",
+                "suddenly surprised or slightly frightened",
+                "sad and without hope, or dark and dull",
+                "slightly angry or annoyed"
+              ],
+              "correct_options": [
+                "quietly happy and satisfied"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The cat looked _____, purring in the warm sun.",
+              "options": [
+                "content",
+                "furious",
+                "terrified",
+                "jealous"
+              ],
+              "correct_options": [
+                "content"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "anxious",
+          "part_of_speech": "adjective",
+          "definition": "worried and nervous about what may happen",
+          "examples": [
+            "I felt anxious before the exam.",
+            "She was anxious about the test results."
+          ],
+          "synonyms": [
+            "worried",
+            "uneasy"
+          ],
+          "antonyms": [
+            "calm",
+            "relaxed"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"anxious\" mean?",
+              "options": [
+                "worried and nervous about what may happen",
+                "quietly happy and satisfied",
+                "feeling or showing thanks",
+                "sad and without hope, or dark and dull"
+              ],
+              "correct_options": [
+                "worried and nervous about what may happen"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "He was so _____ about his interview that he couldn't sleep.",
+              "options": [
+                "anxious",
+                "bored",
+                "amused",
+                "relaxed"
+              ],
+              "correct_options": [
+                "anxious"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "grateful",
+          "part_of_speech": "adjective",
+          "definition": "feeling or showing thanks",
+          "examples": [
+            "We are grateful for your help.",
+            "She sent a grateful note to her teacher."
+          ],
+          "synonyms": [
+            "thankful",
+            "appreciative"
+          ],
+          "antonyms": [
+            "ungrateful"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"grateful\" mean?",
+              "options": [
+                "feeling or showing thanks",
+                "wanting very much to do or have something",
+                "peaceful and calm",
+                "suddenly surprised or slightly frightened"
+              ],
+              "correct_options": [
+                "feeling or showing thanks"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "I am _____ to the stranger who returned my wallet.",
+              "options": [
+                "grateful",
+                "hostile",
+                "harmful",
+                "envious"
+              ],
+              "correct_options": [
+                "grateful"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "weary",
+          "part_of_speech": "adjective",
+          "definition": "very tired, often after long effort",
+          "examples": [
+            "The weary hikers sat down to rest.",
+            "She gave a weary smile at the end of her shift."
+          ],
+          "synonyms": [
+            "exhausted",
+            "tired"
+          ],
+          "antonyms": [
+            "energetic",
+            "refreshed"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"weary\" mean?",
+              "options": [
+                "very tired, often after long effort",
+                "suddenly surprised or slightly frightened",
+                "slightly angry or annoyed",
+                "worried and nervous about what may happen"
+              ],
+              "correct_options": [
+                "very tired, often after long effort"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "After walking all night, the _____ travelers looked for a place to sleep.",
+              "options": [
+                "weary",
+                "energetic",
+                "rested",
+                "wealthy"
+              ],
+              "correct_options": [
+                "weary"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "envious",
+          "part_of_speech": "adjective",
+          "definition": "wishing you had what someone else has",
+          "examples": [
+            "I was envious of her new bike.",
+            "He tried not to sound envious."
+          ],
+          "synonyms": [
+            "jealous",
+            "covetous"
+          ],
+          "antonyms": [
+            "content"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"envious\" mean?",
+              "options": [
+                "wishing you had what someone else has",
+                "sad and without hope, or dark and dull",
+                "suddenly surprised or slightly frightened",
+                "wanting very much to do or have something"
+              ],
+              "correct_options": [
+                "wishing you had what someone else has"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "He felt _____ when his friend won the trip he had wanted.",
+              "options": [
+                "envious",
+                "grateful",
+                "sleepy",
+                "proud"
+              ],
+              "correct_options": [
+                "envious"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "gloomy",
+          "part_of_speech": "adjective",
+          "definition": "sad and without hope, or dark and dull",
+          "examples": [
+            "He has been gloomy since the team lost.",
+            "It was a gloomy, rainy afternoon."
+          ],
+          "synonyms": [
+            "glum",
+            "dismal"
+          ],
+          "antonyms": [
+            "cheerful",
+            "bright"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"gloomy\" mean?",
+              "options": [
+                "sad and without hope, or dark and dull",
+                "wishing you had what someone else has",
+                "feeling or showing thanks",
+                "wanting very much to do or have something"
+              ],
+              "correct_options": [
+                "sad and without hope, or dark and dull"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The bad news left everyone in a _____ mood.",
+              "options": [
+                "gloomy",
+                "cheerful",
+                "playful",
+                "festive"
+              ],
+              "correct_options": [
+                "gloomy"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "eager",
+          "part_of_speech": "adjective",
+          "definition": "wanting very much to do or have something",
+          "examples": [
+            "The children were eager to open their gifts.",
+            "She is eager to learn Spanish."
+          ],
+          "synonyms": [
+            "keen",
+            "enthusiastic"
+          ],
+          "antonyms": [
+            "reluctant",
+            "indifferent"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"eager\" mean?",
+              "options": [
+                "wanting very much to do or have something",
+                "quietly happy and satisfied",
+                "suddenly surprised or slightly frightened",
+                "sad and without hope, or dark and dull"
+              ],
+              "correct_options": [
+                "wanting very much to do or have something"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The new students were _____ to begin and arrived an hour early.",
+              "options": [
+                "eager",
+                "reluctant",
+                "unwilling",
+                "afraid"
+              ],
+              "correct_options": [
+                "eager"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "startled",
+          "part_of_speech": "adjective",
+          "definition": "suddenly surprised or slightly frightened",
+          "examples": [
+            "A startled bird flew out of the bush.",
+            "He looked startled when I called his name."
+          ],
+          "synonyms": [
+            "surprised",
+            "shocked"
+          ],
+          "antonyms": [
+            "unmoved",
+            "calm"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"startled\" mean?",
+              "options": [
+                "suddenly surprised or slightly frightened",
+                "very tired, often after long effort",
+                "feeling or showing thanks",
+                "wishing you had what someone else has"
+              ],
+              "correct_options": [
+                "suddenly surprised or slightly frightened"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "She was _____ by the loud bang behind her.",
+              "options": [
+                "startled",
+                "soothed",
+                "bored",
+                "comforted"
+              ],
+              "correct_options": [
+                "startled"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "serene",
+          "part_of_speech": "adjective",
+          "definition": "peaceful and calm",
+          "examples": [
+            "The lake was serene at dawn.",
+            "She stayed serene during the argument."
+          ],
+          "synonyms": [
+            "tranquil",
+            "calm"
+          ],
+          "antonyms": [
+            "agitated",
+            "turbulent"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"serene\" mean?",
+              "options": [
+                "peaceful and calm",
+                "wanting very much to do or have something",
+                "suddenly surprised or slightly frightened",
+                "sad and without hope, or dark and dull"
+              ],
+              "correct_options": [
+                "peaceful and calm"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The garden was _____, with only the sound of a small fountain.",
+              "options": [
+                "serene",
+                "chaotic",
+                "deafening",
+                "crowded"
+              ],
+              "correct_options": [
+                "serene"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "irritated",
+          "part_of_speech": "adjective",
+          "definition": "slightly angry or annoyed",
+          "examples": [
+            "He was irritated by the constant noise.",
+            "She sounded irritated on the phone."
+          ],
+          "synonyms": [
+            "annoyed",
+            "bothered"
+          ],
+          "antonyms": [
+            "pleased",
+            "soothed"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"irritated\" mean?",
+              "options": [
+                "slightly angry or annoyed",
+                "worried and nervous about what may happen",
+                "very tired, often after long effort",
+                "quietly happy and satisfied"
+              ],
+              "correct_options": [
+                "slightly angry or annoyed"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "He grew _____ when the phone kept interrupting his nap.",
+              "options": [
+                "irritated",
+                "delighted",
+                "grateful",
+                "amused"
+              ],
+              "correct_options": [
+                "irritated"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Words for Work",
+      "description": "Sound clear and confident in meetings and emails.",
+      "difficulty_level": "intermediate",
+      "icon_name": "briefcase",
+      "categories": [
+        "Work"
+      ],
+      "words": [
+        {
+          "word": "delegate",
+          "part_of_speech": "verb",
+          "definition": "to give part of your work to someone else",
+          "examples": [
+            "Good managers delegate tasks.",
+            "You can delegate the booking to your assistant."
+          ],
+          "synonyms": [
+            "assign",
+            "entrust"
+          ],
+          "antonyms": [
+            "keep"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"delegate\" mean?",
+              "options": [
+                "to give part of your work to someone else",
+                "to deal with the most important things first",
+                "to work together to make or do something",
+                "to discuss something in order to reach an agreement"
+              ],
+              "correct_options": [
+                "to give part of your work to someone else"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "She had too much to do, so she decided to _____ some tasks to her team.",
+              "options": [
+                "delegate",
+                "memorize",
+                "cancel",
+                "celebrate"
+              ],
+              "correct_options": [
+                "delegate"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "concise",
+          "part_of_speech": "adjective",
+          "definition": "giving much information in few words",
+          "examples": [
+            "Keep your email concise.",
+            "His report was clear and concise."
+          ],
+          "synonyms": [
+            "succinct",
+            "brief"
+          ],
+          "antonyms": [
+            "wordy",
+            "rambling"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"concise\" mean?",
+              "options": [
+                "giving much information in few words",
+                "possible and practical to do",
+                "careful and hard-working",
+                "skilled through training or practice"
+              ],
+              "correct_options": [
+                "giving much information in few words"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "Please write a _____ summary of no more than three sentences.",
+              "options": [
+                "concise",
+                "rambling",
+                "lengthy",
+                "confusing"
+              ],
+              "correct_options": [
+                "concise"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "feasible",
+          "part_of_speech": "adjective",
+          "definition": "possible and practical to do",
+          "examples": [
+            "Is it feasible to finish by Friday?",
+            "The engineers found a feasible design."
+          ],
+          "synonyms": [
+            "practical",
+            "achievable"
+          ],
+          "antonyms": [
+            "impossible",
+            "impractical"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"feasible\" mean?",
+              "options": [
+                "possible and practical to do",
+                "careful and hard-working",
+                "skilled through training or practice",
+                "giving much information in few words"
+              ],
+              "correct_options": [
+                "possible and practical to do"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "With only two workers, building ten houses in a week isn't _____.",
+              "options": [
+                "feasible",
+                "legible",
+                "polite",
+                "fragile"
+              ],
+              "correct_options": [
+                "feasible"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "prioritize",
+          "part_of_speech": "verb",
+          "definition": "to deal with the most important things first",
+          "examples": [
+            "Prioritize the urgent requests.",
+            "We need to prioritize safety over speed."
+          ],
+          "synonyms": [
+            "rank"
+          ],
+          "antonyms": [
+            "neglect"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"prioritize\" mean?",
+              "options": [
+                "to deal with the most important things first",
+                "to make something less harmful or serious",
+                "to give part of your work to someone else",
+                "to discuss something in order to reach an agreement"
+              ],
+              "correct_options": [
+                "to deal with the most important things first"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "With five deadlines today, you must _____ the most urgent one.",
+              "options": [
+                "prioritize",
+                "forget",
+                "postpone",
+                "decorate"
+              ],
+              "correct_options": [
+                "prioritize"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "collaborate",
+          "part_of_speech": "verb",
+          "definition": "to work together to make or do something",
+          "examples": [
+            "The two teams collaborate on research.",
+            "Writers and artists collaborate on comics."
+          ],
+          "synonyms": [
+            "cooperate",
+            "team up"
+          ],
+          "antonyms": [
+            "compete"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"collaborate\" mean?",
+              "options": [
+                "to work together to make or do something",
+                "to discuss something in order to reach an agreement",
+                "to deal with the most important things first",
+                "to give part of your work to someone else"
+              ],
+              "correct_options": [
+                "to work together to make or do something"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The two schools will _____ on a shared science project.",
+              "options": [
+                "collaborate",
+                "compete",
+                "disagree",
+                "trespass"
+              ],
+              "correct_options": [
+                "collaborate"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "diligent",
+          "part_of_speech": "adjective",
+          "definition": "careful and hard-working",
+          "examples": [
+            "She is a diligent student.",
+            "Diligent checking caught the error."
+          ],
+          "synonyms": [
+            "industrious",
+            "hard-working"
+          ],
+          "antonyms": [
+            "lazy",
+            "careless"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"diligent\" mean?",
+              "options": [
+                "careful and hard-working",
+                "not certain or final yet",
+                "skilled through training or practice",
+                "possible and practical to do"
+              ],
+              "correct_options": [
+                "careful and hard-working"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The _____ clerk checked every page twice.",
+              "options": [
+                "diligent",
+                "careless",
+                "lazy",
+                "absent"
+              ],
+              "correct_options": [
+                "diligent"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "proficient",
+          "part_of_speech": "adjective",
+          "definition": "skilled through training or practice",
+          "examples": [
+            "He is proficient in three languages.",
+            "You must be proficient with spreadsheets."
+          ],
+          "synonyms": [
+            "skilled",
+            "competent"
+          ],
+          "antonyms": [
+            "inept",
+            "unskilled"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"proficient\" mean?",
+              "options": [
+                "skilled through training or practice",
+                "careful and hard-working",
+                "not certain or final yet",
+                "giving much information in few words"
+              ],
+              "correct_options": [
+                "skilled through training or practice"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "After years of practice, she became _____ at the piano.",
+              "options": [
+                "proficient",
+                "hopeless",
+                "allergic",
+                "clumsy"
+              ],
+              "correct_options": [
+                "proficient"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "negotiate",
+          "part_of_speech": "verb",
+          "definition": "to discuss something in order to reach an agreement",
+          "examples": [
+            "They met to negotiate the price.",
+            "You can negotiate your salary."
+          ],
+          "synonyms": [
+            "bargain"
+          ],
+          "antonyms": [
+            "refuse"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"negotiate\" mean?",
+              "options": [
+                "to discuss something in order to reach an agreement",
+                "to work together to make or do something",
+                "to deal with the most important things first",
+                "to make something less harmful or serious"
+              ],
+              "correct_options": [
+                "to discuss something in order to reach an agreement"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The union met with the company to _____ better pay.",
+              "options": [
+                "negotiate",
+                "donate",
+                "steal",
+                "translate"
+              ],
+              "correct_options": [
+                "negotiate"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "mitigate",
+          "part_of_speech": "verb",
+          "definition": "to make something less harmful or serious",
+          "examples": [
+            "Trees help mitigate the heat.",
+            "We took steps to mitigate the risk."
+          ],
+          "synonyms": [
+            "reduce",
+            "lessen"
+          ],
+          "antonyms": [
+            "worsen",
+            "aggravate"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"mitigate\" mean?",
+              "options": [
+                "to make something less harmful or serious",
+                "to discuss something in order to reach an agreement",
+                "to deal with the most important things first",
+                "to work together to make or do something"
+              ],
+              "correct_options": [
+                "to make something less harmful or serious"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "Flood walls help _____ the damage caused by storms.",
+              "options": [
+                "mitigate",
+                "worsen",
+                "celebrate",
+                "multiply"
+              ],
+              "correct_options": [
+                "mitigate"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "tentative",
+          "part_of_speech": "adjective",
+          "definition": "not certain or final yet",
+          "examples": [
+            "We set a tentative date for the launch.",
+            "She gave a tentative nod."
+          ],
+          "synonyms": [
+            "provisional",
+            "uncertain"
+          ],
+          "antonyms": [
+            "definite",
+            "final"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"tentative\" mean?",
+              "options": [
+                "not certain or final yet",
+                "giving much information in few words",
+                "skilled through training or practice",
+                "careful and hard-working"
+              ],
+              "correct_options": [
+                "not certain or final yet"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The schedule is only _____, so it may change next week.",
+              "options": [
+                "tentative",
+                "permanent",
+                "final",
+                "ancient"
+              ],
+              "correct_options": [
+                "tentative"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Academic Essentials",
+      "description": "Words that turn up again and again in textbooks and exams.",
+      "difficulty_level": "intermediate",
+      "icon_name": "school",
+      "categories": [
+        "Study"
+      ],
+      "words": [
+        {
+          "word": "analyze",
+          "part_of_speech": "verb",
+          "definition": "to study something closely to understand it",
+          "examples": [
+            "Scientists analyze the samples in a lab.",
+            "Analyze the poem before you write."
+          ],
+          "synonyms": [
+            "examine",
+            "study"
+          ],
+          "antonyms": [
+            "overlook"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"analyze\" mean?",
+              "options": [
+                "to study something closely to understand it",
+                "to compare things to show how they differ",
+                "to work something out from evidence",
+                "to mention a source as evidence"
+              ],
+              "correct_options": [
+                "to study something closely to understand it"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The lab will _____ the water to find out what is in it.",
+              "options": [
+                "analyze",
+                "spill",
+                "drink",
+                "admire"
+              ],
+              "correct_options": [
+                "analyze"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "hypothesis",
+          "part_of_speech": "noun",
+          "definition": "an idea that can be tested to see if it is true",
+          "examples": [
+            "Her hypothesis was that plants grow faster with music.",
+            "The data did not support the hypothesis."
+          ],
+          "synonyms": [
+            "theory",
+            "proposition"
+          ],
+          "antonyms": [
+            "fact"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"hypothesis\" mean?",
+              "options": [
+                "an idea that can be tested to see if it is true",
+                "having more than one possible meaning",
+                "to mention a source as evidence",
+                "including everything or nearly everything"
+              ],
+              "correct_options": [
+                "an idea that can be tested to see if it is true"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The students designed an experiment to test their _____.",
+              "options": [
+                "hypothesis",
+                "microscope",
+                "classroom",
+                "apology"
+              ],
+              "correct_options": [
+                "hypothesis"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "infer",
+          "part_of_speech": "verb",
+          "definition": "to work something out from evidence",
+          "examples": [
+            "We can infer from the tracks that a bear was here.",
+            "What can you infer from this graph?"
+          ],
+          "synonyms": [
+            "deduce",
+            "conclude"
+          ],
+          "antonyms": [
+            "guess"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"infer\" mean?",
+              "options": [
+                "to work something out from evidence",
+                "to mention a source as evidence",
+                "to study something closely to understand it",
+                "to compare things to show how they differ"
+              ],
+              "correct_options": [
+                "to work something out from evidence"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "From her wet umbrella, you can _____ that it is raining.",
+              "options": [
+                "infer",
+                "deny",
+                "forget",
+                "prevent"
+              ],
+              "correct_options": [
+                "infer"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "contrast",
+          "part_of_speech": "verb",
+          "definition": "to compare things to show how they differ",
+          "examples": [
+            "The essay contrasts city and country life.",
+            "Contrast the two characters."
+          ],
+          "synonyms": [
+            "differentiate",
+            "distinguish"
+          ],
+          "antonyms": [
+            "liken"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"contrast\" mean?",
+              "options": [
+                "to compare things to show how they differ",
+                "to mention a source as evidence",
+                "to study something closely to understand it",
+                "to work something out from evidence"
+              ],
+              "correct_options": [
+                "to compare things to show how they differ"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The teacher asked us to _____ the two poems and list their differences.",
+              "options": [
+                "contrast",
+                "combine",
+                "erase",
+                "memorize"
+              ],
+              "correct_options": [
+                "contrast"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "evident",
+          "part_of_speech": "adjective",
+          "definition": "easy to see or understand",
+          "examples": [
+            "It was evident that he had not slept.",
+            "Her talent is evident in every drawing."
+          ],
+          "synonyms": [
+            "obvious",
+            "clear"
+          ],
+          "antonyms": [
+            "hidden",
+            "unclear"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"evident\" mean?",
+              "options": [
+                "easy to see or understand",
+                "based on facts, not on feelings or opinions",
+                "having more than one possible meaning",
+                "including everything or nearly everything"
+              ],
+              "correct_options": [
+                "easy to see or understand"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "From his huge smile, it was _____ that he had passed.",
+              "options": [
+                "evident",
+                "doubtful",
+                "impossible",
+                "unknown"
+              ],
+              "correct_options": [
+                "evident"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "significant",
+          "part_of_speech": "adjective",
+          "definition": "large or important enough to matter",
+          "examples": [
+            "There was a significant drop in price.",
+            "It was a significant moment in history."
+          ],
+          "synonyms": [
+            "important",
+            "notable"
+          ],
+          "antonyms": [
+            "trivial",
+            "minor"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"significant\" mean?",
+              "options": [
+                "large or important enough to matter",
+                "easy to see or understand",
+                "based on facts, not on feelings or opinions",
+                "including everything or nearly everything"
+              ],
+              "correct_options": [
+                "large or important enough to matter"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The discovery was so _____ that it changed modern medicine.",
+              "options": [
+                "significant",
+                "trivial",
+                "minor",
+                "meaningless"
+              ],
+              "correct_options": [
+                "significant"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "objective",
+          "part_of_speech": "adjective",
+          "definition": "based on facts, not on feelings or opinions",
+          "examples": [
+            "Judges must be objective.",
+            "Try to give an objective account."
+          ],
+          "synonyms": [
+            "impartial",
+            "unbiased"
+          ],
+          "antonyms": [
+            "subjective",
+            "biased"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"objective\" mean?",
+              "options": [
+                "based on facts, not on feelings or opinions",
+                "large or important enough to matter",
+                "having more than one possible meaning",
+                "including everything or nearly everything"
+              ],
+              "correct_options": [
+                "based on facts, not on feelings or opinions"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "A reporter should stay _____ and not take sides.",
+              "options": [
+                "objective",
+                "biased",
+                "emotional",
+                "partial"
+              ],
+              "correct_options": [
+                "objective"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "cite",
+          "part_of_speech": "verb",
+          "definition": "to mention a source as evidence",
+          "examples": [
+            "Cite at least three books in your essay.",
+            "She cited a recent study."
+          ],
+          "synonyms": [
+            "quote",
+            "reference"
+          ],
+          "antonyms": [
+            "ignore"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"cite\" mean?",
+              "options": [
+                "to mention a source as evidence",
+                "to study something closely to understand it",
+                "to work something out from evidence",
+                "to compare things to show how they differ"
+              ],
+              "correct_options": [
+                "to mention a source as evidence"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "Always _____ the source when you use someone else's words.",
+              "options": [
+                "cite",
+                "hide",
+                "invent",
+                "destroy"
+              ],
+              "correct_options": [
+                "cite"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "comprehensive",
+          "part_of_speech": "adjective",
+          "definition": "including everything or nearly everything",
+          "examples": [
+            "The guide is comprehensive.",
+            "We need a comprehensive review of the data."
+          ],
+          "synonyms": [
+            "complete",
+            "thorough"
+          ],
+          "antonyms": [
+            "partial",
+            "limited"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"comprehensive\" mean?",
+              "options": [
+                "including everything or nearly everything",
+                "having more than one possible meaning",
+                "easy to see or understand",
+                "based on facts, not on feelings or opinions"
+              ],
+              "correct_options": [
+                "including everything or nearly everything"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The _____ exam covered every chapter in the book.",
+              "options": [
+                "comprehensive",
+                "partial",
+                "brief",
+                "narrow"
+              ],
+              "correct_options": [
+                "comprehensive"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "ambiguous",
+          "part_of_speech": "adjective",
+          "definition": "having more than one possible meaning",
+          "examples": [
+            "The ending of the film is ambiguous.",
+            "His ambiguous reply confused us."
+          ],
+          "synonyms": [
+            "unclear",
+            "vague"
+          ],
+          "antonyms": [
+            "clear",
+            "explicit"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"ambiguous\" mean?",
+              "options": [
+                "having more than one possible meaning",
+                "based on facts, not on feelings or opinions",
+                "easy to see or understand",
+                "including everything or nearly everything"
+              ],
+              "correct_options": [
+                "having more than one possible meaning"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The instructions were _____, so each person understood them differently.",
+              "options": [
+                "ambiguous",
+                "precise",
+                "clear",
+                "explicit"
+              ],
+              "correct_options": [
+                "ambiguous"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Describing People",
+      "description": "Go beyond \"nice\" and \"mean\".",
+      "difficulty_level": "intermediate",
+      "icon_name": "account-group",
+      "categories": [
+        "Everyday"
+      ],
+      "words": [
+        {
+          "word": "candid",
+          "part_of_speech": "adjective",
+          "definition": "honest and direct, even when it is difficult",
+          "examples": [
+            "Thank you for your candid advice.",
+            "She was candid about her mistakes."
+          ],
+          "synonyms": [
+            "frank",
+            "open"
+          ],
+          "antonyms": [
+            "evasive",
+            "dishonest"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"candid\" mean?",
+              "options": [
+                "honest and direct, even when it is difficult",
+                "refusing to change your mind or give up",
+                "enjoying the company of other people",
+                "distant and not friendly or involved"
+              ],
+              "correct_options": [
+                "honest and direct, even when it is difficult"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "To be _____, I didn't enjoy the film at all.",
+              "options": [
+                "candid",
+                "secretive",
+                "dishonest",
+                "evasive"
+              ],
+              "correct_options": [
+                "candid"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "stubborn",
+          "part_of_speech": "adjective",
+          "definition": "refusing to change your mind or give up",
+          "examples": [
+            "My stubborn brother won't ask for directions.",
+            "She is too stubborn to quit."
+          ],
+          "synonyms": [
+            "obstinate",
+            "headstrong"
+          ],
+          "antonyms": [
+            "flexible",
+            "compliant"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"stubborn\" mean?",
+              "options": [
+                "refusing to change your mind or give up",
+                "enjoying the company of other people",
+                "distant and not friendly or involved",
+                "able to recover quickly from difficulties"
+              ],
+              "correct_options": [
+                "refusing to change your mind or give up"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "He is so _____ that he never admits he is wrong.",
+              "options": [
+                "stubborn",
+                "flexible",
+                "obedient",
+                "agreeable"
+              ],
+              "correct_options": [
+                "stubborn"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "gregarious",
+          "part_of_speech": "adjective",
+          "definition": "enjoying the company of other people",
+          "examples": [
+            "Gregarious people love parties.",
+            "He is gregarious and makes friends easily."
+          ],
+          "synonyms": [
+            "sociable",
+            "outgoing"
+          ],
+          "antonyms": [
+            "shy",
+            "solitary"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"gregarious\" mean?",
+              "options": [
+                "enjoying the company of other people",
+                "refusing to change your mind or give up",
+                "distant and not friendly or involved",
+                "very careful about small details"
+              ],
+              "correct_options": [
+                "enjoying the company of other people"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "My _____ aunt talks to everyone she meets on the bus.",
+              "options": [
+                "gregarious",
+                "shy",
+                "solitary",
+                "silent"
+              ],
+              "correct_options": [
+                "gregarious"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "frugal",
+          "part_of_speech": "adjective",
+          "definition": "careful not to spend more than you need",
+          "examples": [
+            "They are frugal and rarely eat out.",
+            "A frugal shopper compares prices."
+          ],
+          "synonyms": [
+            "thrifty",
+            "economical"
+          ],
+          "antonyms": [
+            "wasteful",
+            "extravagant"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"frugal\" mean?",
+              "options": [
+                "careful not to spend more than you need",
+                "able to recover quickly from difficulties",
+                "very careful about small details",
+                "distant and not friendly or involved"
+              ],
+              "correct_options": [
+                "careful not to spend more than you need"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "My _____ neighbor saves money by repairing old furniture.",
+              "options": [
+                "frugal",
+                "wasteful",
+                "extravagant",
+                "reckless"
+              ],
+              "correct_options": [
+                "frugal"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "compassionate",
+          "part_of_speech": "adjective",
+          "definition": "caring about others who are suffering",
+          "examples": [
+            "The compassionate nurse held his hand.",
+            "We need compassionate leaders."
+          ],
+          "synonyms": [
+            "caring",
+            "kind"
+          ],
+          "antonyms": [
+            "cruel",
+            "heartless"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"compassionate\" mean?",
+              "options": [
+                "caring about others who are suffering",
+                "refusing to change your mind or give up",
+                "enjoying the company of other people",
+                "careful not to spend more than you need"
+              ],
+              "correct_options": [
+                "caring about others who are suffering"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The _____ volunteer stayed all night to comfort the lost child.",
+              "options": [
+                "compassionate",
+                "cruel",
+                "heartless",
+                "selfish"
+              ],
+              "correct_options": [
+                "compassionate"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "arrogant",
+          "part_of_speech": "adjective",
+          "definition": "believing you are better than other people",
+          "examples": [
+            "He seemed arrogant, but he was only nervous.",
+            "Her arrogant tone upset the team."
+          ],
+          "synonyms": [
+            "conceited",
+            "haughty"
+          ],
+          "antonyms": [
+            "humble",
+            "modest"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"arrogant\" mean?",
+              "options": [
+                "believing you are better than other people",
+                "refusing to change your mind or give up",
+                "very careful about small details",
+                "enjoying the company of other people"
+              ],
+              "correct_options": [
+                "believing you are better than other people"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The _____ player said that no one else was good enough to face him.",
+              "options": [
+                "arrogant",
+                "humble",
+                "modest",
+                "timid"
+              ],
+              "correct_options": [
+                "arrogant"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "meticulous",
+          "part_of_speech": "adjective",
+          "definition": "very careful about small details",
+          "examples": [
+            "She keeps meticulous records.",
+            "He is meticulous about cleaning his tools."
+          ],
+          "synonyms": [
+            "thorough",
+            "precise"
+          ],
+          "antonyms": [
+            "careless",
+            "sloppy"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"meticulous\" mean?",
+              "options": [
+                "very careful about small details",
+                "honest and direct, even when it is difficult",
+                "careful not to spend more than you need",
+                "able to recover quickly from difficulties"
+              ],
+              "correct_options": [
+                "very careful about small details"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The _____ watchmaker checked each tiny part three times.",
+              "options": [
+                "meticulous",
+                "sloppy",
+                "careless",
+                "hasty"
+              ],
+              "correct_options": [
+                "meticulous"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "resilient",
+          "part_of_speech": "adjective",
+          "definition": "able to recover quickly from difficulties",
+          "examples": [
+            "Children are often resilient.",
+            "The town proved resilient after the flood."
+          ],
+          "synonyms": [
+            "tough",
+            "adaptable"
+          ],
+          "antonyms": [
+            "fragile",
+            "vulnerable"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"resilient\" mean?",
+              "options": [
+                "able to recover quickly from difficulties",
+                "believing you are better than other people",
+                "honest and direct, even when it is difficult",
+                "careful not to spend more than you need"
+              ],
+              "correct_options": [
+                "able to recover quickly from difficulties"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "She is _____ and always bounces back after a setback.",
+              "options": [
+                "resilient",
+                "fragile",
+                "helpless",
+                "defeated"
+              ],
+              "correct_options": [
+                "resilient"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "aloof",
+          "part_of_speech": "adjective",
+          "definition": "distant and not friendly or involved",
+          "examples": [
+            "He stayed aloof from the other guests.",
+            "The cat was aloof at first."
+          ],
+          "synonyms": [
+            "distant",
+            "detached"
+          ],
+          "antonyms": [
+            "friendly",
+            "warm"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"aloof\" mean?",
+              "options": [
+                "distant and not friendly or involved",
+                "good at judging people and situations",
+                "believing you are better than other people",
+                "refusing to change your mind or give up"
+              ],
+              "correct_options": [
+                "distant and not friendly or involved"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "He seemed _____, standing alone and speaking to no one.",
+              "options": [
+                "aloof",
+                "friendly",
+                "talkative",
+                "welcoming"
+              ],
+              "correct_options": [
+                "aloof"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "shrewd",
+          "part_of_speech": "adjective",
+          "definition": "good at judging people and situations",
+          "examples": [
+            "She is a shrewd investor.",
+            "It was a shrewd decision to sell early."
+          ],
+          "synonyms": [
+            "astute",
+            "sharp"
+          ],
+          "antonyms": [
+            "naive",
+            "foolish"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"shrewd\" mean?",
+              "options": [
+                "good at judging people and situations",
+                "caring about others who are suffering",
+                "believing you are better than other people",
+                "distant and not friendly or involved"
+              ],
+              "correct_options": [
+                "good at judging people and situations"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The _____ buyer noticed the hidden fee and got a better deal.",
+              "options": [
+                "shrewd",
+                "naive",
+                "gullible",
+                "careless"
+              ],
+              "correct_options": [
+                "shrewd"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rare and Wonderful",
+      "description": "Less common words that are a pleasure to know.",
+      "difficulty_level": "advanced",
+      "icon_name": "star-four-points",
+      "categories": [
+        "Study"
+      ],
+      "words": [
+        {
+          "word": "ephemeral",
+          "part_of_speech": "adjective",
+          "definition": "lasting for a very short time",
+          "examples": [
+            "The ephemeral beauty of cherry blossoms draws crowds.",
+            "Online fame is often ephemeral."
+          ],
+          "synonyms": [
+            "fleeting",
+            "transient"
+          ],
+          "antonyms": [
+            "permanent",
+            "lasting"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"ephemeral\" mean?",
+              "options": [
+                "lasting for a very short time",
+                "tending to say little by nature",
+                "unusual in a way that belongs to one person",
+                "seeming to be everywhere at once"
+              ],
+              "correct_options": [
+                "lasting for a very short time"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The rainbow was _____ and faded within a minute.",
+              "options": [
+                "ephemeral",
+                "eternal",
+                "permanent",
+                "durable"
+              ],
+              "correct_options": [
+                "ephemeral"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "ubiquitous",
+          "part_of_speech": "adjective",
+          "definition": "seeming to be everywhere at once",
+          "examples": [
+            "Smartphones are now ubiquitous.",
+            "Coffee shops are ubiquitous in this city."
+          ],
+          "synonyms": [
+            "omnipresent",
+            "widespread"
+          ],
+          "antonyms": [
+            "rare",
+            "scarce"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"ubiquitous\" mean?",
+              "options": [
+                "seeming to be everywhere at once",
+                "lasting for a very short time",
+                "generous and forgiving, especially to a rival",
+                "full of noble but unrealistic ideals"
+              ],
+              "correct_options": [
+                "seeming to be everywhere at once"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "Once rare, the brand is now _____; you see it on every street.",
+              "options": [
+                "ubiquitous",
+                "scarce",
+                "extinct",
+                "unknown"
+              ],
+              "correct_options": [
+                "ubiquitous"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "serendipity",
+          "part_of_speech": "noun",
+          "definition": "finding something good by lucky chance",
+          "examples": [
+            "They met by pure serendipity.",
+            "Serendipity led to the discovery of penicillin."
+          ],
+          "synonyms": [
+            "luck",
+            "fortune"
+          ],
+          "antonyms": [
+            "misfortune"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"serendipity\" mean?",
+              "options": [
+                "finding something good by lucky chance",
+                "full of noble but unrealistic ideals",
+                "unusual in a way that belongs to one person",
+                "using very few words"
+              ],
+              "correct_options": [
+                "finding something good by lucky chance"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "By _____, she found her lost ring while looking for her keys.",
+              "options": [
+                "serendipity",
+                "punishment",
+                "arithmetic",
+                "tradition"
+              ],
+              "correct_options": [
+                "serendipity"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "eloquent",
+          "part_of_speech": "adjective",
+          "definition": "able to express ideas clearly and movingly",
+          "examples": [
+            "She gave an eloquent speech.",
+            "His letter was simple but eloquent."
+          ],
+          "synonyms": [
+            "articulate",
+            "expressive"
+          ],
+          "antonyms": [
+            "inarticulate"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"eloquent\" mean?",
+              "options": [
+                "able to express ideas clearly and movingly",
+                "unusual in a way that belongs to one person",
+                "generous and forgiving, especially to a rival",
+                "seeming to be everywhere at once"
+              ],
+              "correct_options": [
+                "able to express ideas clearly and movingly"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The _____ speaker moved the whole audience to tears.",
+              "options": [
+                "eloquent",
+                "inarticulate",
+                "mumbling",
+                "speechless"
+              ],
+              "correct_options": [
+                "eloquent"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "quixotic",
+          "part_of_speech": "adjective",
+          "definition": "full of noble but unrealistic ideals",
+          "examples": [
+            "It was a quixotic attempt to end all crime.",
+            "He had a quixotic plan to walk around the world."
+          ],
+          "synonyms": [
+            "idealistic",
+            "impractical"
+          ],
+          "antonyms": [
+            "practical",
+            "realistic"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"quixotic\" mean?",
+              "options": [
+                "full of noble but unrealistic ideals",
+                "seeming to be everywhere at once",
+                "lasting for a very short time",
+                "using very few words"
+              ],
+              "correct_options": [
+                "full of noble but unrealistic ideals"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "His _____ plan to end poverty in a week inspired people but could never work.",
+              "options": [
+                "quixotic",
+                "sensible",
+                "practical",
+                "cautious"
+              ],
+              "correct_options": [
+                "quixotic"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "laconic",
+          "part_of_speech": "adjective",
+          "definition": "using very few words",
+          "examples": [
+            "His laconic reply was simply \"No.\"",
+            "She is known for her laconic style."
+          ],
+          "synonyms": [
+            "terse",
+            "brief"
+          ],
+          "antonyms": [
+            "talkative",
+            "verbose"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"laconic\" mean?",
+              "options": [
+                "using very few words",
+                "full of noble but unrealistic ideals",
+                "able to express ideas clearly and movingly",
+                "unusual in a way that belongs to one person"
+              ],
+              "correct_options": [
+                "using very few words"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The _____ farmer answered every question with a single word.",
+              "options": [
+                "laconic",
+                "talkative",
+                "verbose",
+                "chatty"
+              ],
+              "correct_options": [
+                "laconic"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "ameliorate",
+          "part_of_speech": "verb",
+          "definition": "to make a bad situation better",
+          "examples": [
+            "New laws may ameliorate the housing problem.",
+            "Rest did little to ameliorate the pain."
+          ],
+          "synonyms": [
+            "improve",
+            "ease"
+          ],
+          "antonyms": [
+            "worsen",
+            "aggravate"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"ameliorate\" mean?",
+              "options": [
+                "to make a bad situation better",
+                "unusual in a way that belongs to one person",
+                "lasting for a very short time",
+                "using very few words"
+              ],
+              "correct_options": [
+                "to make a bad situation better"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The new clinic should _____ health problems in the area.",
+              "options": [
+                "ameliorate",
+                "worsen",
+                "aggravate",
+                "imitate"
+              ],
+              "correct_options": [
+                "ameliorate"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "taciturn",
+          "part_of_speech": "adjective",
+          "definition": "tending to say little by nature",
+          "examples": [
+            "My taciturn uncle rarely joins in.",
+            "He grew taciturn as the evening went on."
+          ],
+          "synonyms": [
+            "reserved",
+            "quiet"
+          ],
+          "antonyms": [
+            "talkative",
+            "chatty"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"taciturn\" mean?",
+              "options": [
+                "tending to say little by nature",
+                "lasting for a very short time",
+                "seeming to be everywhere at once",
+                "able to express ideas clearly and movingly"
+              ],
+              "correct_options": [
+                "tending to say little by nature"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "The _____ guard hardly spoke during his whole career.",
+              "options": [
+                "taciturn",
+                "chatty",
+                "boastful",
+                "outspoken"
+              ],
+              "correct_options": [
+                "taciturn"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "idiosyncratic",
+          "part_of_speech": "adjective",
+          "definition": "unusual in a way that belongs to one person",
+          "examples": [
+            "She has an idiosyncratic way of holding a pen.",
+            "His idiosyncratic spelling is easy to recognize."
+          ],
+          "synonyms": [
+            "quirky",
+            "distinctive"
+          ],
+          "antonyms": [
+            "typical",
+            "conventional"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"idiosyncratic\" mean?",
+              "options": [
+                "unusual in a way that belongs to one person",
+                "generous and forgiving, especially to a rival",
+                "using very few words",
+                "tending to say little by nature"
+              ],
+              "correct_options": [
+                "unusual in a way that belongs to one person"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "His _____ filing system made sense to nobody but him.",
+              "options": [
+                "idiosyncratic",
+                "standard",
+                "typical",
+                "ordinary"
+              ],
+              "correct_options": [
+                "idiosyncratic"
+              ]
+            }
+          ]
+        },
+        {
+          "word": "magnanimous",
+          "part_of_speech": "adjective",
+          "definition": "generous and forgiving, especially to a rival",
+          "examples": [
+            "She was magnanimous in victory.",
+            "It was magnanimous of him to accept the apology."
+          ],
+          "synonyms": [
+            "generous",
+            "noble"
+          ],
+          "antonyms": [
+            "petty",
+            "vindictive"
+          ],
+          "quizzes": [
+            {
+              "quiz_type": "multiple_choice",
+              "question": "What does \"magnanimous\" mean?",
+              "options": [
+                "generous and forgiving, especially to a rival",
+                "seeming to be everywhere at once",
+                "full of noble but unrealistic ideals",
+                "using very few words"
+              ],
+              "correct_options": [
+                "generous and forgiving, especially to a rival"
+              ]
+            },
+            {
+              "quiz_type": "fill_in_the_blank",
+              "question": "In a _____ gesture, the winner praised her rival and shared the prize.",
+              "options": [
+                "magnanimous",
+                "petty",
+                "spiteful",
+                "greedy"
+              ],
+              "correct_options": [
+                "magnanimous"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

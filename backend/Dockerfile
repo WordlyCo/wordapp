@@ -6,8 +6,7 @@ ENV PYTHONUNBUFFERED=1
 WORKDIR /code
 
 COPY requirements.txt .
-RUN pip install --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 RUN adduser --disabled-password --gecos "" appuser
 
@@ -19,8 +18,11 @@ set -e\n\
 echo "Running database migrations..."\n\
 alembic upgrade head\n\
 \n\
+echo "Loading word lists..."\n\
+python -m app.seed\n\
+\n\
 echo "Starting application with Gunicorn..."\n\
-exec gunicorn app.main:app --workers 4 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:${PORT:-8000}\n\
+exec gunicorn app.main:app --workers ${WEB_CONCURRENCY:-2} --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:${PORT:-8000}\n\
 ' > /code/start.sh && chmod +x /code/start.sh
 
 RUN chown -R appuser:appuser /code
