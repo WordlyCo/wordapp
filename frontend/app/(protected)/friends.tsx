@@ -44,7 +44,7 @@ export default function FriendsScreen() {
   };
 
   const remove = (friend: Friend) =>
-    Alert.alert(`Remove ${friend.username}?`, "Your open duel ends too.", [
+    Alert.alert(`Remove ${friend.username}?`, "You won't see each other's fakes any more.", [
       { text: "Cancel", style: "cancel" },
       {
         text: "Remove",
@@ -166,7 +166,7 @@ export default function FriendsScreen() {
           ))}
           {lists.friends.length + lists.incoming.length === 0 && (
             <Text style={[styles.message, { color: colors.onSurfaceVariant }]}>
-              Add a friend to fool them in Fake or Fact and to duel them.
+              Add a friend, then try to fool them in Fake or Fact.
             </Text>
           )}
         </ScrollView>

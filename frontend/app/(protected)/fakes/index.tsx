@@ -16,7 +16,9 @@ import {
 } from "react-native-gesture-handler";
 import { Button, Text } from "react-native-paper";
 import Animated, {
+  Extrapolation,
   FadeInRight,
+  interpolate,
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
@@ -25,6 +27,8 @@ import Animated, {
 
 const SWIPE = Dimensions.get("window").width * 0.25;
 const GOOD_ROUND = 0.7;
+const RIGHT_COLOR = "#0b7a5c";
+const WRONG_COLOR = "#b83232";
 
 export default function FakeOrFactScreen() {
   const { colors } = useAppTheme();
@@ -102,6 +106,23 @@ export default function FakeOrFactScreen() {
     ],
   }));
 
+  const factStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(
+      drag.value,
+      [SWIPE * 0.2, SWIPE],
+      [0, 1],
+      Extrapolation.CLAMP
+    ),
+  }));
+  const fakeStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(
+      drag.value,
+      [-SWIPE, -SWIPE * 0.2],
+      [1, 0],
+      Extrapolation.CLAMP
+    ),
+  }));
+
   if (!cards) {
     return (
       <GameScreen title="Fake or Fact">
@@ -139,7 +160,13 @@ export default function FakeOrFactScreen() {
   }
 
   let mood: MascotMood = "idle";
-  if (result) mood = result.correct ? "happy" : "sad";
+  let cardColor = colors.primaryContainer;
+  let cardText = colors.onPrimaryContainer;
+  if (result) {
+    mood = result.correct ? "happy" : "sad";
+    cardColor = result.correct ? RIGHT_COLOR : WRONG_COLOR;
+    cardText = "#ffffff";
+  }
 
   return (
     <GameScreen title="Fake or Fact">
@@ -161,22 +188,32 @@ export default function FakeOrFactScreen() {
               <Animated.View
                 style={[
                   styles.card,
-                  { backgroundColor: colors.primaryContainer },
+                  { backgroundColor: cardColor },
                   dragStyle,
                 ]}
               >
+                <Animated.View
+                  style={[styles.stamp, styles.factStamp, factStyle]}
+                >
+                  <Text style={styles.stampText}>FACT</Text>
+                </Animated.View>
+                <Animated.View
+                  style={[styles.stamp, styles.fakeStamp, fakeStyle]}
+                >
+                  <Text style={styles.stampText}>FAKE</Text>
+                </Animated.View>
                 <Text
-                  style={[styles.word, { color: colors.onPrimaryContainer }]}
+                  style={[styles.word, { color: cardText }]}
                 >
                   {card.word}
                 </Text>
-                <Text style={{ color: colors.onPrimaryContainer }}>
+                <Text style={{ color: cardText }}>
                   {card.partOfSpeech}
                 </Text>
                 <Text
                   style={[
                     styles.definition,
-                    { color: colors.onPrimaryContainer },
+                    { color: cardText },
                   ]}
                 >
                   {card.definition}
@@ -258,6 +295,24 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
   },
+  stamp: {
+    position: "absolute",
+    top: 20,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+  },
+  factStamp: {
+    left: 20,
+    backgroundColor: RIGHT_COLOR,
+    transform: [{ rotate: "-12deg" }],
+  },
+  fakeStamp: {
+    right: 20,
+    backgroundColor: WRONG_COLOR,
+    transform: [{ rotate: "12deg" }],
+  },
+  stampText: { color: "#ffffff", fontSize: 24, lineHeight: 30, fontWeight: "900" },
   word: { fontSize: 34, lineHeight: 42, fontWeight: "900" },
   definition: {
     fontSize: 20,

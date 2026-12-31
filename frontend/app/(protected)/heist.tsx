@@ -1,3 +1,4 @@
+import { Confetti } from "@/src/components/Confetti";
 import { GameScreen, Loading } from "@/src/components/GameScreen";
 import { Mascot, MascotMood } from "@/src/components/Mascot";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
@@ -165,6 +166,7 @@ export default function HeistScreen() {
           )}
         </>
       )}
+      {heist?.solved && <Confetti />}
     </GameScreen>
   );
 }

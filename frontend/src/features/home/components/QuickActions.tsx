@@ -1,295 +1,175 @@
 import { useAppTheme } from "@/src/contexts/ThemeContext";
-import { useRouter } from "expo-router";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
+import { Href, useRouter } from "expo-router";
 import React from "react";
-import { Dimensions, StyleSheet, View } from "react-native";
-import { Button, Surface, Text } from "react-native-paper";
-import Animated from "react-native-reanimated";
-
-const { width } = Dimensions.get("window");
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "react-native-paper";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
 
 interface QuickAction {
-  id: string;
   title: string;
-  icon: string;
-  route: string;
-  isNew?: boolean;
-  lightColor: {
-    background: string;
-    text: string;
-  };
-  darkColor: {
-    background: string;
-    text: string;
-  };
+  hint: string;
+  icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"];
+  route: Href;
+  color: string;
+  /** The darker edge the tile sits on. */
+  edge: string;
+  wide?: boolean;
 }
 
+// Sentence Duel is built (app/(protected)/duels) but not offered yet.
+const QUICK_ACTIONS: QuickAction[] = [
+  {
+    title: "Fake or Fact",
+    hint: "Spot the made-up meanings",
+    icon: "drama-masks",
+    route: "/(protected)/fakes",
+    color: "#c2570c",
+    edge: "#8a3b06",
+    wide: true,
+  },
+  {
+    title: "Practice",
+    hint: "Today's quiz",
+    icon: "brain",
+    route: "/(protected)/quiz",
+    color: "#5b57d1",
+    edge: "#3f3c94",
+  },
+  {
+    title: "New Words",
+    hint: "Pick a word list",
+    icon: "plus-circle",
+    route: "/(protected)/(tabs)/store",
+    color: "#0b7a5c",
+    edge: "#07543f",
+  },
+  {
+    title: "Friends",
+    hint: "Fool each other",
+    icon: "account-group",
+    route: "/(protected)/friends",
+    color: "#0a6fa8",
+    edge: "#074d75",
+  },
+  {
+    title: "Collection",
+    hint: "Level up your cards",
+    icon: "cards",
+    route: "/(protected)/(tabs)/progress",
+    color: "#c02672",
+    edge: "#87184f",
+  },
+];
+
+const Tile: React.FC<{ action: QuickAction }> = ({ action }) => {
+  const router = useRouter();
+  const pressed = useSharedValue(0);
+  const pressStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: pressed.value * EDGE }],
+  }));
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={action.title}
+      accessibilityHint={action.hint}
+      onPressIn={() => {
+        pressed.value = withSpring(1, { duration: 150 });
+      }}
+      onPressOut={() => {
+        pressed.value = withSpring(0, { duration: 300 });
+      }}
+      onPress={() => {
+        Haptics.selectionAsync();
+        router.push(action.route);
+      }}
+      style={[
+        styles.edge,
+        { backgroundColor: action.edge },
+        action.wide && styles.wide,
+      ]}
+    >
+      <Animated.View
+        style={[styles.tile, { backgroundColor: action.color }, pressStyle]}
+      >
+        <MaterialCommunityIcons
+          name={action.icon}
+          size={action.wide ? 130 : 96}
+          color="rgba(255, 255, 255, 0.14)"
+          style={styles.backdrop}
+        />
+        <MaterialCommunityIcons name={action.icon} size={32} color="#ffffff" />
+        <View>
+          <Text style={styles.title}>{action.title}</Text>
+          <Text style={styles.hint}>{action.hint}</Text>
+        </View>
+      </Animated.View>
+    </Pressable>
+  );
+};
+
 interface QuickActionsProps {
-  isDarkMode: boolean;
   isLoading: boolean;
   pulsate?: any;
 }
 
-const QUICK_ACTIONS: QuickAction[] = [
-  {
-    id: "practice",
-    title: "Practice",
-    icon: "brain",
-    route: "/(protected)/quiz",
-    lightColor: {
-      background: "#6366f1",
-      text: "#ffffff",
-    },
-    darkColor: {
-      background: "#818cf8",
-      text: "#ffffff",
-    },
-  },
-  {
-    id: "new-words",
-    title: "New Words",
-    icon: "plus-circle",
-    route: "/(protected)/(tabs)/store",
-    lightColor: {
-      background: "#10b981",
-      text: "#ffffff",
-    },
-    darkColor: {
-      background: "#34d399",
-      text: "#ffffff",
-    },
-  },
-  {
-    id: "fakes",
-    title: "Fake or Fact",
-    icon: "drama-masks",
-    route: "/(protected)/fakes",
-    isNew: true,
-    lightColor: {
-      background: "#f59e0b",
-      text: "#ffffff",
-    },
-    darkColor: {
-      background: "#fbbf24",
-      text: "#ffffff",
-    },
-  },
-  {
-    id: "duels",
-    title: "Sentence Duel",
-    icon: "sword-cross",
-    route: "/(protected)/duels",
-    isNew: true,
-    lightColor: {
-      background: "#ef4444",
-      text: "#ffffff",
-    },
-    darkColor: {
-      background: "#f87171",
-      text: "#ffffff",
-    },
-  },
-  {
-    id: "friends",
-    title: "Friends",
-    icon: "account-group",
-    route: "/(protected)/friends",
-    lightColor: {
-      background: "#0ea5e9",
-      text: "#ffffff",
-    },
-    darkColor: {
-      background: "#38bdf8",
-      text: "#ffffff",
-    },
-  },
-  {
-    id: "stats",
-    title: "Collection",
-    icon: "cards",
-    route: "/(protected)/(tabs)/progress",
-    lightColor: {
-      background: "#ec4899",
-      text: "#ffffff",
-    },
-    darkColor: {
-      background: "#f472b6",
-      text: "#ffffff",
-    },
-  },
-];
-
-const QuickActions: React.FC<QuickActionsProps> = ({
-  isDarkMode,
-  isLoading,
-  pulsate,
-}) => {
+const QuickActions: React.FC<QuickActionsProps> = ({ isLoading, pulsate }) => {
   const { colors } = useAppTheme();
-  const router = useRouter();
-
-  const navigateTo = (path: string) => {
-    try {
-      router.push(path as any);
-    } catch (error) {
-      console.error("Navigation error:", error);
-    }
-  };
-
-  if (isLoading) {
-    return <QuickActionsSkeleton pulsate={pulsate} />;
-  }
-
   return (
-    <View style={styles.quickActionsContainer}>
-      <Animated.View>
-        <Text style={[styles.sectionTitle, { color: colors.onSurface }]}>
-          Quick Actions
-        </Text>
-        <View style={styles.quickActionsGrid}>
-          {QUICK_ACTIONS.map((action, index) => (
-            <View key={action.id}>
-              <Animated.View>
-                <View style={styles.quickActionWrapperOuter}>
-                  <Surface
-                    style={[
-                      styles.quickActionCard,
-                      {
-                        backgroundColor: isDarkMode
-                          ? action.darkColor.background
-                          : action.lightColor.background,
-                        elevation: 4,
-                        shadowColor: isDarkMode
-                          ? "rgba(0,0,0,0.5)"
-                          : "rgba(0,0,0,0.2)",
-                      },
-                    ]}
-                    elevation={2}
-                  >
-                    {action.isNew && (
-                      <View style={styles.newBadgeContainer}>
-                        <Text style={styles.newBadgeText}>NEW</Text>
-                      </View>
-                    )}
-                    <View style={styles.quickActionWrapper}>
-                      <Button
-                        mode="contained"
-                        onPress={() => navigateTo(action.route)}
-                        style={[
-                          styles.quickActionButton,
-                          {
-                            backgroundColor: "transparent",
-                          },
-                        ]}
-                        icon={action.icon}
-                        contentStyle={styles.quickActionContent}
-                        labelStyle={[
-                          styles.quickActionLabel,
-                          {
-                            color: isDarkMode
-                              ? action.darkColor.text
-                              : action.lightColor.text,
-                          },
-                        ]}
-                      >
-                        {action.title}
-                      </Button>
-                    </View>
-                  </Surface>
-                </View>
-              </Animated.View>
-            </View>
-          ))}
-        </View>
-      </Animated.View>
+    <View style={styles.container}>
+      <Text style={[styles.heading, { color: colors.onSurface }]}>Play</Text>
+      <View style={styles.grid}>
+        {QUICK_ACTIONS.map((action) =>
+          isLoading ? (
+            <Animated.View
+              key={action.title}
+              style={[
+                styles.edge,
+                styles.skeleton,
+                { backgroundColor: colors.surfaceVariant },
+                action.wide && styles.wide,
+                pulsate,
+              ]}
+            />
+          ) : (
+            <Tile key={action.title} action={action} />
+          )
+        )}
+      </View>
     </View>
   );
 };
 
-const QuickActionsSkeleton: React.FC<{ pulsate?: any }> = ({ pulsate }) => {
-  const { colors } = useAppTheme();
-
-  return (
-    <Animated.View style={styles.quickActionsContainer}>
-      <Text style={[styles.sectionTitle, { color: colors.onSurface }]}>
-        Quick Actions
-      </Text>
-      <View style={styles.quickActionsGrid}>
-        {[...Array(4)].map((_, i) => (
-          <Animated.View
-            key={i}
-            style={[
-              styles.quickActionCard,
-              {
-                backgroundColor: colors.surfaceVariant,
-                width: "48%",
-                height: 100,
-              },
-              pulsate,
-            ]}
-          />
-        ))}
-      </View>
-    </Animated.View>
-  );
-};
+const EDGE = 5;
 
 const styles = StyleSheet.create({
-  quickActionsContainer: {
-    gap: 12,
-    marginTop: 8,
-    marginBottom: 8,
+  container: { gap: 12, marginVertical: 8 },
+  heading: { fontSize: 20, fontWeight: "800" },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  edge: {
+    flexBasis: "45%",
+    flexGrow: 1,
+    borderRadius: 22,
+    paddingBottom: EDGE,
   },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    marginBottom: 8,
-  },
-  quickActionsGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 12,
+  wide: { flexBasis: "100%" },
+  skeleton: { height: 125 },
+  tile: {
+    minHeight: 120,
+    borderRadius: 22,
+    padding: 16,
     justifyContent: "space-between",
-  },
-  quickActionCard: {
-    width: (width - 44) / 2,
-    borderRadius: 16,
-  },
-  quickActionWrapperOuter: {
-    borderRadius: 16,
     overflow: "hidden",
   },
-  quickActionWrapper: {
-    borderRadius: 16,
-  },
-  quickActionButton: {
-    borderRadius: 16,
-    elevation: 0,
-  },
-  quickActionContent: {
-    height: 100,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  quickActionLabel: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginTop: 12,
-  },
-  newBadgeContainer: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    backgroundColor: "#ef4444",
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderTopRightRadius: 16,
-    borderBottomLeftRadius: 8,
-    zIndex: 10,
-  },
-  newBadgeText: {
-    color: "white",
-    fontSize: 10,
-    fontWeight: "bold",
-  },
+  backdrop: { position: "absolute", right: -14, bottom: -18 },
+  title: { color: "#ffffff", fontSize: 18, fontWeight: "800" },
+  hint: { color: "#ffffff", fontSize: 13 },
 });
 
 export default QuickActions;

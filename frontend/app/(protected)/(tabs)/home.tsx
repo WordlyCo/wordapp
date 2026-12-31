@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { View, StyleSheet, useColorScheme } from "react-native";
+import { View, StyleSheet } from "react-native";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import Animated, {
   useAnimatedScrollHandler,
@@ -17,8 +17,6 @@ import { usePulsate } from "@/src/hooks/usePulsate";
 export default function HomeScreen() {
   const { colors } = useAppTheme();
   const scrollY = useSharedValue(0);
-  const colorScheme = useColorScheme();
-  const isDarkMode = colorScheme === "dark";
 
   const userStats = useStore((state) => state.user?.userStats);
   const fetchUser = useStore((state) => state.getMe);
@@ -53,16 +51,12 @@ export default function HomeScreen() {
           pulsate={pulsate}
         />
         <HeistCard />
+        <QuickActions isLoading={isFetchingUser} pulsate={pulsate} />
         <DailyProgress
           wordsLearned={userStats?.dailyProgress.wordsPracticed ?? 0}
           totalWordsGoal={userStats?.dailyProgress.dailyWordGoal ?? 0}
           practiceTime={userStats?.dailyProgress.practiceTime ?? 0}
           practiceTimeGoal={userStats?.dailyProgress.dailyPracticeTimeGoal ?? 0}
-          isLoading={isFetchingUser}
-          pulsate={pulsate}
-        />
-        <QuickActions
-          isDarkMode={isDarkMode}
           isLoading={isFetchingUser}
           pulsate={pulsate}
         />
