@@ -63,6 +63,7 @@ test("passwords and keys come from Secrets Manager, not plain settings", () => {
   ]);
   assert.deepEqual(names(container.Environment), [
     "ALLOWED_HOSTS",
+    "ALLOWED_ORIGINS",
     "COGNITO_CLIENT_ID",
     "COGNITO_USER_POOL_ID",
     "DB_HOST",
