@@ -154,6 +154,9 @@ export class WordAppStack extends Stack {
         PHOTOS_BUCKET: photos.bucketName,
         COGNITO_USER_POOL_ID: users.userPoolId,
         COGNITO_CLIENT_ID: appClient.userPoolClientId,
+        // The websites that may call the API. The phone apps don't need this.
+        ALLOWED_ORIGINS:
+          "https://wordheist.luiscedeno.me,https://wordapp.nverk.me",
         // Only API Gateway can reach the container, and AWS doesn't document
         // which Host header it sends, so checking it here could block everyone.
         ALLOWED_HOSTS: "*",
