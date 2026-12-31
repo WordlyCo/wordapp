@@ -4,10 +4,19 @@
 
 - frontend (React Native, TypeScript)
 - backend (fastAPI, Python)
+- infra (AWS setup, TypeScript with CDK)
 
 Frontend is the React Native (Expo) client, and backend is Python using fastAPI.
 <br>
 Each directory has its own readme you can read for instructions and intro.
+
+### Tests and deploys
+
+GitHub Actions does both; the files are in `.github/workflows`.
+
+- **Every pull request** runs the backend tests against a real PostgreSQL database, the app's typecheck, lint and iPhone bundle, and the AWS setup tests. Merge only when all three jobs pass.
+- **Backend and AWS changes on `main`** run the same tests again, then wait for an approval on GitHub before they go to AWS. [infra/README.md](infra/README.md#deploy-from-github) explains how to approve one and how it was set up.
+- **The iPhone app** is built and sent to the App Store separately. See [frontend/README.md](frontend/README.md).
 
 ### How to commit
 

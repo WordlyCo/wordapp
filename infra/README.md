@@ -9,7 +9,9 @@ phone ── HTTPS ──> API Gateway ── private link ──> container (Fa
 
 Expected cost in Ohio (`us-east-2`), at list prices with light use: **about $29 a month**. Roughly $12 for the container and its address, $14 for the database, and $2–3 for secrets, logs, images and the internal address book. Cognito is free up to 10,000 monthly users.
 
-## Deploy
+## Deploy by hand
+
+For the first setup, or if GitHub is unavailable. Normal updates go through [GitHub](#deploy-from-github).
 
 You need Node 22, [Docker Desktop](https://www.docker.com/products/docker-desktop/) running, and the [AWS CLI](https://aws.amazon.com/cli/).
 
