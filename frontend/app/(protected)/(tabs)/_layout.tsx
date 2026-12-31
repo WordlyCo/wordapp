@@ -80,7 +80,7 @@ export default function AppLayout() {
                 <MaterialCommunityIcons
                   name={iconName}
                   size={26}
-                  color={color}
+                  color={color as string}
                 />
               </View>
             );

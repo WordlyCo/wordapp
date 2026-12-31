@@ -4,6 +4,7 @@ import {
   Text,
   StyleSheet,
   ScrollView,
+  type ScrollViewInstance,
 } from "react-native";
 import {
   Card,
@@ -30,7 +31,7 @@ const QuestionScreen: React.FC = () => {
   const [randomizedOptions, setRandomizedOptions] = useState<string[]>([]);
   const fadeAnim = useRef(new RNAnimated.Value(0)).current;
   const slideAnim = useRef(new RNAnimated.Value(20)).current;
-  const dotsScrollViewRef = useRef<ScrollView>(null);
+  const dotsScrollViewRef = useRef<ScrollViewInstance>(null);
 
   const quizWords = useStore((state) => state.quizWords);
   const quizWordsError = useStore((state) => state.quizWordsError);

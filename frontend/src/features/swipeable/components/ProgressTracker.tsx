@@ -1,6 +1,12 @@
 import { router } from "expo-router";
 import React, { useEffect, useRef } from "react";
-import { StyleSheet, View, ScrollView, Animated } from "react-native";
+import {
+  StyleSheet,
+  View,
+  ScrollView,
+  Animated,
+  type ScrollViewInstance,
+} from "react-native";
 import { Text, IconButton } from "react-native-paper";
 
 interface ProgressTrackerProps {
@@ -18,7 +24,7 @@ const ProgressTracker: React.FC<ProgressTrackerProps> = ({
   results,
   colors,
 }) => {
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const pulseAnim = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 # WordApp (iPhone and Android)
 
-Expo SDK 57. Sign-in uses Amazon Cognito (`lib/cognito.ts`, `lib/session.ts`); everything else comes from our backend (`lib/api.ts`, `src/stores/slice.ts`).
+Expo SDK 58. Sign-in uses Amazon Cognito (`lib/cognito.ts`, `lib/session.ts`); everything else comes from our backend (`lib/api.ts`, `src/stores/slice.ts`).
 
 ## Run it on your computer
 

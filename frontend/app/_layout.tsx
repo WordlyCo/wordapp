@@ -14,10 +14,7 @@ export default function RootLayout() {
       <AppThemeProvider>
         <SafeAreaProvider>
           <AuthProvider>
-            <Stack
-              screenOptions={{ headerShown: false }}
-              initialRouteName="index"
-            >
+            <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="(public)" />
               <Stack.Screen name="(auth)" />
               <Stack.Screen name="(protected)" />

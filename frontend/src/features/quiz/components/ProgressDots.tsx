@@ -1,5 +1,12 @@
 import React, { useEffect, Ref } from "react";
-import { Animated, View, Text, StyleSheet, ScrollView } from "react-native";
+import {
+  Animated,
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  type ScrollViewInstance,
+} from "react-native";
 import { IconButton } from "react-native-paper";
 
 type DotStyle = {
@@ -13,7 +20,7 @@ interface ProgressDotsProps {
   totalDots: number;
   currentIndex: number;
   answerResults: Record<number, boolean>;
-  dotsScrollViewRef: Ref<ScrollView>;
+  dotsScrollViewRef: Ref<ScrollViewInstance>;
   pulseAnim: Animated.Value;
   colors: any;
 }
