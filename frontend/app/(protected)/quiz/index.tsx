@@ -1,488 +1,280 @@
+import { shuffleArray } from "@/lib/utils";
+import { GameScreen, Loading } from "@/src/components/GameScreen";
+import { Mascot, MascotMood } from "@/src/components/Mascot";
+import { Dots, GameButton, Pressy, StatPill, Txt } from "@/src/components/ui";
+import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { diamondsFor } from "@/src/features/quiz/diamonds";
+import { NO_QUIZ } from "@/src/stores/slice";
+import { useStore } from "@/src/stores/store";
+import { fonts, haptics, palette, radius, space } from "@/src/theme";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import React, { useMemo, useRef } from "react";
 import {
-  Animated as RNAnimated,
-  View,
-  Text,
-  StyleSheet,
   ScrollView,
+  StyleSheet,
+  View,
   type ScrollViewInstance,
 } from "react-native";
-import {
-  Card,
-  IconButton,
-  Button,
-  ActivityIndicator,
-  FAB,
-} from "react-native-paper";
-import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
-import * as Haptics from "expo-haptics";
+import Animated, { FadeInDown, FadeInRight } from "react-native-reanimated";
 
-import React, { useEffect, useState, useRef } from "react";
-import { OptionButton, ProgressDots } from "@/src/features/quiz/components";
-import { shuffleArray } from "@/lib/utils";
-import { useStore } from "@/src/stores/store";
-import { useAppTheme } from "@/src/contexts/ThemeContext";
-import { router } from "expo-router";
-import { Loading } from "@/src/components/GameScreen";
-import { NO_QUIZ } from "@/src/stores/slice";
-import { Word } from "@/src/types/words";
-import { DIFFICULTY_LEVELS } from "@/src/stores/enums";
-import Ionicons from "@expo/vector-icons/Ionicons";
-
-const QuestionScreen: React.FC = () => {
+/** One question at a time, with what the word means after each answer. */
+export default function QuizScreen() {
   const { colors } = useAppTheme();
-  const [randomizedOptions, setRandomizedOptions] = useState<string[]>([]);
-  const fadeAnim = useRef(new RNAnimated.Value(0)).current;
-  const slideAnim = useRef(new RNAnimated.Value(20)).current;
-  const dotsScrollViewRef = useRef<ScrollViewInstance>(null);
-
-  const quizWords = useStore((state) => state.quizWords);
-  const quizWordsError = useStore((state) => state.quizWordsError);
-  const fetchDailyQuiz = useStore((state) => state.fetchDailyQuiz);
-  const quizStats = useStore((state) => state.quizStats);
+  const router = useRouter();
+  const words = useStore((state) => state.quizWords);
+  const loading = useStore((state) => state.isFetchingDailyQuiz);
+  const error = useStore((state) => state.quizWordsError);
+  const stats = useStore((state) => state.quizStats);
+  const startQuiz = useStore((state) => state.startQuiz);
   const setQuizStats = useStore((state) => state.setQuizStats);
-  const currentIndex = useStore((state) => state.quizStats.currentIndex);
-  const score = useStore((state) => state.quizStats.score);
-  const selectedAnswer = useStore((state) => state.quizStats.selectedAnswer);
-  const answerResults = useStore((state) => state.quizStats.answerResults);
   const updateWordProgress = useStore((state) => state.updateWordProgress);
   const updateDiamonds = useStore((state) => state.updateDiamonds);
   const updateAccuracy = useStore((state) => state.updateAccuracy);
-  const fetchMe = useStore((state) => state.getMe);
-  const isFetchingUser = useStore((state) => state.isFetchingUser);
+  const diamonds = useStore((state) => state.user?.userStats?.diamonds ?? 0);
 
-  const [currentWord, setCurrentWord] = useState<Word | undefined>(undefined);
-  const [, setQuizStartTime] = useState<number | null>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
 
-  useEffect(() => {
-    setCurrentWord(quizWords.find((_, index) => index === currentIndex));
-  }, [currentIndex, quizWords]);
+  const { currentIndex: index, selectedAnswer: picked, answerResults } = stats;
+  const word = words[index];
+  const rightOnes = word?.quiz?.correctOptions ?? [];
+  const correct = rightOnes.includes(picked);
 
-  useEffect(() => {
-    if (!isFetchingUser) {
-      fetchMe();
-    }
-    setQuizStartTime(Date.now());
-  }, [fetchMe, setQuizStartTime]);
+  // Saving an answer changes the word, which must not move the options around.
+  const options = useMemo(
+    () => shuffleArray(word?.quiz?.options ?? []),
+    [word?.id]
+  );
 
-  const wordCount = quizWords.length;
-
-  useEffect(() => {
-    if (currentWord && currentWord.quiz?.options) {
-      setRandomizedOptions(shuffleArray(currentWord.quiz.options));
-
-      fadeAnim.setValue(0);
-      slideAnim.setValue(20);
-
-      RNAnimated.parallel([
-        RNAnimated.timing(fadeAnim, {
-          toValue: 1,
-          duration: 400,
-          useNativeDriver: true,
-        }),
-        RNAnimated.timing(slideAnim, {
-          toValue: 0,
-          duration: 400,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    }
-  }, [currentWord, currentIndex, setRandomizedOptions]);
-
-  if (quizWordsError && quizWordsError !== NO_QUIZ) {
-    return <Loading error={quizWordsError} onRetry={fetchDailyQuiz} />;
-  }
-
-  if (quizWordsError) {
+  if (error === NO_QUIZ) {
     return (
-      <View
-        style={[styles.errorContainer, { backgroundColor: colors.background }]}
-      >
-        <Text style={[styles.errorText, { color: colors.onBackground }]}>
-          You don't have any unlearned words yet!
-        </Text>
-        <Ionicons
-          name="sad-outline"
-          size={44}
-          color={colors.primary}
-          style={{ marginVertical: 15 }}
-        />
-        <Button
-          icon="arrow-right"
-          onPress={() => router.push("/(protected)/(tabs)/store")}
-          mode="contained"
-          style={{ marginTop: 10 }}
-          contentStyle={{
-            flexDirection: "row-reverse",
-          }}
-        >
-          Add New Word Lists
-        </Button>
-      </View>
+      <GameScreen title="Daily practice">
+        <View style={styles.empty}>
+          <Mascot mood="idle" size={110} />
+          <Txt variant="h1" center>
+            Nothing to practice yet
+          </Txt>
+          <Txt center color={colors.textSecondary}>
+            Add a word list and your practice starts here.
+          </Txt>
+          <GameButton
+            title="Find a word list"
+            onPress={() => router.dismissTo("/(protected)/(tabs)/store")}
+          />
+        </View>
+      </GameScreen>
     );
   }
 
-  if (!currentWord) {
+  if (error || loading || !word) {
     return (
-      <View
-        style={[
-          styles.loadingContainer,
-          { backgroundColor: colors.background },
-        ]}
-      >
-        <Text style={[styles.loadingText, { color: colors.onBackground }]}>
-          Loading words...
-        </Text>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Button
-          mode="contained"
-          onPress={() => router.back()}
-          style={{ marginTop: 10 }}
-          contentStyle={{
-            flexDirection: "row-reverse",
-          }}
-        >
-          Go Back
-        </Button>
-      </View>
+      <GameScreen title="Daily practice">
+        <Loading error={error} onRetry={startQuiz} />
+      </GameScreen>
     );
   }
 
-  const handleAnswer = async (answer: string) => {
-    const isCorrect = !!currentWord?.quiz?.correctOptions.includes(answer);
-
-    if (isCorrect) {
-      // no haptic feedback for correct answers here, instead
-      // we'll provide haptic feedback for rewards in the feedback screen
-    } else {
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-    }
-
-    const updatedAnswerResults = { ...answerResults };
-    updatedAnswerResults[currentIndex] = isCorrect;
-
+  const answer = (option: string) => {
+    if (picked) return;
+    const isRight = rightOnes.includes(option);
     setQuizStats({
-      ...quizStats,
-      selectedAnswer: answer,
-      answerResults: updatedAnswerResults,
-      ...(isCorrect && {
-        score: score + 1,
-        correctAnswers: quizStats.correctAnswers + 1,
-      }),
+      ...stats,
+      selectedAnswer: option,
+      answerResults: { ...answerResults, [index]: isRight },
+      score: stats.score + (isRight ? 1 : 0),
+      correctAnswers: stats.correctAnswers + (isRight ? 1 : 0),
     });
-
-    updateAccuracy(isCorrect);
-
-    if (isCorrect) {
-      let diamonds = 0;
-      switch (currentWord.difficultyLevel) {
-        case DIFFICULTY_LEVELS.BEGINNER:
-          diamonds = 1;
-          break;
-        case DIFFICULTY_LEVELS.INTERMEDIATE:
-          diamonds = 2;
-          break;
-        case DIFFICULTY_LEVELS.ADVANCED:
-          diamonds = 3;
-          break;
-        default:
-          diamonds = 1;
-      }
-
-      updateDiamonds(diamonds);
+    if (isRight) {
+      haptics.correct();
+      updateDiamonds(diamondsFor(word));
+    } else {
+      haptics.wrong();
     }
+    updateAccuracy(isRight);
 
-    const wordProgressUpdate = {
-      wordId: currentWord.id,
-      practiceCount: (currentWord.wordProgress?.practiceCount || 0) + 1,
+    const before = word.wordProgress;
+    const point = isRight ? 1 : 0;
+    updateWordProgress({
+      wordId: word.id,
+      practiceCount: (before?.practiceCount || 0) + 1,
       lastPracticed: new Date(),
-      successCount: isCorrect
-        ? (currentWord.wordProgress?.successCount || 0) + 1
-        : currentWord.wordProgress?.successCount || 0,
-      recognitionMasteryScore: isCorrect
-        ? (currentWord.wordProgress?.recognitionMasteryScore || 0) + 1
-        : currentWord.wordProgress?.recognitionMasteryScore || 0,
-      usageMasteryScore: isCorrect
-        ? (currentWord.wordProgress?.usageMasteryScore || 0) + 1
-        : currentWord.wordProgress?.usageMasteryScore || 0,
-      numberOfTimesToPractice:
-        currentWord.wordProgress?.numberOfTimesToPractice || 0,
-    };
-
-    if (isCorrect && wordProgressUpdate.numberOfTimesToPractice > 0) {
-      wordProgressUpdate.numberOfTimesToPractice -= 1;
-    }
-
-    updateWordProgress(wordProgressUpdate);
-
-    router.replace("/(protected)/quiz/feedback");
+      successCount: (before?.successCount || 0) + point,
+      recognitionMasteryScore: (before?.recognitionMasteryScore || 0) + point,
+      usageMasteryScore: (before?.usageMasteryScore || 0) + point,
+      numberOfTimesToPractice: Math.max(
+        (before?.numberOfTimesToPractice || 0) - point,
+        0
+      ),
+    });
   };
 
+  const next = () => {
+    if (index + 1 < words.length) {
+      setQuizStats({ ...stats, currentIndex: index + 1, selectedAnswer: "" });
+      return;
+    }
+    setQuizStats({
+      ...stats,
+      totalTime: (Date.now() - stats.startTime) / 1000,
+    });
+    router.replace("/(protected)/quiz/summary");
+  };
+
+  let mood: MascotMood = "idle";
+  if (picked) mood = correct ? "happy" : "sad";
+
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <View>
-        <View style={styles.progressInfoContainer}>
-          <Text style={[styles.progressText, { color: colors.onBackground }]}>
-            Word {currentIndex + 1} of {wordCount}
-          </Text>
-          <View style={styles.statsContainer}>
-            <View style={styles.statItem}>
-              <IconButton
-                icon="diamond"
-                size={20}
-                iconColor={colors.info}
-                style={styles.statIcon}
-              />
-              <View style={styles.valueContainer}>
-                <Text style={[styles.statValue, { color: colors.info }]}>
-                  {useStore.getState().user?.userStats?.diamonds || 0}
-                </Text>
-              </View>
-            </View>
-
-            <View style={styles.statItem}>
-              <IconButton
-                icon="lightning-bolt"
-                size={20}
-                iconColor={colors.streak}
-                style={styles.statIcon}
-              />
-              <View style={styles.valueContainer}>
-                <Text style={[styles.statValue, { color: colors.streak }]}>
-                  {useStore.getState().user?.userStats?.streak || 0}
-                </Text>
-              </View>
-            </View>
-          </View>
-        </View>
-
-        <ProgressDots
-          totalDots={wordCount}
-          currentIndex={currentIndex}
-          answerResults={answerResults}
-          dotsScrollViewRef={dotsScrollViewRef}
-          pulseAnim={new RNAnimated.Value(1)}
-          colors={colors}
-        />
-      </View>
-
+    <GameScreen
+      title="Daily practice"
+      corner={<StatPill kind="diamonds" value={diamonds} />}
+    >
       <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={{ flexGrow: 1 }}
-        showsVerticalScrollIndicator={false}
+        ref={scroll}
+        contentContainerStyle={styles.content}
+        onContentSizeChange={() => {
+          // After a long question, the meaning can land below the screen.
+          if (picked) scroll.current?.scrollToEnd();
+          else scroll.current?.scrollTo({ y: 0, animated: false });
+        }}
       >
-        <View style={styles.questionContainer}>
-          <RNAnimated.View
-            style={{
-              opacity: fadeAnim,
-              transform: [{ translateY: slideAnim }],
-            }}
-          >
-            <Card
-              style={[
-                styles.card,
-                {
-                  backgroundColor: colors.surface,
-                },
-              ]}
-              elevation={2}
-            >
-              <View style={styles.cardWrapper}>
-                <View style={styles.questionIconContainer}>
-                  <IconButton
-                    icon="help-circle"
-                    iconColor={colors.primary}
-                    size={28}
-                  />
-                </View>
-                <Card.Content style={styles.questionContent}>
-                  <Text
-                    style={[styles.questionLabel, { color: colors.primary }]}
-                  >
-                    Question
-                  </Text>
-                  <Text
-                    style={[styles.questionText, { color: colors.onSurface }]}
-                  >
-                    {currentWord.quiz?.question}
-                  </Text>
-                </Card.Content>
-              </View>
-            </Card>
-
-            <View style={styles.optionsContainer}>
-              {randomizedOptions.map((option: string, index: number) => (
-                <View key={index}>
-                  <RNAnimated.View
-                    style={{
-                      opacity: fadeAnim,
-                      transform: [
-                        {
-                          translateY: RNAnimated.multiply(
-                            slideAnim,
-                            new RNAnimated.Value(1 + index * 0.3)
-                          ),
-                        },
-                      ],
-                    }}
-                  >
-                    <OptionButton
-                      onPress={() => handleAnswer(option)}
-                      disabled={false}
-                      isCorrect={
-                        currentWord.quiz?.correctOptions.includes(option) ||
-                        false
-                      }
-                      isSelected={selectedAnswer === option}
-                      showAnswer={false}
-                      colors={colors}
-                    >
-                      {option}
-                    </OptionButton>
-                  </RNAnimated.View>
-                </View>
-              ))}
-            </View>
-          </RNAnimated.View>
-        </View>
-      </ScrollView>
-
-      <Animated.View
-        style={styles.fab}
-        entering={FadeIn.duration(400).springify()}
-        exiting={FadeOut.duration(20).springify()}
-      >
-        <FAB
-          icon="arrow-left"
-          style={[styles.fab, { backgroundColor: colors.primary }]}
-          onPress={() => {
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-            router.back();
-          }}
-          color={"white"}
-          uppercase={false}
+        <Dots
+          total={words.length}
+          current={index}
+          results={words.map((_, place) => answerResults[place])}
         />
-      </Animated.View>
-    </View>
+        <View style={styles.center}>
+          <Mascot mood={mood} cue={index} size={64} />
+        </View>
+        <Animated.View
+          key={word.id}
+          entering={FadeInRight.duration(250)}
+          style={styles.question}
+        >
+          <Txt variant="h2" center style={styles.words}>
+            {word.quiz?.question}
+          </Txt>
+          {options.map((option) => (
+            <Option
+              key={option}
+              title={option}
+              state={
+                !picked
+                  ? "open"
+                  : rightOnes.includes(option)
+                    ? "right"
+                    : option === picked
+                      ? "wrong"
+                      : "other"
+              }
+              onPress={() => answer(option)}
+            />
+          ))}
+        </Animated.View>
+
+        {!!picked && (
+          <Animated.View
+            entering={FadeInDown.duration(250)}
+            accessibilityLiveRegion="polite"
+            style={styles.result}
+          >
+            <Txt variant="h2" center>
+              {correct
+                ? `Right! +${diamondsFor(word)} ${
+                    diamondsFor(word) === 1 ? "diamond" : "diamonds"
+                  }`
+                : "Not this time"}
+            </Txt>
+            <Txt center>
+              <Txt style={styles.bold}>{word.word}</Txt> means {word.definition}
+            </Txt>
+            {word.synonyms?.length > 0 && (
+              <Txt center color={colors.textSecondary}>
+                Close to: {word.synonyms.slice(0, 3).join(", ")}
+              </Txt>
+            )}
+          </Animated.View>
+        )}
+      </ScrollView>
+      {!!picked && (
+        <View style={styles.button}>
+          <GameButton
+            title={index + 1 < words.length ? "Next" : "See how you did"}
+            onPress={next}
+          />
+        </View>
+      )}
+    </GameScreen>
+  );
+}
+
+const Option: React.FC<{
+  title: string;
+  state: "open" | "right" | "wrong" | "other";
+  onPress: () => void;
+}> = ({ title, state, onPress }) => {
+  const { colors } = useAppTheme();
+  const marked = state === "right" || state === "wrong";
+  const color = state === "right" ? palette.mint : palette.coral;
+  return (
+    <Pressy
+      accessibilityLabel={
+        marked
+          ? `${title}, ${state === "right" ? "the answer" : "not the answer"}`
+          : title
+      }
+      disabled={state !== "open"}
+      onPress={onPress}
+    >
+      <View
+        style={[
+          styles.option,
+          {
+            backgroundColor: marked ? `${color}26` : colors.surface,
+            borderColor: marked ? color : colors.border,
+          },
+          state === "other" && styles.faded,
+        ]}
+      >
+        <Txt center style={styles.optionText}>
+          {title}
+        </Txt>
+        {marked && (
+          <MaterialCommunityIcons
+            name={state === "right" ? "check-circle" : "close-circle"}
+            size={22}
+            color={color}
+          />
+        )}
+      </View>
+    </Pressy>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 16,
-    padding: 16,
-  },
-  loadingText: {
-    fontSize: 16,
-    fontWeight: "500",
-  },
-  progressInfoContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 8,
-    padding: 16,
-  },
-  progressText: {
-    fontSize: 15,
-    fontWeight: "500",
-  },
-  statsContainer: {
-    flexDirection: "row",
-    justifyContent: "flex-end",
-  },
-  statItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginHorizontal: 8,
-  },
-  statIcon: {
-    margin: 0,
-    marginRight: 4,
-  },
-  valueContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    height: 24, // Fixed height to prevent layout shifts
-  },
-  statValue: {
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-  questionContainer: {
-    gap: 46,
-    paddingHorizontal: 16,
-    marginTop: 46,
-    justifyContent: "center",
-  },
-  card: {
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-  },
-  questionIconContainer: {
-    position: "absolute",
-    right: 5,
-    zIndex: 1,
-  },
-  questionContent: {
-    paddingVertical: 20,
-    paddingHorizontal: 16,
-  },
-  questionLabel: {
-    fontSize: 15,
-    fontWeight: "600",
-    marginBottom: 12,
-    textAlign: "center",
-    letterSpacing: 0.5,
-  },
-  wordText: {
-    fontSize: 24,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 10,
-  },
-  questionText: {
-    fontSize: 22,
-    fontWeight: "600",
-    textAlign: "center",
-    marginVertical: 10,
-    lineHeight: 32,
-  },
-  optionsContainer: {
-    gap: 14,
-    marginTop: 40,
-  },
-  errorContainer: {
+  content: { padding: space[5], gap: space[5] },
+  center: { alignItems: "center" },
+  empty: {
     flex: 1,
     justifyContent: "center",
+    gap: space[5],
+    padding: space[6],
+  },
+  question: { gap: space[4] },
+  words: { marginBottom: space[4] },
+  option: {
+    minHeight: 56,
+    flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
+    gap: space[3],
+    padding: space[5],
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderBottomWidth: 4,
   },
-  errorText: {
-    fontSize: 22,
-    fontWeight: "600",
-    textAlign: "center",
-    marginVertical: 10,
-    lineHeight: 32,
-  },
-  cardWrapper: {
-    overflow: "hidden",
-    borderRadius: 16,
-  },
-  fab: {
-    position: "absolute",
-    margin: 16,
-    left: 0,
-    bottom: 16,
-    borderRadius: 28,
-    elevation: 1,
-    zIndex: 999,
-  },
+  optionText: { flexShrink: 1 },
+  faded: { opacity: 0.5 },
+  result: { gap: space[3] },
+  bold: { fontFamily: fonts.bold },
+  button: { padding: space[5] },
 });
-
-export default QuestionScreen;

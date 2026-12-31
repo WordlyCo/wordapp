@@ -1,115 +1,18 @@
-import React from "react";
-import { View, StyleSheet, Image, ScrollView } from "react-native";
-import { Text, Button } from "react-native-paper";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { GameButton } from "@/src/components/ui";
+import { BrandScreen } from "@/src/features/auth/BrandScreen";
 import { useAuthNavigation } from "@/src/features/auth/navigation";
+import React from "react";
 
 export default function WelcomeScreen() {
   const { goToLogin, goToRegister } = useAuthNavigation();
-  const { colors } = useAppTheme();
-
   return (
-    <SafeAreaView
-      style={[styles.container, { backgroundColor: colors.background }]}
-      edges={["top"]}
+    <BrandScreen
+      big
+      title={"Learn words.\nBeat your friends."}
+      subtitle="A few minutes a day is all it takes."
     >
-      <ScrollView
-        contentContainerStyle={styles.scrollViewContainer}
-        showsVerticalScrollIndicator={false}
-        bounces={false}
-      >
-        <View style={styles.content}>
-          <Text variant="displaySmall" style={styles.title}>
-            Welcome to Word App
-          </Text>
-
-          <Text variant="bodyLarge" style={styles.subtitle}>
-            Learn new words. Track your progress. Become a vocabulary master.
-          </Text>
-
-          <Image
-            style={styles.image}
-            source={require("@/assets/images/icon.png")}
-            resizeMode="contain"
-          />
-
-          <Text variant="bodyMedium" style={styles.description}>
-            Grow your vocabulary every day with fun, bite-sized exercises.
-          </Text>
-
-          <View style={styles.buttonContainer}>
-            <Button
-              mode="contained"
-              onPress={goToRegister}
-              style={styles.button}
-              contentStyle={styles.buttonContent}
-            >
-              Get Started
-            </Button>
-
-            <View style={styles.loginContainer}>
-              <Text variant="bodyMedium">Already have an account?</Text>
-              <Button mode="text" onPress={goToLogin}>
-                Log in
-              </Button>
-            </View>
-          </View>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+      <GameButton title="Get started" onPress={goToRegister} />
+      <GameButton title="I have an account" tone="quiet" onPress={goToLogin} />
+    </BrandScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  scrollViewContainer: {
-    flexGrow: 1,
-    paddingHorizontal: 24,
-    paddingVertical: 20,
-  },
-  content: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 20,
-    minHeight: 600,
-  },
-  title: {
-    textAlign: "center",
-    fontWeight: "200",
-  },
-  subtitle: {
-    textAlign: "center",
-    opacity: 0.8,
-    marginBottom: 10,
-  },
-  image: {
-    width: "100%",
-    height: 180,
-    marginVertical: 20,
-  },
-  description: {
-    textAlign: "center",
-    marginHorizontal: 10,
-    marginBottom: 20,
-  },
-  buttonContainer: {
-    width: "100%",
-    gap: 10,
-    marginTop: 20,
-  },
-  button: {
-    width: "100%",
-  },
-  buttonContent: {
-    height: 50,
-  },
-  loginContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-});

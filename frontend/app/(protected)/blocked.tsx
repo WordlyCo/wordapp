@@ -2,6 +2,7 @@ import { callApi } from "@/lib/api";
 import { GameScreen, Loading } from "@/src/components/GameScreen";
 import { UserAvatar } from "@/src/components/UserAvatar";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { fonts } from "@/src/theme";
 import { Friend } from "@/src/types/games";
 import { useFocusEffect } from "expo-router";
 import React, { useCallback, useState } from "react";
@@ -28,7 +29,7 @@ export default function BlockedPlayersScreen() {
   useFocusEffect(load);
 
   return (
-    <GameScreen title="Blocked players">
+    <GameScreen title="Blocked players" back>
       {!players ? (
         <Loading error={message} onRetry={load} />
       ) : (
@@ -36,7 +37,7 @@ export default function BlockedPlayersScreen() {
           {players.map((player) => (
             <View
               key={player.id}
-              style={[styles.row, { backgroundColor: colors.surfaceVariant }]}
+              style={[styles.row, { backgroundColor: colors.surface }]}
             >
               <UserAvatar path={player.profilePictureUrl} size={40} />
               <Text
@@ -75,6 +76,6 @@ const styles = StyleSheet.create({
     paddingLeft: 10,
     minHeight: 56,
   },
-  name: { flex: 1, fontSize: 16, fontWeight: "600" },
+  name: { flex: 1, fontFamily: fonts.bold, fontSize: 16 },
   message: { textAlign: "center" },
 });

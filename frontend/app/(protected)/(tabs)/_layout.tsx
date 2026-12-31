@@ -1,277 +1,139 @@
-import React from "react";
-import { StyleSheet, View, Text, Platform, Pressable } from "react-native";
-import { Tabs } from "expo-router";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import type { IconName } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
-import Animated, { FadeInDown } from "react-native-reanimated";
-import { SafeAreaView } from "react-native-safe-area-context";
-import * as Haptics from "expo-haptics";
+import { fonts, haptics, motion, radius } from "@/src/theme";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Tabs, useRouter } from "expo-router";
+import React, { useEffect } from "react";
+import { Pressable, StyleSheet } from "react-native";
+import { IconButton } from "react-native-paper";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function AppLayout() {
-  const { colors, dark } = useAppTheme();
+const TABS: { name: string; title: string; icon: IconName }[] = [
+  { name: "home", title: "Home", icon: "home-variant" },
+  { name: "play", title: "Play", icon: "gamepad-variant" },
+  { name: "progress", title: "Collection", icon: "cards" },
+  { name: "profile", title: "Profile", icon: "account-circle" },
+];
+
+const TabIcon: React.FC<{ icon: IconName; focused: boolean }> = ({
+  icon,
+  focused,
+}) => {
+  const { colors } = useAppTheme();
+  const pop = useSharedValue(focused ? 1 : 0);
+  useEffect(() => {
+    pop.value = withSpring(focused ? 1 : 0, motion.springPop);
+  }, [focused, pop]);
+  const style = useAnimatedStyle(() => ({
+    transform: [{ scale: 1 + pop.value * 0.12 }],
+  }));
+  return (
+    <Animated.View
+      style={[
+        styles.icon,
+        focused && { backgroundColor: colors.primaryContainer },
+        style,
+      ]}
+    >
+      <MaterialCommunityIcons
+        name={icon}
+        size={24}
+        color={focused ? colors.link : colors.textSecondary}
+      />
+    </Animated.View>
+  );
+};
+
+export default function TabsLayout() {
+  const { colors } = useAppTheme();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+
+  // Opened from Play, so they get a header with a way back and no tab.
+  const wordScreen = (title: string) => ({
+    href: null,
+    title,
+    headerShown: true,
+    headerTitleAlign: "center" as const,
+    headerShadowVisible: false,
+    headerStyle: { backgroundColor: colors.bg },
+    headerTitleStyle: {
+      fontFamily: fonts.title,
+      fontSize: 22,
+      color: colors.text,
+    },
+    headerLeft: () => (
+      <IconButton
+        icon="arrow-left"
+        accessibilityLabel="Back"
+        iconColor={colors.text}
+        onPress={() => router.back()}
+      />
+    ),
+  });
 
   return (
-    <SafeAreaView
-      style={{ flex: 1, backgroundColor: colors.background }}
-      edges={["left", "right", "bottom"]}
+    <Tabs
+      backBehavior="history"
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: colors.link,
+        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          borderTopWidth: StyleSheet.hairlineWidth,
+          height: 64 + insets.bottom,
+          paddingTop: 6,
+          elevation: 0,
+        },
+        tabBarLabelStyle: {
+          fontFamily: fonts.bold,
+          fontSize: 11,
+          marginTop: 2,
+        },
+        tabBarButton: ({ onPress, ref, ...props }) => (
+          <Pressable
+            {...props}
+            onPress={(event) => {
+              haptics.tap();
+              onPress?.(event);
+            }}
+          />
+        ),
+      }}
     >
-      <Tabs
-        screenOptions={({ route }) => ({
-          tabBarActiveTintColor: colors.primary,
-          tabBarInactiveTintColor: colors.onSurfaceVariant,
-          tabBarStyle: {
-            backgroundColor: colors.background,
-            borderTopWidth: 0.2,
-            borderTopColor: colors.outline,
-            height: 68,
-            paddingBottom: 6,
-            elevation: 0,
-            shadowColor:
-              Platform.OS === "ios" ? "rgba(0,0,0,0.1)" : "transparent",
-            shadowOffset: { width: 0, height: -3 },
-            shadowRadius: 4,
-            shadowOpacity: Platform.OS === "ios" ? 0.2 : 0,
-          },
-          tabBarItemStyle: {
-            paddingTop: 6,
-          },
-          tabBarLabelStyle: {
-            fontWeight: "600",
-            fontSize: 12,
-            paddingBottom: 4,
-          },
-          tabBarButton: (props) => {
-            const { onPress, ref, ...rest } = props;
-            return (
-              <Pressable
-                {...rest}
-                onPress={(event) => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                  onPress?.(event);
-                }}
-              />
-            );
-          },
-          tabBarIcon: ({ color, focused }) => {
-            let iconName: any;
-
-            switch (route.name) {
-              case "home":
-                iconName = "home";
-                break;
-              case "store":
-                iconName = "book";
-                break;
-              case "progress":
-                iconName = "cards";
-                break;
-              case "bank":
-                iconName = "bank";
-                break;
-              case "profile":
-                iconName = "account";
-                break;
-              default:
-                iconName = "help";
-            }
-
-            return (
-              <View style={focused ? styles.activeIconContainer : {}}>
-                <MaterialCommunityIcons
-                  name={iconName}
-                  size={26}
-                  color={color as string}
-                />
-              </View>
-            );
-          },
-          headerShown: false,
-        })}
-      >
+      {TABS.map(({ name, title, icon }) => (
         <Tabs.Screen
-          name="home"
+          key={name}
+          name={name}
           options={{
-            title: "Home",
-            headerShown: true,
-            headerTitle: () => (
-              <Animated.View
-                entering={FadeInDown.duration(600).springify()}
-                style={styles.headerContainer}
-              >
-                <View style={{ flexDirection: "row", alignItems: "center" }}>
-                  <View style={styles.headerIconContainer}>
-                    <MaterialCommunityIcons
-                      name="home"
-                      size={24}
-                      color={dark ? colors.onSurface : colors.primary}
-                    />
-                  </View>
-                  <Text
-                    style={[
-                      styles.headerText,
-                      { color: dark ? colors.onSurface : colors.primary },
-                    ]}
-                  >
-                    Home
-                  </Text>
-                </View>
-              </Animated.View>
+            title,
+            // The default also counts the two screens without a tab.
+            tabBarAccessibilityLabel: title,
+            tabBarIcon: ({ focused }) => (
+              <TabIcon icon={icon} focused={focused} />
             ),
-            headerStyle: {
-              backgroundColor: colors.background,
-              elevation: 0,
-              shadowOpacity: 0,
-              borderBottomWidth: 0,
-              height: Platform.OS === "ios" ? 120 : 100,
-            },
-            headerTitleAlign: "left",
-            headerShadowVisible: false,
           }}
         />
-        <Tabs.Screen
-          name="store"
-          options={{
-            title: "Store",
-            headerShown: true,
-            headerTitle: () => (
-              <Animated.View
-                entering={FadeInDown.duration(600).springify()}
-                style={styles.headerContainer}
-              >
-                <View style={styles.headerIconContainer}>
-                  <MaterialCommunityIcons
-                    name="book"
-                    size={24}
-                    color={dark ? colors.onSurface : colors.primary}
-                  />
-                </View>
-                <Text
-                  style={[
-                    styles.headerText,
-                    { color: dark ? colors.onSurface : colors.primary },
-                  ]}
-                >
-                  Word Store
-                </Text>
-              </Animated.View>
-            ),
-            headerStyle: {
-              backgroundColor: colors.background,
-              elevation: 0,
-              shadowOpacity: 0,
-              borderBottomWidth: 0,
-              height: Platform.OS === "ios" ? 120 : 100,
-            },
-            headerTitleAlign: "left",
-            headerShadowVisible: false,
-          }}
-        />
-        <Tabs.Screen
-          name="progress"
-          options={{
-            title: "Collection",
-            headerShown: true,
-            headerTitle: () => (
-              <Animated.View
-                entering={FadeInDown.duration(600).springify()}
-                style={styles.headerContainer}
-              >
-                <View style={styles.headerIconContainer}>
-                  <MaterialCommunityIcons
-                    name="cards"
-                    size={24}
-                    color={dark ? colors.onSurface : colors.primary}
-                  />
-                </View>
-                <Text
-                  style={[
-                    styles.headerText,
-                    { color: dark ? colors.onSurface : colors.primary },
-                  ]}
-                >
-                  Collection
-                </Text>
-              </Animated.View>
-            ),
-            headerStyle: {
-              backgroundColor: colors.background,
-              elevation: 0,
-              shadowOpacity: 0,
-              borderBottomWidth: 0,
-              height: Platform.OS === "ios" ? 120 : 100,
-            },
-            headerTitleAlign: "left",
-            headerShadowVisible: false,
-          }}
-        />
-        <Tabs.Screen
-          name="bank"
-          options={{
-            title: "Bank",
-            headerShown: true,
-            headerTitle: () => (
-              <Animated.View
-                entering={FadeInDown.duration(600).springify()}
-                style={styles.headerContainer}
-              >
-                <View style={styles.headerIconContainer}>
-                  <MaterialCommunityIcons
-                    name="bank"
-                    size={24}
-                    color={dark ? colors.onSurface : colors.primary}
-                  />
-                </View>
-                <Text
-                  style={[
-                    styles.headerText,
-                    { color: dark ? colors.onSurface : colors.primary },
-                  ]}
-                >
-                  Word Bank
-                </Text>
-              </Animated.View>
-            ),
-            headerStyle: {
-              backgroundColor: colors.background,
-              elevation: 0,
-              shadowOpacity: 0,
-              borderBottomWidth: 0,
-              height: Platform.OS === "ios" ? 120 : 100,
-            },
-            headerTitleAlign: "left",
-            headerShadowVisible: false,
-          }}
-        />
-        <Tabs.Screen name="profile" options={{ title: "Profile" }} />
-      </Tabs>
-    </SafeAreaView>
+      ))}
+      <Tabs.Screen name="store" options={wordScreen("Word lists")} />
+      <Tabs.Screen name="bank" options={wordScreen("My lists")} />
+    </Tabs>
   );
 }
 
 const styles = StyleSheet.create({
-  headerContainer: {
-    flexDirection: "row",
+  icon: {
+    width: 52,
+    height: 32,
+    borderRadius: radius.pill,
     alignItems: "center",
-    marginTop: Platform.OS === "ios" ? 10 : 0,
-  },
-  headerIconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
     justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "rgba(0, 0, 0, 0.03)",
-  },
-  headerText: {
-    fontSize: 24,
-    fontWeight: "bold",
-  },
-  activeIconContainer: {
-    backgroundColor: "rgba(0, 0, 0, 0.03)",
-    borderRadius: 18,
-    width: 36,
-    height: 36,
-    justifyContent: "center",
-    alignItems: "center",
   },
 });

@@ -20,7 +20,8 @@ from app.services.games import (
 )
 from app.services.users import UserService, get_user_service
 
-DIAMONDS_PER_CLUE_LEFT = 2
+FULL_REWARD = 50
+CLUE_COST = 10
 # Everyone gets the same word, so it's neither too easy nor too rare.
 HEIST_LEVELS = (3, 7)
 
@@ -33,7 +34,8 @@ def hide_word(word: str, text: str) -> str:
 def make_clues(word: Word) -> List[HeistClue]:
     """From hardest to easiest. Clues the word has no material for are left out."""
     sentence = next(iter(word.examples or []), None)
-    letters = f"Starts with {word.word[0].upper()} and has {len(word.word)} letters"
+    # The boxes for the guess already show how long it is.
+    letters = f"Starts with {word.word[0].upper()} and ends with {word.word[-1].upper()}"
     clues = [
         ("opposite", ", ".join(word.antonyms or [])),
         ("similar", ", ".join(word.synonyms or [])),
@@ -93,7 +95,7 @@ class HeistService:
             solved = guess == clean(word.word)
             guesses = [*play["guesses"], guess]
             finished = solved or len(guesses) >= total
-            reward = self._reward(total, len(play["guesses"])) if solved else 0
+            reward = self._reward(len(play["guesses"])) if solved else 0
             play = await connection.fetchrow(
                 """UPDATE heist_plays SET guesses = $3, solved = $4, reward = $5,
                     finished_at = CASE WHEN $6 THEN now() END
@@ -116,8 +118,8 @@ class HeistService:
         return await self._describe(day, word, play)
 
     @staticmethod
-    def _reward(total_clues: int, turns_used: int) -> int:
-        return DIAMONDS_PER_CLUE_LEFT * (total_clues - turns_used)
+    def _reward(turns_used: int) -> int:
+        return max(CLUE_COST, FULL_REWARD - CLUE_COST * turns_used)
 
     async def _get_daily_word(self, day: date) -> Word:
         query = """SELECT w.* FROM daily_words d JOIN words w ON w.id = d.word_id
@@ -154,11 +156,12 @@ class HeistService:
             next_at=datetime.combine(day + timedelta(days=1), time(), timezone.utc),
             clues=clues if finished else clues[: len(guesses) + 1],
             total_clues=len(clues),
+            letters=len(word.word),
             guesses=guesses,
             finished=finished,
             solved=bool(play and play["solved"]),
             reward=play["reward"] if play else 0,
-            next_reward=0 if finished else self._reward(len(clues), len(guesses)),
+            next_reward=0 if finished else self._reward(len(guesses)),
             solvers=solvers,
             word=word if finished else None,
         )

@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { View, Text, StyleSheet } from "react-native";
-import { Switch } from "react-native-paper";
+import { View, StyleSheet } from "react-native";
+import { Switch, Text } from "react-native-paper";
 
 export const SettingSwitch = ({
   title,

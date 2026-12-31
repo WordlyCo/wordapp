@@ -971,6 +971,16 @@
     "@eslint/core" "^0.17.0"
     levn "^0.4.1"
 
+"@expo-google-fonts/baloo-2@^0.4.2":
+  version "0.4.2"
+  resolved "https://registry.yarnpkg.com/@expo-google-fonts/baloo-2/-/baloo-2-0.4.2.tgz#e63212c7ad45e40e57c8b1886b5c2d4cb9cd74fe"
+  integrity sha512-uvrw1I+sP72PY8xROJQ6CMiGHu9+WJCdi72Q+OiWpQ3sKsIRyIEXimDfgUnkk2vpWVej0JX9fLc87iDmjKE86A==
+
+"@expo-google-fonts/inter@^0.4.3":
+  version "0.4.3"
+  resolved "https://registry.yarnpkg.com/@expo-google-fonts/inter/-/inter-0.4.3.tgz#38939b32cc907b72952a937149a702a18c076668"
+  integrity sha512-wXmsU0xo/mE4B6MblYXLa0QAXbSnkHXqqaX31sXVbI2ZH9A+dMX7zukR+a0UeU3s46GdUt9ehZtsqKsJoDoptw==
+
 "@expo/cli@^58.1.27":
   version "58.1.27"
   resolved "https://registry.yarnpkg.com/@expo/cli/-/cli-58.1.27.tgz#cb153007ebcda41676d8815b0c888f0c31602501"

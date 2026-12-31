@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-const COLORS = ["#6460cd", "#40baa4", "#ffb142", "#ff6b6b", "#7d91eb"];
+const COLORS = ["#6C4CF1", "#22C98E", "#FFC23D", "#FF5A6E", "#3BB7FF"];
 const PIECES = 32;
 
 const Piece: React.FC<{ index: number }> = ({ index }) => {
@@ -64,5 +64,11 @@ export const Confetti: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  piece: { position: "absolute", top: 0, width: 8, height: 14, borderRadius: 2 },
+  piece: {
+    position: "absolute",
+    top: 0,
+    width: 8,
+    height: 14,
+    borderRadius: 2,
+  },
 });

@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from typing import List, Optional
+from typing import List, Literal, Optional
 from app.middleware.auth import get_access_token, get_account, get_current_user
 from app.models.list import WordList
 from app.models.user import (
@@ -299,6 +299,8 @@ async def update_word_progress(
 async def get_word_progress(
     page: int = Query(1, ge=1, description="Page number to retrieve"),
     per_page: int = Query(10, ge=1, le=100, description="Number of items per page"),
+    tier: Optional[Literal["new", "bronze", "silver", "gold"]] = None,
+    search: str = Query("", max_length=100),
     user_service: UserService = Depends(get_user_service),
     current_user: Optional[User] = Depends(get_current_user),
 ) -> Response[PaginatedPayload[Word]]:
@@ -311,7 +313,7 @@ async def get_word_progress(
             )
 
         paginated_progress = await user_service.get_word_progress(
-            current_user.id, page=page, per_page=per_page
+            current_user.id, page=page, per_page=per_page, tier=tier, search=search
         )
 
         return Response(

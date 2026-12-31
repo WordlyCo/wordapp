@@ -35,13 +35,13 @@ export const VerifyEmail = ({ email, password, onBack }: Props) => {
 
   return (
     <AuthScreen
-      title="Verify Your Email"
+      title="Check your email"
       subtitle={`Enter the code we sent to ${email}`}
       form={form}
     >
       <CodeField value={code} onChangeText={setCode} />
       <SubmitButton form={form} icon="check" onPress={verify}>
-        Verify Email
+        Confirm
       </SubmitButton>
       <Button onPress={sendAgain} disabled={form.busy}>
         Send a new code

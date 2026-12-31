@@ -1,8 +1,10 @@
+import { Bar, Pressy, Txt } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { gradients, palette, radius, space } from "@/src/theme";
 import { Level } from "@/src/types/levels";
+import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
-import { Pressable, StyleSheet, View } from "react-native";
-import { ProgressBar, Text } from "react-native-paper";
+import { StyleSheet, View } from "react-native";
 
 interface LevelCardProps {
   level: Level;
@@ -15,40 +17,41 @@ export const LevelCard: React.FC<LevelCardProps> = ({ level, onPress }) => {
   const left = level.needed - level.learned;
   const atTop = level.level === level.topLevel;
 
-  return (
-    <Pressable
-      accessibilityRole={onPress && "button"}
-      accessibilityHint={onPress && "Opens the level check"}
-      disabled={!onPress}
-      onPress={onPress}
-      style={({ pressed }) => [
+  const card = (
+    <View
+      style={[
         styles.card,
-        { backgroundColor: colors.surface, opacity: pressed ? 0.85 : 1 },
+        { backgroundColor: colors.surface, borderColor: colors.border },
       ]}
     >
-      <View style={[styles.badge, { backgroundColor: colors.primary }]}>
-        <Text style={[styles.number, { color: colors.onPrimary }]}>
+      <LinearGradient colors={gradients.brand} style={styles.badge}>
+        <Txt variant="number" color={palette.white}>
           {level.level}
-        </Text>
-      </View>
+        </Txt>
+      </LinearGradient>
       <View style={styles.words}>
-        <Text style={[styles.name, { color: colors.onSurface }]}>
-          {level.name}
-        </Text>
-        <ProgressBar
+        <Txt variant="h3">{level.name}</Txt>
+        <Bar
           progress={atTop ? 1 : level.learned / level.needed}
           color={colors.primary}
-          style={styles.bar}
         />
-        <Text style={{ color: colors.onSurfaceVariant }}>
+        <Txt variant="caption" color={colors.textSecondary}>
           {atTop
             ? "The top level. Every word here is a hard one."
             : `${left} more ${left === 1 ? "word" : "words"} to level ${
                 level.level + 1
               }`}
-        </Text>
+        </Txt>
       </View>
-    </Pressable>
+    </View>
+  );
+
+  return onPress ? (
+    <Pressy accessibilityHint="Opens the level check" onPress={onPress}>
+      {card}
+    </Pressy>
+  ) : (
+    card
   );
 };
 
@@ -56,19 +59,17 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
-    padding: 16,
-    borderRadius: 20,
+    gap: space[4],
+    padding: space[5],
+    borderRadius: radius.lg,
+    borderWidth: 1,
   },
   badge: {
     width: 52,
     height: 52,
-    borderRadius: 26,
+    borderRadius: radius.pill,
     alignItems: "center",
     justifyContent: "center",
   },
-  number: { fontSize: 24, fontWeight: "900" },
-  words: { flex: 1, gap: 6 },
-  name: { fontSize: 18, fontWeight: "800" },
-  bar: { height: 8, borderRadius: 4 },
+  words: { flex: 1, gap: space[3] },
 });

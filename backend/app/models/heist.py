@@ -22,6 +22,7 @@ class Heist(CamelModel):
     next_at: datetime
     clues: List[HeistClue]
     total_clues: int
+    letters: int = Field(..., description="How long the word is")
     guesses: List[str]
     finished: bool
     solved: bool

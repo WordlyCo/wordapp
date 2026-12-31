@@ -1,10 +1,12 @@
 import { callApi } from "@/lib/api";
 import { GameScreen, Loading } from "@/src/components/GameScreen";
 import { PlayerMenu } from "@/src/components/PlayerMenu";
+import { GameButton } from "@/src/components/ui";
 import { UserAvatar } from "@/src/components/UserAvatar";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
 import { Friend, Friends } from "@/src/types/games";
+import { fonts } from "@/src/theme";
 import { useFocusEffect } from "expo-router";
 import React, { useCallback, useState } from "react";
 import { Alert, ScrollView, Share, StyleSheet, View } from "react-native";
@@ -18,17 +20,14 @@ export default function FriendsScreen() {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const run = useCallback(
-    async (...request: Parameters<typeof callApi>) => {
-      setBusy(true);
-      const { data, error } = await callApi<Friends>(...request);
-      setBusy(false);
-      setMessage(error);
-      if (data) setLists(data);
-      return !error;
-    },
-    []
-  );
+  const run = useCallback(async (...request: Parameters<typeof callApi>) => {
+    setBusy(true);
+    const { data, error } = await callApi<Friends>(...request);
+    setBusy(false);
+    setMessage(error);
+    if (data) setLists(data);
+    return !error;
+  }, []);
 
   const load = useCallback(() => {
     run("/friends/");
@@ -45,14 +44,18 @@ export default function FriendsScreen() {
   };
 
   const remove = (friend: Friend) =>
-    Alert.alert(`Remove ${friend.username}?`, "You won't see each other's fakes any more.", [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Remove",
-        style: "destructive",
-        onPress: () => run(`/friends/${friend.id}`, "DELETE"),
-      },
-    ]);
+    Alert.alert(
+      `Remove ${friend.username}?`,
+      "You won't see each other's fakes any more.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Remove",
+          style: "destructive",
+          onPress: () => run(`/friends/${friend.id}`, "DELETE"),
+        },
+      ]
+    );
 
   const section = (
     title: string,
@@ -67,7 +70,7 @@ export default function FriendsScreen() {
         {people.map((friend) => (
           <View
             key={friend.id}
-            style={[styles.row, { backgroundColor: colors.surfaceVariant }]}
+            style={[styles.row, { backgroundColor: colors.surface }]}
           >
             <UserAvatar path={friend.profilePictureUrl} size={40} />
             <Text
@@ -84,7 +87,7 @@ export default function FriendsScreen() {
     );
 
   return (
-    <GameScreen title="Friends">
+    <GameScreen title="Friends" back>
       {!lists ? (
         <Loading error={message} onRetry={load} />
       ) : (
@@ -118,13 +121,12 @@ export default function FriendsScreen() {
             returnKeyType="send"
             onSubmitEditing={add}
           />
-          <Button
-            mode="contained"
+          <GameButton
+            title="Send request"
+            icon="account-plus"
             disabled={busy || !name.trim()}
             onPress={add}
-          >
-            Send request
-          </Button>
+          />
           {message && (
             <Text
               accessibilityLiveRegion="polite"
@@ -180,7 +182,7 @@ export default function FriendsScreen() {
 const styles = StyleSheet.create({
   content: { padding: 16, gap: 12 },
   section: { gap: 8, marginTop: 8 },
-  heading: { fontSize: 16, fontWeight: "700" },
+  heading: { fontFamily: fonts.title, fontSize: 18 },
   row: {
     flexDirection: "row",
     alignItems: "center",
@@ -189,6 +191,6 @@ const styles = StyleSheet.create({
     paddingLeft: 10,
     minHeight: 56,
   },
-  name: { flex: 1, fontSize: 16, fontWeight: "600" },
+  name: { flex: 1, fontFamily: fonts.bold, fontSize: 16 },
   message: { textAlign: "center" },
 });

@@ -54,7 +54,7 @@ export default function DuelsScreen() {
 
   if (!duels) {
     return (
-      <GameScreen title="Sentence Duel">
+      <GameScreen title="Sentence Duel" back>
         <Loading error={message} onRetry={load} />
       </GameScreen>
     );
@@ -66,7 +66,7 @@ export default function DuelsScreen() {
   const free = friends.filter((friend) => !busyWith.has(friend.username));
 
   return (
-    <GameScreen title="Sentence Duel">
+    <GameScreen title="Sentence Duel" back>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={[styles.center, { color: colors.onBackground }]}>
           {duels.available

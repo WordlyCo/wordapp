@@ -27,6 +27,10 @@ from datetime import datetime, timedelta
 import pytz
 
 
+# Collection cards by points: up to 5 for knowing a word and 5 for using it.
+CARD_TIERS = {"new": (0, 0), "bronze": (1, 3), "silver": (4, 7), "gold": (8, 10)}
+
+
 class UserNotFoundError(Exception):
     pass
 
@@ -569,11 +573,23 @@ class UserService:
             raise Exception(f"Error updating user streak: {str(e)}")
 
     async def get_word_progress(
-        self, user_id: int, page: int = 1, per_page: int = 10
+        self,
+        user_id: int,
+        page: int = 1,
+        per_page: int = 10,
+        tier: Optional[str] = None,
+        search: str = "",
     ) -> PaginatedPayload[Word]:
         offset = (page - 1) * per_page
+        lowest, highest = CARD_TIERS.get(tier, (0, 10))
+        # strpos and not LIKE, so % and _ are just characters.
+        matches = """wp.user_id = $1
+            AND LEAST(wp.recognition_mastery_score, 5)
+                + LEAST(wp.usage_mastery_score, 5) BETWEEN $2 AND $3
+            AND strpos(lower(w.word), lower($4)) > 0"""
+        filters = (user_id, lowest, highest, search.strip())
 
-        query = """
+        query = f"""
             SELECT 
                 wp.recognition_mastery_score, 
                 wp.usage_mastery_score, 
@@ -599,21 +615,22 @@ class UserService:
                 w.updated_at as w_updated_at
             FROM word_progress wp
             JOIN words w ON wp.word_id = w.id
-            WHERE wp.user_id = $1
-            ORDER BY wp.updated_at DESC
-            LIMIT $2 OFFSET $3
+            WHERE {matches}
+            ORDER BY wp.updated_at DESC, w.id
+            LIMIT $5 OFFSET $6
         """
 
-        count_query = """
+        count_query = f"""
             SELECT COUNT(*) as total
-            FROM word_progress
-            WHERE user_id = $1
+            FROM word_progress wp
+            JOIN words w ON wp.word_id = w.id
+            WHERE {matches}
         """
 
         try:
             async with self.pool.acquire() as conn:
-                total_count = await conn.fetchval(count_query, user_id)
-                records = await conn.fetch(query, user_id, per_page, offset)
+                total_count = await conn.fetchval(count_query, *filters)
+                records = await conn.fetch(query, *filters, per_page, offset)
 
                 items = []
                 for record in records:
@@ -892,29 +909,31 @@ class UserService:
             raise Exception(f"Error updating user preferences: {str(e)}")
 
     async def get_top_five_users(self, viewer_id: int) -> List[TopFiveUsers]:
+        """Ranked by words they have got right at least once, then by streak."""
         query = f"""
-            SELECT 
+            SELECT
                 u.id,
                 u.username,
                 u.profile_picture_url,
-                us.total_words_learned,
+                COALESCE(learned.words, 0) as total_words_learned,
                 us.total_practice_time,
                 us.diamonds as total_diamonds,
                 us.current_streak as total_streak,
-                (
-                    SELECT MAX(updated_at) 
-                    FROM word_progress 
-                    WHERE user_id = u.id
-                ) as last_active
-            FROM 
-                users u
-            JOIN 
-                user_stats us ON u.id = us.user_id
+                learned.last_active
+            FROM users u
+            JOIN user_stats us ON u.id = us.user_id
+            LEFT JOIN (
+                SELECT
+                    user_id,
+                    COUNT(*) FILTER (
+                        WHERE recognition_mastery_score + usage_mastery_score > 0
+                    ) as words,
+                    MAX(updated_at) as last_active
+                FROM word_progress
+                GROUP BY user_id
+            ) learned ON learned.user_id = u.id
             WHERE NOT {hidden('u.id')}
-            ORDER BY 
-                (us.total_words_learned * 0.4 + 
-                 us.total_practice_time * 0.3 + 
-                 us.current_streak * 0.3) DESC
+            ORDER BY total_words_learned DESC, us.current_streak DESC, u.id
             LIMIT 5
         """
 

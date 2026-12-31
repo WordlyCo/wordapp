@@ -1,5 +1,6 @@
 import { callApi } from "@/lib/api";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { fonts } from "@/src/theme";
 import { ReportReason } from "@/src/types/games";
 import React, { useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
@@ -128,7 +129,7 @@ export const PlayerMenu: React.FC<PlayerMenuProps> = ({
               ))}
             {step === "block" && (
               <Text style={[styles.text, { color: colors.onSurface }]}>
-                You won&apos;t see each other in friends, games or Top Learners.
+                You won&apos;t see each other in friends, games or the leaderboard.
               </Text>
             )}
             {message && (
@@ -171,6 +172,6 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.6)",
   },
   card: { borderRadius: 24, padding: 20, gap: 8 },
-  title: { fontSize: 20, fontWeight: "800", textAlign: "center" },
+  title: { fontFamily: fonts.title, fontSize: 20, textAlign: "center" },
   text: { textAlign: "center", marginVertical: 8 },
 });

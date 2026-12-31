@@ -1,12 +1,10 @@
 export const PROFILE_BACKGROUND_COLORS = [
-  "#6460CD",
-  "#F94144",
+  "#6C4CF1",
+  "#3BB7FF",
+  "#22C98E",
+  "#FF5A6E",
   "#F3722C",
-  "#F8961E",
-  "#F9C74F",
-  "#90BE6D",
+  "#E86AD0",
   "#43AA8B",
   "#577590",
-  "#495057",
-  "#212529",
 ];

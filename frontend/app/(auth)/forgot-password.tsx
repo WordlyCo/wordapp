@@ -41,22 +41,26 @@ export default function ForgotPasswordScreen() {
   if (step === "email") {
     return (
       <AuthScreen
-        title="Reset Password"
+        title="Reset your password"
         subtitle="We'll email you a code to choose a new password"
         form={form}
       >
-        <EmailField value={email} onChangeText={setEmail} />
+        <EmailField
+          value={email}
+          onChangeText={setEmail}
+          onSubmitEditing={sendCode}
+        />
         <SubmitButton form={form} icon="email" onPress={sendCode}>
-          Send Code
+          Send code
         </SubmitButton>
-        <Button onPress={goToLogin}>Back to Sign In</Button>
+        <Button onPress={goToLogin}>Back to sign in</Button>
       </AuthScreen>
     );
   }
 
   return (
     <AuthScreen
-      title="New Password"
+      title="New password"
       subtitle={`If ${email.trim()} has an account, a code is on its way`}
       form={form}
     >
@@ -65,10 +69,11 @@ export default function ForgotPasswordScreen() {
         label="New Password"
         value={password}
         onChangeText={setPassword}
+        onSubmitEditing={savePassword}
         isNew
       />
       <SubmitButton form={form} icon="check" onPress={savePassword}>
-        Save and Sign In
+        Save and sign in
       </SubmitButton>
       <Button onPress={() => setStep("email")} disabled={form.busy}>
         Send a new code

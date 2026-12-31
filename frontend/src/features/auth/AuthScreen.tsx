@@ -1,15 +1,8 @@
 import React, { useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  View,
-} from "react-native";
-import { Button, Text, TextInput } from "react-native-paper";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { TextInput } from "react-native-paper";
 import { CustomSnackbar } from "@/src/components/CustomSnackbar";
-import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { GameButton, IconName, Slots } from "@/src/components/ui";
+import { BrandScreen } from "./BrandScreen";
 
 /** Runs a form's action: one at a time, showing any problem to the user. */
 export const useFormAction = () => {
@@ -46,48 +39,29 @@ type Props = {
 };
 
 /** The shared look of every sign-in screen. */
-export const AuthScreen = ({ title, subtitle, form, children }: Props) => {
-  const { colors } = useAppTheme();
-  return (
-    <SafeAreaView
-      style={[styles.fill, { backgroundColor: colors.background }]}
-      edges={["top"]}
-    >
-      <KeyboardAvoidingView
-        style={styles.fill}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-      >
-        {/* Keeps messages above the keyboard, which would cover them. */}
-        <View style={styles.fill}>
-          <ScrollView
-            contentContainerStyle={styles.content}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            bounces={false}
-          >
-            <View style={styles.header}>
-              <Text variant="headlineLarge" style={styles.title}>
-                {title}
-              </Text>
-              <Text variant="bodyMedium" style={styles.subtitle}>
-                {subtitle}
-              </Text>
-            </View>
-            <View style={styles.form}>{children}</View>
-          </ScrollView>
-          <CustomSnackbar
-            visible={Boolean(form.message)}
-            message={form.message?.text ?? ""}
-            type={form.message?.type}
-            onDismiss={() => form.setMessage(null)}
-          />
-        </View>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
-  );
-};
+export const AuthScreen = ({ title, subtitle, form, children }: Props) => (
+  <BrandScreen
+    title={title}
+    subtitle={subtitle}
+    overlay={
+      <CustomSnackbar
+        visible={Boolean(form.message)}
+        message={form.message?.text ?? ""}
+        type={form.message?.type}
+        onDismiss={() => form.setMessage(null)}
+      />
+    }
+  >
+    {children}
+  </BrandScreen>
+);
 
-type FieldProps = { value: string; onChangeText: (text: string) => void };
+type FieldProps = {
+  value: string;
+  onChangeText: (text: string) => void;
+  /** What the keyboard's return key does. */
+  onSubmitEditing?: () => void;
+};
 
 export const EmailField = (props: FieldProps) => (
   <TextInput
@@ -98,6 +72,7 @@ export const EmailField = (props: FieldProps) => (
     autoCorrect={false}
     keyboardType="email-address"
     textContentType="username"
+    returnKeyType={props.onSubmitEditing ? "go" : undefined}
     {...props}
   />
 );
@@ -116,6 +91,7 @@ export const PasswordField = ({
       autoCapitalize="none"
       autoComplete={isNew ? "new-password" : "current-password"}
       textContentType={isNew ? "newPassword" : "password"}
+      returnKeyType={props.onSubmitEditing ? "go" : undefined}
       right={
         <TextInput.Icon
           icon={hidden ? "eye" : "eye-off"}
@@ -128,35 +104,34 @@ export const PasswordField = ({
   );
 };
 
-export const CodeField = (props: FieldProps) => (
-  <TextInput
-    mode="outlined"
+const CODE_LENGTH = 6;
+
+export const CodeField = ({ value, onChangeText }: FieldProps) => (
+  <Slots
     label="Code from the email"
+    length={CODE_LENGTH}
+    value={value}
+    // Codes are often pasted with spaces in them.
+    maxLength={CODE_LENGTH * 2}
+    onChangeText={(text) =>
+      onChangeText(text.replace(/\D/g, "").slice(0, CODE_LENGTH))
+    }
     keyboardType="number-pad"
     autoComplete="one-time-code"
     textContentType="oneTimeCode"
-    {...props}
   />
 );
 
 export const SubmitButton = ({
   form,
+  children,
   ...props
 }: {
   form: ReturnType<typeof useFormAction>;
-  icon: string;
+  icon: IconName;
   onPress: () => void;
   children: string;
-}) => (
-  <Button
-    mode="contained"
-    style={styles.submit}
-    contentStyle={styles.submitContent}
-    loading={form.busy}
-    disabled={form.busy}
-    {...props}
-  />
-);
+}) => <GameButton title={children} loading={form.busy} {...props} />;
 
 /** Emails are matched by Cognito exactly as typed, stray spaces included. */
 export const cleanEmail = (email: string) => {
@@ -165,20 +140,3 @@ export const cleanEmail = (email: string) => {
     throw new Error("Please enter a valid email address.");
   return cleaned;
 };
-
-const styles = StyleSheet.create({
-  fill: { flex: 1 },
-  content: {
-    flexGrow: 1,
-    gap: 15,
-    paddingHorizontal: 24,
-    paddingVertical: 20,
-    paddingBottom: 40,
-  },
-  header: { alignItems: "center" },
-  title: { textAlign: "center", fontWeight: "200" },
-  subtitle: { textAlign: "center", marginTop: 8 },
-  form: { gap: 12 },
-  submit: { marginTop: 8 },
-  submitContent: { height: 48 },
-});

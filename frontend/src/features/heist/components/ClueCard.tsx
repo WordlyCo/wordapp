@@ -1,10 +1,15 @@
-import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { Txt } from "@/src/components/ui";
+import { motion, palette, radius, space } from "@/src/theme";
 import { HeistClue } from "@/src/types/heist";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import React from "react";
-import { StyleSheet, View } from "react-native";
-import { Text } from "react-native-paper";
-import Animated, { FlipInXUp } from "react-native-reanimated";
+import React, { useEffect } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
+import Animated, {
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
 
 const LABELS: Record<HeistClue["kind"], string> = {
   opposite: "It's the opposite of",
@@ -16,56 +21,104 @@ const LABELS: Record<HeistClue["kind"], string> = {
 
 interface ClueCardProps {
   number: number;
-  /** Missing while the clue is still locked. */
+  /** Missing while the card is still face down. */
   clue?: HeistClue;
+  /** Set on the card that can be turned over now. */
+  onFlip?: () => void;
+  hint?: string;
 }
 
-export const ClueCard: React.FC<ClueCardProps> = ({ number, clue }) => {
-  const { colors } = useAppTheme();
+/** A clue that turns over in 3D when it's revealed. */
+export const ClueCard: React.FC<ClueCardProps> = ({
+  number,
+  clue,
+  onFlip,
+  hint,
+}) => {
+  const open = Boolean(clue);
+  const turn = useSharedValue(open ? 1 : 0);
+  useEffect(() => {
+    turn.value = withSpring(open ? 1 : 0, motion.springSoft);
+  }, [open, turn]);
 
-  if (!clue) {
-    return (
-      <View
-        accessible
-        accessibilityLabel={`Clue ${number}, locked`}
-        style={[styles.card, styles.locked, { borderColor: colors.outline }]}
-      >
-        <MaterialCommunityIcons
-          name="lock"
-          size={16}
-          color={colors.onSurfaceVariant}
-        />
-        <Text style={{ color: colors.onSurfaceVariant }}>Clue {number}</Text>
-      </View>
-    );
-  }
+  const backStyle = useAnimatedStyle(() => ({
+    opacity: turn.value < 0.5 ? 1 : 0,
+    transform: [
+      { perspective: 900 },
+      { rotateX: `${interpolate(turn.value, [0, 1], [0, 180])}deg` },
+    ],
+  }));
+  const frontStyle = useAnimatedStyle(() => ({
+    opacity: turn.value < 0.5 ? 0 : 1,
+    transform: [
+      { perspective: 900 },
+      { rotateX: `${interpolate(turn.value, [0, 1], [180, 360])}deg` },
+    ],
+  }));
 
   return (
-    <Animated.View
-      entering={FlipInXUp.duration(450)}
+    <Pressable
       accessible
-      style={[styles.card, { backgroundColor: colors.primaryContainer }]}
+      accessibilityRole={onFlip && "button"}
+      accessibilityLabel={
+        clue
+          ? `${LABELS[clue.kind]} ${clue.text}`
+          : `Clue ${number}, ${onFlip ? hint : "locked"}`
+      }
+      disabled={!onFlip}
+      onPress={onFlip}
     >
-      <Text style={[styles.label, { color: colors.onPrimaryContainer }]}>
-        {LABELS[clue.kind]}
-      </Text>
-      <Text style={[styles.text, { color: colors.onPrimaryContainer }]}>
-        {clue.text}
-      </Text>
-    </Animated.View>
+      {clue && (
+        <Animated.View style={[styles.card, styles.front, frontStyle]}>
+          <Txt variant="caption" color="#5E5878">
+            {LABELS[clue.kind]}
+          </Txt>
+          <Txt variant="h3" color={palette.ink}>
+            {clue.text}
+          </Txt>
+        </Animated.View>
+      )}
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          styles.card,
+          styles.back,
+          onFlip && styles.next,
+          open && StyleSheet.absoluteFill,
+          backStyle,
+        ]}
+      >
+        <MaterialCommunityIcons
+          name={onFlip ? "rotate-3d-variant" : "lock"}
+          size={20}
+          color={onFlip ? palette.white : "#B8B0D9"}
+        />
+        <View style={styles.words}>
+          <Txt variant="h3" color={onFlip ? palette.white : "#B8B0D9"}>
+            Clue {number}
+          </Txt>
+        </View>
+        {onFlip && (
+          <Txt variant="caption" color="#DDD5FF">
+            {hint}
+          </Txt>
+        )}
+      </Animated.View>
+    </Pressable>
   );
 };
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 16, padding: 14 },
-  locked: {
+  card: { minHeight: 56, borderRadius: radius.md, padding: space[4] },
+  front: { backgroundColor: palette.white, gap: space[1] },
+  back: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
-    paddingVertical: 10,
+    gap: space[4],
+    backgroundColor: "#FFFFFF14",
     borderWidth: 1,
-    borderStyle: "dashed",
+    borderColor: "#FFFFFF26",
   },
-  label: { fontSize: 13, fontWeight: "600", marginBottom: 2 },
-  text: { fontSize: 18, fontWeight: "700", lineHeight: 24 },
+  next: { backgroundColor: "#6C4CF1AA", borderColor: "#B3A4FF" },
+  words: { flex: 1 },
 });

@@ -2,15 +2,16 @@ import { callApi } from "@/lib/api";
 import { Confetti } from "@/src/components/Confetti";
 import { GameScreen, Loading } from "@/src/components/GameScreen";
 import { Mascot } from "@/src/components/Mascot";
+import { Bar, GameButton, Pressy, Txt } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { LevelCard } from "@/src/features/levels/components/LevelCard";
 import { useStore } from "@/src/stores/store";
+import { haptics, palette, radius, space } from "@/src/theme";
 import { CheckAnswer, CheckStep, Level } from "@/src/types/levels";
-import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
-import { Button, ProgressBar, Text } from "react-native-paper";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { Button } from "react-native-paper";
 import Animated, { FadeInRight } from "react-native-reanimated";
 
 /** A few words, harder or easier with each answer, to find the right level. */
@@ -38,7 +39,7 @@ export default function LevelCheckScreen() {
     if (!data) return;
     setStep(data);
     if (data.result) {
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      haptics.reward();
       getMe();
       fetchLevel();
     }
@@ -56,7 +57,6 @@ export default function LevelCheckScreen() {
 
   const answer = (text: string) => {
     if (!step?.question) return;
-    Haptics.selectionAsync();
     send([...answers, { wordId: step.question.wordId, answer: text }]);
   };
 
@@ -70,23 +70,20 @@ export default function LevelCheckScreen() {
     content = (
       <View style={styles.center}>
         <Mascot mood="happy" size={110} />
-        <Text style={[styles.heading, { color: colors.onBackground }]}>
+        <Txt variant="h1" center>
           You're level {step.result.level}!
-        </Text>
-        <Text style={[styles.text, { color: colors.onSurfaceVariant }]}>
+        </Txt>
+        <Txt center color={colors.textSecondary}>
           Your practice starts here. Get words right and they'll get harder.
-        </Text>
+        </Txt>
         <View style={styles.wide}>
           <LevelCard level={step.result} />
         </View>
-        <Button
-          mode="contained"
-          onPress={() => router.back()}
+        <GameButton
+          title="Start learning"
           style={styles.wide}
-          contentStyle={styles.button}
-        >
-          Start learning
-        </Button>
+          onPress={() => router.back()}
+        />
       </View>
     );
   } else if (error) {
@@ -100,42 +97,41 @@ export default function LevelCheckScreen() {
     const { word, wordId, options } = step.question;
     content = (
       <>
-        <ProgressBar
+        <Bar
           progress={(step.number - 1) / step.total}
-          color={colors.primary}
-          style={styles.bar}
+          color={palette.mint}
+          height={12}
         />
         <Animated.View
           key={wordId}
           entering={FadeInRight.duration(250)}
           style={styles.question}
         >
-          <Text style={[styles.text, { color: colors.onSurfaceVariant }]}>
+          <Txt center color={colors.textSecondary}>
             {step.number} of {step.total}. What does this mean?
-          </Text>
-          <Text style={[styles.word, { color: colors.onBackground }]}>
+          </Txt>
+          <Txt variant="display" center style={styles.word}>
             {word}
-          </Text>
+          </Txt>
           {options.map((option) => (
-            <Pressable
+            <Pressy
               key={option}
-              accessibilityRole="button"
+              accessibilityLabel={option}
               disabled={sending}
               onPress={() => answer(option)}
-              style={({ pressed }) => [
-                styles.option,
-                {
-                  backgroundColor: pressed
-                    ? colors.primaryContainer
-                    : colors.surface,
-                  borderColor: colors.outline,
-                },
-              ]}
             >
-              <Text style={[styles.optionText, { color: colors.onSurface }]}>
-                {option}
-              </Text>
-            </Pressable>
+              <View
+                style={[
+                  styles.option,
+                  {
+                    backgroundColor: colors.surface,
+                    borderColor: colors.border,
+                  },
+                ]}
+              >
+                <Txt center>{option}</Txt>
+              </View>
+            </Pressy>
           ))}
           <Button disabled={sending} onPress={() => answer("")}>
             I don't know
@@ -147,22 +143,19 @@ export default function LevelCheckScreen() {
     content = (
       <View style={styles.center}>
         <Mascot mood="idle" size={110} />
-        <Text style={[styles.heading, { color: colors.onBackground }]}>
+        <Txt variant="h1" center>
           Let's find your level
-        </Text>
-        <Text style={[styles.text, { color: colors.onSurfaceVariant }]}>
+        </Txt>
+        <Txt center color={colors.textSecondary}>
           Ten quick words. They get harder or easier as you answer, so it's fine
           not to know some.
-        </Text>
-        <Button
-          mode="contained"
+        </Txt>
+        <GameButton
+          title="Start"
           loading={sending}
-          onPress={startAgain}
           style={styles.wide}
-          contentStyle={styles.button}
-        >
-          Start
-        </Button>
+          onPress={startAgain}
+        />
         {isNew && (
           <Button disabled={sending} onPress={skip}>
             Skip, start me with easy words
@@ -181,26 +174,22 @@ export default function LevelCheckScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, padding: 20 },
+  content: { flexGrow: 1, padding: space[6] },
   center: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 16,
+    gap: space[5],
   },
   wide: { alignSelf: "stretch" },
-  button: { paddingVertical: 6 },
-  heading: { fontSize: 28, fontWeight: "900", textAlign: "center" },
-  text: { fontSize: 16, lineHeight: 22, textAlign: "center" },
-  bar: { height: 10, borderRadius: 5 },
-  question: { gap: 12, paddingTop: 28 },
-  word: {
-    fontSize: 36,
-    lineHeight: 44,
-    fontWeight: "900",
-    textAlign: "center",
-    marginBottom: 12,
+  question: { gap: space[4], paddingTop: space[7] },
+  word: { marginBottom: space[4] },
+  option: {
+    minHeight: 56,
+    justifyContent: "center",
+    padding: space[5],
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderBottomWidth: 4,
   },
-  option: { padding: 16, borderRadius: 16, borderWidth: 1 },
-  optionText: { fontSize: 17, lineHeight: 23, textAlign: "center" },
 });
