@@ -1,0 +1,59 @@
+name: Deploy to AWS
+
+# Runs the checks, then waits for someone to approve the deploy on GitHub.
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", "infra/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  deploy:
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    # Same chip type as the server, so the image builds without emulation.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    environment: aws
+    # One deploy at a time, and never stop one halfway.
+    concurrency:
+      group: deploy-aws
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write # lets GitHub prove to AWS which job this is
+    defaults:
+      run:
+        working-directory: infra
+    env:
+      ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+    steps:
+      - name: Check the settings
+        working-directory: .
+        env:
+          ROLE: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          # Without the email, the deploy would remove the cost warning.
+          [ -n "$ALERT_EMAIL" ] || { echo "::error::ALERT_EMAIL is missing"; exit 1; }
+          [ -n "$ROLE" ] || { echo "::error::AWS_DEPLOY_ROLE_ARN is missing"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-2
+      - name: Show what will change
+        run: npm run diff
+      - name: Deploy
+        run: npm run deploy -- --require-approval never

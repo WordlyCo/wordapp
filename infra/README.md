@@ -34,9 +34,21 @@ The deploy prints the values the app needs. Test the first one in a browser by o
 | `CognitoClientId` | `EXPO_PUBLIC_COGNITO_CLIENT_ID` |
 | `PrivacyPolicyUrl` | Privacy policy link in App Store Connect |
 
+## Deploy from GitHub
+
+This is the normal way to update the backend. When a change to `backend/` or `infra/` reaches `main`, GitHub runs every test and then waits. Open the run under **Actions → Deploy to AWS** and choose **Review deployments** to approve it. Nothing reaches AWS before that.
+
+No AWS key is stored on GitHub. AWS trusts only this repository's `main` branch, in the `aws` environment, and hands out a login that expires within the hour.
+
+Set up once:
+
+1. Create the AWS side: `npx cdk deploy WordAppDeployAccess`
+2. On GitHub, under **Settings → Environments**, create `aws`. Add yourself under **Required reviewers**, turn off **Allow administrators to bypass**, and allow deployments from `main` only.
+3. In that environment, add the secret `ALERT_EMAIL` and the variable `AWS_DEPLOY_ROLE_ARN` (printed by step 1).
+
 ## Later
 
-- **Update the backend or word lists:** run the deploy command again. The new version replaces the old one only once it is healthy; otherwise AWS goes back by itself. The database changes made by migrations are not undone, so keep migrations compatible with the previous version.
+- **Update the backend or word lists:** merge the change into `main` and approve the deploy, or run the deploy command again. The new version replaces the old one only once it is healthy; otherwise AWS goes back by itself. The database changes made by migrations are not undone, so keep migrations compatible with the previous version.
 - **Read the logs:** CloudWatch → Log groups → the one starting `WordApp-Logs`.
 - **Add content through the API:** the admin key is in Secrets Manager, under the name in `AdminKeySecretName`.
 - **Before a big launch:** Cognito's built-in email sender has a low daily limit. Connect the user pool to Amazon SES, or sign-up codes stop arriving when it is reached.
