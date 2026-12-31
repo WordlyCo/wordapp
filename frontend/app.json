@@ -22,7 +22,7 @@
       "package": "com.nverkhachoyan.wordapp",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#111827"
+        "backgroundColor": "#6C4CF1"
       }
     },
     "experiments": {
@@ -49,8 +49,9 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/splash.png",
+          "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#111827"
+          "backgroundColor": "#6C4CF1"
         }
       ],
       "expo-status-bar"
