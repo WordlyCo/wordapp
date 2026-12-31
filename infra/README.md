@@ -21,7 +21,7 @@ You need Node 22, [Docker Desktop](https://www.docker.com/products/docker-deskto
 6. See what would be created: `npm run diff`
 7. Create it (about 15 minutes): `ALERT_EMAIL=you@example.com npm run deploy`
 
-`ALERT_EMAIL` sets up an email warning at $32 spent or $40 forecast. Pass it on every deploy, or the warning is removed.
+`ALERT_EMAIL` sets up an email warning at $32 spent or $40 forecast, counted before any AWS credits. Pass it on every deploy, or the warning is removed.
 
 If you use a named AWS profile, add `--profile NAME` to the `aws` commands and `-- --profile NAME` to the `npm run` ones.
 

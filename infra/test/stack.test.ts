@@ -112,3 +112,9 @@ test("the cost alarm exists only when an email is given", () => {
   template.resourceCountIs("AWS::Budgets::Budget", 0);
   build("me@example.com").resourceCountIs("AWS::Budgets::Budget", 1);
 });
+
+test("the cost alarm counts spending before credits", () => {
+  build("me@example.com").hasResourceProperties("AWS::Budgets::Budget", {
+    Budget: { CostTypes: { IncludeCredit: false } },
+  });
+});

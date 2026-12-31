@@ -250,6 +250,8 @@ export class WordAppStack extends Stack {
           budgetType: "COST",
           timeUnit: "MONTHLY",
           budgetLimit: { amount: 40, unit: "USD" },
+          // Count spending before credits, or no warning comes until they run out.
+          costTypes: { includeCredit: false },
         },
         notificationsWithSubscribers: [
           tellMe("ACTUAL", 80),
