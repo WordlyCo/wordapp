@@ -14,16 +14,13 @@ WORDS = [w for li in json.loads(CONTENT.read_text())["lists"] for w in li["words
 @pytest.mark.parametrize("entry", WORDS, ids=lambda w: w["word"])
 def test_starter_clues_never_give_the_word_away(entry):
     clues = make_clues(Word(**{**entry, "difficulty_level": "beginner", "quizzes": []}))
-    assert [c.kind for c in clues] == [
-        "opposite",
-        "similar",
-        "sentence",
-        "meaning",
-        "letters",
-    ]
+    # Some words, like "appliance", have no true opposite or synonym.
+    has = {"opposite": entry["antonyms"], "similar": entry["synonyms"]}
+    kinds = ["opposite", "similar", "sentence", "meaning", "letters"]
+    assert [c.kind for c in clues] == [k for k in kinds if has.get(k, True)]
     shown = " ".join(c.text for c in clues)
     assert not re.search(rf"\b{entry['word'][:-1]}", shown, re.IGNORECASE)
-    assert "_____" in clues[2].text
+    assert "_____" in next(c.text for c in clues if c.kind == "sentence")
 
 
 @pytest.mark.parametrize("form", ["cite", "Cites", "cited", "citing"])

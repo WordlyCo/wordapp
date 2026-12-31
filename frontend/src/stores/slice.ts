@@ -310,7 +310,7 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
         }
         if (data.errorCode === "USERNAME_TAKEN") return data.message;
         if (response.status === 422 && changes.username !== undefined)
-          return "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores.";
+          return "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores, and can't be offensive.";
         return "Those changes couldn't be saved.";
       } catch (error) {
         console.error("Failed to update profile:", error);
@@ -704,7 +704,7 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
     fetchListsByCategory: async (id: string) => {
       set({ isFetchingListsByCategory: true });
       try {
-        const response = await authFetch(`/lists/by-category/${id}`);
+        const response = await authFetch(`/lists/by-category/${id}?per_page=100`);
         const data = await response.json();
         const success = data.success;
         const message = data.message;
