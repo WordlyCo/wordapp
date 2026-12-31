@@ -11,13 +11,15 @@ import {
 } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { ClueCard } from "@/src/features/heist/components/ClueCard";
+import { shareText } from "@/src/platform";
+import { useWide } from "@/src/hooks/useWide";
 import { useStore } from "@/src/stores/store";
 import { haptics, palette, space } from "@/src/theme";
 import { Heist } from "@/src/types/heist";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
-import { ScrollView, Share, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import Animated, { LinearTransition } from "react-native-reanimated";
 
 /** Long enough to see the letters land before the result covers them. */
@@ -50,6 +52,7 @@ const shareGrid = ({ clues, totalClues, solved }: Heist) =>
 
 export default function HeistScreen() {
   const router = useRouter();
+  const wide = useWide();
   const heist = useStore((state) => state.heist);
   const heistError = useStore((state) => state.heistError);
   const fetchHeist = useStore((state) => state.fetchHeist);
@@ -180,6 +183,8 @@ export default function HeistScreen() {
             won={heist.solved}
             shakeCue={shakes}
             editable={!heist.finished}
+            // There is no keyboard to cover the clues.
+            autoFocus={wide}
             returnKeyType="go"
             submitBehavior="submit"
             // The field's own text, which can be ahead of `guess`.
@@ -246,13 +251,13 @@ const Result: React.FC<{ heist: Heist; onCollection: () => void }> = ({
   useEffect(() => setReward(heist.reward), [heist.reward]);
 
   const share = () =>
-    Share.share({
-      message: `Word Heist ${heist.day}\n${grid}\n${
+    shareText(
+      `Word Heist ${heist.day}\n${grid}\n${
         heist.solved
           ? `Cracked with ${heist.clues.length} of ${heist.totalClues} clues.`
           : "This one got away."
-      } Can you?`,
-    });
+      } Can you?`
+    );
 
   return (
     <>

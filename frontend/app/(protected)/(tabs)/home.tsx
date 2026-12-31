@@ -7,6 +7,7 @@ import { HeistCard } from "@/src/features/heist/components/HeistCard";
 import { FriendsStrip } from "@/src/features/home/components/FriendsStrip";
 import { HomeCard } from "@/src/features/home/components/HomeCard";
 import { LevelCard } from "@/src/features/levels/components/LevelCard";
+import { useWide } from "@/src/hooks/useWide";
 import { useStore } from "@/src/stores/store";
 import { motion, palette, radius, space } from "@/src/theme";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -17,6 +18,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 export default function HomeScreen() {
   const { colors } = useAppTheme();
   const router = useRouter();
+  const wide = useWide();
   const user = useStore((state) => state.user);
   const getMe = useStore((state) => state.getMe);
   const level = useStore((state) => state.level);
@@ -110,6 +112,18 @@ export default function HomeScreen() {
     <FriendsStrip key="friends" />,
   ].filter(Boolean);
 
+  const show = (from: number, to?: number) =>
+    parts.slice(from, to).map((part, index) => (
+      <Animated.View
+        key={from + index}
+        entering={FadeInDown.delay((from + index) * motion.stagger).duration(
+          350
+        )}
+      >
+        {part}
+      </Animated.View>
+    ));
+
   return (
     <TabScreen>
       <View style={styles.top}>
@@ -133,14 +147,14 @@ export default function HomeScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        {parts.map((part, index) => (
-          <Animated.View
-            key={index}
-            entering={FadeInDown.delay(index * motion.stagger).duration(350)}
-          >
-            {part}
-          </Animated.View>
-        ))}
+        {wide ? (
+          <View style={styles.columns}>
+            <View style={styles.main}>{show(0, 4)}</View>
+            <View style={styles.aside}>{show(4)}</View>
+          </View>
+        ) : (
+          show(0)
+        )}
       </ScrollView>
     </TabScreen>
   );
@@ -156,6 +170,9 @@ const styles = StyleSheet.create({
   },
   pills: { flexDirection: "row", gap: space[3] },
   content: { padding: space[5], paddingTop: space[3], gap: space[5] },
+  columns: { flexDirection: "row", gap: space[6] },
+  main: { flex: 3, gap: space[5] },
+  aside: { flex: 2, gap: space[5] },
   mascot: { flexDirection: "row", alignItems: "center", gap: space[4] },
   bubble: {
     flex: 1,

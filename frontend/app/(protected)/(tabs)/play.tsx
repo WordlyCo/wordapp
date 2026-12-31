@@ -2,10 +2,11 @@ import { TabScreen } from "@/src/components/TabScreen";
 import { IconName, Txt } from "@/src/components/ui";
 import { HeistCard } from "@/src/features/heist/components/HeistCard";
 import { HomeCard } from "@/src/features/home/components/HomeCard";
+import { useWide } from "@/src/hooks/useWide";
 import { motion, palette, space } from "@/src/theme";
 import { Href, useRouter } from "expo-router";
 import React from "react";
-import { ScrollView, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 
 type Place = {
@@ -60,15 +61,25 @@ const WORDS: Place[] = [
 
 export default function PlayScreen() {
   const router = useRouter();
-  const cards = (places: Place[], offset: number) =>
-    places.map(({ route, ...place }, index) => (
-      <Animated.View
-        key={place.title}
-        entering={FadeInDown.delay((offset + index) * motion.stagger)}
-      >
-        <HomeCard wide {...place} onPress={() => router.push(route)} />
-      </Animated.View>
-    ));
+  const wide = useWide();
+  const cards = (places: Place[], offset: number) => (
+    <View style={[styles.cards, wide && styles.grid]}>
+      {places.map(({ route, ...place }, index) => (
+        <Animated.View
+          key={place.title}
+          style={wide && styles.cell}
+          entering={FadeInDown.delay((offset + index) * motion.stagger)}
+        >
+          {/* Three across leaves no room beside the icon. */}
+          <HomeCard
+            wide={!wide}
+            {...place}
+            onPress={() => router.push(route)}
+          />
+        </Animated.View>
+      ))}
+    </View>
+  );
 
   return (
     <TabScreen title="Play">
@@ -89,5 +100,8 @@ export default function PlayScreen() {
 
 const styles = StyleSheet.create({
   content: { padding: space[5], paddingTop: space[3], gap: space[4] },
+  cards: { gap: space[4] },
+  grid: { flexDirection: "row" },
+  cell: { flex: 1 },
   heading: { marginTop: space[4] },
 });

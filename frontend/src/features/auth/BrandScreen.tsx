@@ -1,5 +1,6 @@
 import { Txt } from "@/src/components/ui";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { useWide } from "@/src/hooks/useWide";
 import { gradients, palette, radius, space } from "@/src/theme";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect } from "react";
@@ -40,6 +41,7 @@ export const BrandScreen: React.FC<BrandScreenProps> = ({
 }) => {
   const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
+  const wide = useWide();
   const float = useSharedValue(0);
   useEffect(() => {
     float.value = withRepeat(withTiming(-8, { duration: 1600 }), -1, true);
@@ -55,12 +57,18 @@ export const BrandScreen: React.FC<BrandScreenProps> = ({
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
-          contentContainerStyle={styles.page}
+          contentContainerStyle={[styles.page, wide && styles.widePage]}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
-          <View style={[styles.brand, { paddingTop: insets.top + space[6] }]}>
+          <View
+            style={[
+              styles.brand,
+              { paddingTop: insets.top + space[6] },
+              wide && styles.wideBrand,
+            ]}
+          >
             <Animated.View
               style={[styles.tile, big && styles.bigTile, floatStyle]}
             >
@@ -88,11 +96,12 @@ export const BrandScreen: React.FC<BrandScreenProps> = ({
             entering={SlideInDown.duration(380)}
             style={[
               styles.sheet,
-              !big && styles.grow,
+              !big && !wide && styles.grow,
               {
                 backgroundColor: colors.surface,
                 paddingBottom: insets.bottom + space[6],
               },
+              wide && styles.card,
             ]}
           >
             {children}
@@ -107,6 +116,21 @@ export const BrandScreen: React.FC<BrandScreenProps> = ({
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   page: { flexGrow: 1 },
+  // Side by side: the brand, and a card to fill in.
+  widePage: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: space[8],
+    padding: space[8],
+  },
+  wideBrand: { flexGrow: 0, width: 420 },
+  card: {
+    width: 440,
+    padding: space[7],
+    paddingBottom: space[7],
+    borderRadius: radius.xl,
+  },
   brand: {
     flexGrow: 1,
     alignItems: "center",

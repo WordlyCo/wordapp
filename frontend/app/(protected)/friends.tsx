@@ -4,12 +4,13 @@ import { PlayerMenu } from "@/src/components/PlayerMenu";
 import { GameButton } from "@/src/components/ui";
 import { UserAvatar } from "@/src/components/UserAvatar";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { confirm, shareText } from "@/src/platform";
 import { useStore } from "@/src/stores/store";
 import { Friend, Friends } from "@/src/types/games";
 import { fonts } from "@/src/theme";
 import { useFocusEffect } from "expo-router";
 import React, { useCallback, useState } from "react";
-import { Alert, ScrollView, Share, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { Button, IconButton, Text, TextInput } from "react-native-paper";
 
 export default function FriendsScreen() {
@@ -44,17 +45,11 @@ export default function FriendsScreen() {
   };
 
   const remove = (friend: Friend) =>
-    Alert.alert(
+    confirm(
       `Remove ${friend.username}?`,
       "You won't see each other's fakes any more.",
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Remove",
-          style: "destructive",
-          onPress: () => run(`/friends/${friend.id}`, "DELETE"),
-        },
-      ]
+      "Remove",
+      () => run(`/friends/${friend.id}`, "DELETE")
     );
 
   const section = (
@@ -102,9 +97,7 @@ export default function FriendsScreen() {
             <Button
               icon="share-variant"
               onPress={() =>
-                Share.share({
-                  message: `Add me on WordApp! My username is ${username}`,
-                })
+                shareText(`Add me on WordApp! My username is ${username}`)
               }
             >
               Share

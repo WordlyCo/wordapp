@@ -1,4 +1,5 @@
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { useWide } from "@/src/hooks/useWide";
 import { radius, space } from "@/src/theme";
 import React from "react";
 import {
@@ -30,6 +31,7 @@ export const Sheet: React.FC<SheetProps> = ({
   const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
+  const wide = useWide();
   return (
     <Modal
       visible={visible}
@@ -37,7 +39,7 @@ export const Sheet: React.FC<SheetProps> = ({
       animationType="fade"
       onRequestClose={onClose}
     >
-      <View style={styles.fill}>
+      <View style={[styles.fill, wide && styles.middle]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Close"
@@ -48,10 +50,13 @@ export const Sheet: React.FC<SheetProps> = ({
           entering={SlideInDown.duration(320)}
           style={[
             styles.sheet,
+            wide && styles.box,
             { backgroundColor: colors.surface, maxHeight: height * 0.85 },
           ]}
         >
-          <View style={[styles.handle, { backgroundColor: colors.border }]} />
+          {!wide && (
+            <View style={[styles.handle, { backgroundColor: colors.border }]} />
+          )}
           <ScrollView
             bounces={false}
             contentContainerStyle={[
@@ -70,6 +75,8 @@ export const Sheet: React.FC<SheetProps> = ({
 
 const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: "flex-end" },
+  middle: { justifyContent: "center", alignItems: "center" },
+  box: { width: 480, borderRadius: radius.xl },
   backdrop: { backgroundColor: "#0F0C1DB3" },
   sheet: {
     borderTopLeftRadius: radius.xl,

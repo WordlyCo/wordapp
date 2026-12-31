@@ -3,6 +3,7 @@ import { Mascot } from "@/src/components/Mascot";
 import { GameButton, SearchBox, Txt } from "@/src/components/ui";
 import { WordListCard } from "@/src/components/WordListCard";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
+import { PAGE, useWide } from "@/src/hooks/useWide";
 import { useStore } from "@/src/stores/store";
 import { palette, space } from "@/src/theme";
 import { useRouter } from "expo-router";
@@ -21,6 +22,7 @@ const PER_PAGE = 20;
 export default function WordListsScreen() {
   const { colors } = useAppTheme();
   const router = useRouter();
+  const wide = useWide();
   const lists = useStore((state) => state.wordLists);
   const { page, totalPages } = useStore((state) => state.wordListPageInfo);
   const loading = useStore((state) => state.isFetchingWordLists);
@@ -47,7 +49,18 @@ export default function WordListsScreen() {
   };
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.bg }]}>
+    <View
+      style={[
+        styles.screen,
+        { backgroundColor: colors.bg },
+        wide && styles.wide,
+      ]}
+    >
+      {wide && (
+        <Txt variant="h1" accessibilityRole="header" style={styles.title}>
+          Word lists
+        </Txt>
+      )}
       <View style={styles.search}>
         <SearchBox
           placeholder="Search word lists"
@@ -58,9 +71,14 @@ export default function WordListsScreen() {
       <FlatList
         ref={listRef}
         data={lists}
+        // A list can only change its columns by starting again.
+        key={wide ? "wide" : "narrow"}
+        numColumns={wide ? 2 : 1}
+        columnWrapperStyle={wide && styles.columns}
         keyExtractor={(list) => String(list.id)}
         renderItem={({ item }) => (
           <WordListCard
+            style={wide && styles.half}
             list={item}
             onPress={() => router.push(`/(protected)/list/${item.id}`)}
             action={{
@@ -123,6 +141,16 @@ export default function WordListsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  wide: {
+    width: "100%",
+    maxWidth: PAGE,
+    alignSelf: "center",
+    paddingTop: space[6],
+  },
+  title: { paddingHorizontal: space[5] },
+  columns: { gap: space[4] },
+  // Not flex, so the last card stays the same size when it's alone.
+  half: { width: "49%" },
   search: { paddingHorizontal: space[5], paddingVertical: space[3] },
   list: { padding: space[5], paddingTop: space[3], gap: space[4] },
   empty: { alignItems: "center", gap: space[4], paddingTop: space[7] },

@@ -12,7 +12,7 @@ import {
 } from "@/src/types/user";
 import { Word, WordProgressUpdate } from "@/src/types/words";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { File } from "expo-file-system";
+import { readFile } from "@/src/platform";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import { StateCreator } from "zustand";
 
@@ -304,7 +304,8 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
         preferences: newPreferences,
       });
       const current = get().user;
-      if (problem && current) set({ user: { ...current, preferences: before } });
+      if (problem && current)
+        set({ user: { ...current, preferences: before } });
       return problem;
     },
 
@@ -321,7 +322,7 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
         const response = await authFetch("/users/me/photo", {
           method: "PUT",
           headers: { "Content-Type": "image/jpeg" },
-          body: await new File(small.uri).bytes(),
+          body: await readFile(small.uri),
         });
         const data = await response.json();
         if (!data.success) return "That photo couldn't be saved.";
@@ -380,9 +381,8 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
 
     loadOnboardingStatus: async () => {
       try {
-        const storedHasOnboarded = await AsyncStorage.getItem(
-          HAS_ONBOARDED_KEY
-        );
+        const storedHasOnboarded =
+          await AsyncStorage.getItem(HAS_ONBOARDED_KEY);
         if (storedHasOnboarded !== null) {
           set({ hasOnboarded: JSON.parse(storedHasOnboarded) });
         }
@@ -684,7 +684,9 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
     fetchListsByCategory: async (id: string) => {
       set({ isFetchingListsByCategory: true });
       try {
-        const response = await authFetch(`/lists/by-category/${id}?per_page=100`);
+        const response = await authFetch(
+          `/lists/by-category/${id}?per_page=100`
+        );
         const data = await response.json();
         const success = data.success;
         const message = data.message;
