@@ -157,6 +157,8 @@ def test_fooling_a_friend_pays_the_author(call, friends):
         "fact": False,
         "definition": REAL["brief"],
         "author": "bob",
+        "authorId": friends["bob"],
+        "fakeId": sql("SELECT id FROM fake_definitions")[0]["id"],
         "reward": 0,
     }
     assert (diamonds(friends["ada"]), diamonds(friends["bob"])) == (0, 1)

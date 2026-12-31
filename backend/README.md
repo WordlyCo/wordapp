@@ -42,6 +42,8 @@ TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/wordapp_test pyt
 - The app signs in with Amazon Cognito and sends the access token. The API checks it against the public keys of `COGNITO_USER_POOL_ID`, and that it was issued to `COGNITO_CLIENT_ID`.
 - A user's database record is created on their first request, from their verified Cognito email.
 - Adding or changing words, lists and quizzes needs the `ADMIN_API_KEY` value in an `X-Admin-Key` header.
+- Players' reports wait at `GET /api/v1/safety/reports`, which needs the same `X-Admin-Key`. Nothing sends an alert yet, so check it daily: Apple expects a quick answer. Answer each one with `POST /api/v1/safety/reports/{id}/resolve` and an `action`: `dismiss`, `remove` (take down what was reported) or `suspend` (also lock the player out).
+- `app/services/text_filter.py` lists the words that players can't use.
 - Sentence Duel is off unless `OPENAI_API_KEY` is set. `OPENAI_MODEL` picks the model
   and `DAILY_SENTENCE_LIMIT` caps how many sentences each player can have scored a day.
 

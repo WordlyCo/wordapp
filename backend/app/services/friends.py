@@ -4,6 +4,7 @@ from fastapi import Depends
 from app.config.db import get_pool
 from app.models.games import Friend, Friends
 from app.services.games import PlayerError
+from app.services.safety import hidden
 
 # Friends of player $1, for use in other queries.
 FRIEND_IDS = """
@@ -47,7 +48,9 @@ class FriendService:
 
     async def request(self, user_id: int, username: str) -> Friends:
         friend_id = await self.pool.fetchval(
-            "SELECT id FROM users WHERE username = $1", username
+            f"SELECT id FROM users WHERE username = $2 AND NOT {hidden('users.id')}",
+            user_id,
+            username,
         )
         if friend_id is None:
             raise PlayerError("No player has that username.")

@@ -1,5 +1,6 @@
 import { callApi } from "@/lib/api";
 import { GameScreen, Loading } from "@/src/components/GameScreen";
+import { PlayerMenu } from "@/src/components/PlayerMenu";
 import { UserAvatar } from "@/src/components/UserAvatar";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
@@ -76,6 +77,7 @@ export default function FriendsScreen() {
               {friend.username}
             </Text>
             {actions(friend)}
+            <PlayerMenu player={friend} onBlocked={load} />
           </View>
         ))}
       </View>

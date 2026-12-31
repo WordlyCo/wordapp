@@ -93,7 +93,7 @@ async def create_user_on_first_login(
         )
 
 
-async def get_current_user(
+async def get_account(
     auth_id: str = Depends(get_auth_id),
     token: str = Depends(get_access_token),
     user_service: UserService = Depends(get_user_service),
@@ -102,6 +102,15 @@ async def get_current_user(
         return await user_service.get_user_by_auth_id(auth_id)
     except UserNotFoundError:
         return await create_user_on_first_login(auth_id, token, user_service)
+
+
+async def get_current_user(user: User = Depends(get_account)) -> User:
+    # Suspended players can still delete their account, which uses get_account.
+    if user.suspended_at:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="This account is suspended"
+        )
+    return user
 
 
 async def require_admin(x_admin_key: Optional[str] = Header(default=None)) -> None:

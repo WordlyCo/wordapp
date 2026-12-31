@@ -2,6 +2,7 @@ import pytz
 from pydantic import EmailStr, BaseModel, ConfigDict, Field, field_validator
 from typing import Optional
 from datetime import datetime
+from app.services.text_filter import is_offensive
 from .base import BaseEntity, CamelModel
 
 # User Stats
@@ -92,6 +93,7 @@ class User(BaseEntity):
     bio: Optional[str] = None
     user_stats: Optional[FullUserStats] = None
     preferences: Optional[UserPreferences] = None
+    suspended_at: Optional[datetime] = Field(None, exclude=True)
     model_config = ConfigDict(from_attributes=True)
 
 
@@ -135,6 +137,13 @@ class ProfileUpdate(CamelModel):
     last_name: Optional[str] = Field(None, max_length=50)
     bio: Optional[str] = Field(None, max_length=255)
     preferences: Optional[UserPreferencesUpdate] = None
+
+    @field_validator("username")
+    @classmethod
+    def friendly_username(cls, value: Optional[str]) -> Optional[str]:
+        if value is not None and is_offensive(value):
+            raise ValueError("Please choose a different username")
+        return value
 
 
 class LoginRequest(CamelModel):

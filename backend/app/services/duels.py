@@ -19,6 +19,8 @@ from app.services.games import (
     today,
     word_stem,
 )
+from app.services.safety import hidden
+from app.services.text_filter import is_offensive
 from app.services.users import UserService, get_user_service
 
 WIN_REWARD = 5
@@ -26,7 +28,7 @@ DRAW_REWARD = 2
 GOOD_SCORE = 60
 SHOWN = 20
 
-DUEL_QUERY = """
+DUEL_QUERY = f"""
     SELECT d.id, d.finished_at, d.word_id, w.word, w.part_of_speech, w.definition,
         u.username AS opponent, u.id AS opponent_id,
         m.sentence AS my_sentence, m.score AS my_score, m.reason AS my_reason,
@@ -37,7 +39,7 @@ DUEL_QUERY = """
         CASE WHEN d.challenger_id = $1 THEN d.opponent_id ELSE d.challenger_id END
     LEFT JOIN duel_sentences m ON m.duel_id = d.id AND m.user_id = $1
     LEFT JOIN duel_sentences t ON t.duel_id = d.id AND t.user_id = u.id
-    WHERE $1 IN (d.challenger_id, d.opponent_id)
+    WHERE $1 IN (d.challenger_id, d.opponent_id) AND NOT {hidden('u.id')}
 """
 
 
@@ -146,6 +148,8 @@ class DuelService:
         stem = re.escape(word_stem(duel["word"]))
         if not re.search(rf"\b{stem}", sentence, re.IGNORECASE):
             raise PlayerError(f'Your sentence needs the word "{duel["word"]}".')
+        if is_offensive(sentence):
+            raise PlayerError("Let's keep it friendly. Try another sentence.")
         await self._use_one_check(user_id)
 
         try:

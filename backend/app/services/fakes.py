@@ -11,6 +11,7 @@ from app.config.db import get_pool
 from app.models.games import FakeCard, FakeResult, WordToFake
 from app.services.friends import FRIEND_IDS
 from app.services.games import PlayerError, collect_word, pay, today, word_stem
+from app.services.text_filter import is_offensive
 from app.services.users import UserService, get_user_service
 
 CARDS_PER_ROUND = 10
@@ -122,6 +123,8 @@ class FakeService:
             fact=fact,
             definition=real,
             author=fake["username"] if fake else None,
+            author_id=fake["author_id"] if fake else None,
+            fake_id=fake["id"] if fake else None,
             reward=reward,
         )
 
@@ -153,6 +156,8 @@ class FakeService:
             raise PlayerError("That's the real meaning. Make one up!")
         if re.search(rf"\b{re.escape(word_stem(word['word']))}", text, re.IGNORECASE):
             raise PlayerError("Don't use the word itself.")
+        if is_offensive(text):
+            raise PlayerError("Let's keep it friendly. Try another one.")
         saved = await self.pool.execute(
             """INSERT INTO fake_definitions (word_id, author_id, definition)
             VALUES ($1, $2, $3) ON CONFLICT DO NOTHING""",

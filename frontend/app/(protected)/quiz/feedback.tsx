@@ -1,5 +1,4 @@
 import {
-  Button,
   Text,
   Divider,
   Chip,
@@ -698,38 +697,6 @@ const FeedbackScreen = () => {
             </Card.Content>
           </View>
         </Card>
-
-        {isCorrect && (
-          <Card
-            style={[styles.practiceCard, { backgroundColor: colors.surface }]}
-          >
-            <Card.Content>
-              <View style={styles.sentencePromptContainer}>
-                <Text
-                  variant="titleMedium"
-                  style={[styles.promptTitle, { color: colors.primary }]}
-                >
-                  Want to practice in a sentence?
-                </Text>
-                <View style={styles.sentencePromptButtons}>
-                  <Button
-                    mode="contained"
-                    onPress={() => {
-                      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                      console.log("WILL IMPLEMENT");
-                    }}
-                    style={styles.sentencePromptButton}
-                    buttonColor={colors.primary}
-                    contentStyle={{ height: 48 }}
-                    icon="pencil"
-                  >
-                    Practice Now
-                  </Button>
-                </View>
-              </View>
-            </Card.Content>
-          </Card>
-        )}
       </View>
 
       <Portal>
@@ -783,12 +750,6 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     elevation: 4,
   },
-  practiceCard: {
-    width: "100%",
-    borderRadius: 12,
-    marginBottom: 12,
-    elevation: 4,
-  },
   actionsCard: {
     width: "100%",
     borderRadius: 12,
@@ -817,24 +778,6 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     flex: 1,
     elevation: 2,
-  },
-  sentencePromptContainer: {
-    marginVertical: 8,
-  },
-  sentencePromptButtons: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    marginTop: 16,
-  },
-  sentencePromptButton: {
-    flex: 1,
-    borderRadius: 24,
-    elevation: 2,
-  },
-  promptTitle: {
-    textAlign: "center",
-    marginBottom: 4,
-    fontWeight: "bold",
   },
   summaryCard: {
     padding: 16,

@@ -25,8 +25,13 @@ export type FakeResult = {
   definition: string;
   /** The friend who wrote the fake. */
   author: string | null;
+  authorId: number | null;
+  /** For reporting the fake. */
+  fakeId: number | null;
   reward: number;
 };
+
+export type ReportReason = "offensive" | "harassment" | "spam" | "other";
 
 export type ScoredSentence = {
   sentence: string;

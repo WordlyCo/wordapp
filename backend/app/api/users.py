@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from typing import List, Optional
-from app.middleware.auth import get_access_token, get_current_user
+from app.middleware.auth import get_access_token, get_account, get_current_user
 from app.models.list import WordList
 from app.models.user import (
     User,
@@ -100,7 +100,7 @@ async def replace_photo(
 
 @router.delete("/me")
 async def delete_signed_in_user(
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(get_account),
     token: str = Depends(get_access_token),
     user_service: UserService = Depends(get_user_service),
 ) -> Response[None]:
@@ -476,12 +476,13 @@ async def record_practice_session(
         )
 
 
-@router.get("/top-five-users", dependencies=[Depends(get_current_user)])
+@router.get("/top-five-users")
 async def get_top_five_users(
+    current_user: User = Depends(get_current_user),
     user_service: UserService = Depends(get_user_service),
 ) -> Response[List[TopFiveUsers]]:
     try:
-        top_users = await user_service.get_top_five_users()
+        top_users = await user_service.get_top_five_users(current_user.id)
         return Response(
             success=True,
             message="Top five users retrieved successfully",

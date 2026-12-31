@@ -35,8 +35,7 @@ export default function WelcomeScreen() {
           />
 
           <Text variant="bodyMedium" style={styles.description}>
-            Join thousands of learners expanding their vocabulary every day with
-            fun, bite-sized exercises.
+            Grow your vocabulary every day with fun, bite-sized exercises.
           </Text>
 
           <View style={styles.buttonContainer}>

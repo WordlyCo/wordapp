@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, StyleSheet, ScrollView, Alert } from "react-native";
+import { View, StyleSheet, ScrollView, Linking } from "react-native";
 import { useRouter } from "expo-router";
 
 import { useAppTheme } from "@/src/contexts/ThemeContext";
@@ -11,13 +11,15 @@ import {
 } from "@/src/features/profile/components";
 import { CustomSnackbar } from "@/src/components/CustomSnackbar";
 
+/** The address in our privacy policy. */
+const CONTACT_EMAIL = "khachoyannver@gmail.com";
+
 const SettingsScreen = () => {
   const router = useRouter();
   const { colors } = useAppTheme();
   const logout = useStore((state) => state.logout);
   const preferences = useStore((state) => state.user?.preferences);
   const updatePreferences = useStore((state) => state.updatePreferences);
-  const setHasOnboarded = useStore((state) => state.setHasOnboarded);
   const [snackbarVisible, setSnackbarVisible] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
 
@@ -34,10 +36,10 @@ const SettingsScreen = () => {
       })
     );
 
-  const handleResetOnboarding = async () => {
-    await setHasOnboarded(false);
-    await logout();
-  };
+  const contactUs = () =>
+    Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=WordApp`).catch(() =>
+      showProblem(`Email us at ${CONTACT_EMAIL}`)
+    );
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -70,16 +72,21 @@ const SettingsScreen = () => {
               router.push("/(protected)/(tabs)/profile/privacy-policy")
             }
           />
+          <SettingButton
+            icon="block-helper"
+            title="Blocked players"
+            titleColor={colors.onSurface}
+            iconColor={colors.primary}
+            onPress={() => router.push("/(protected)/blocked")}
+          />
         </SettingSection>
 
         <SettingSection title="Support & About" colors={colors}>
           <SettingButton
-            icon="credit-card"
-            title="My Subscription"
+            icon="email-outline"
+            title="Contact us"
             titleColor={colors.onSurface}
-            onPress={() => {
-              Alert.alert("Coming soon!");
-            }}
+            onPress={contactUs}
             iconColor={colors.primary}
           />
         </SettingSection>
@@ -100,38 +107,6 @@ const SettingsScreen = () => {
         </SettingSection>
 
         <SettingSection title="Actions" colors={colors}>
-          <SettingButton
-            icon="flag"
-            title="Report a problem"
-            titleColor={colors.onSurface}
-            onPress={() => {
-              Alert.alert("Coming soon!");
-            }}
-            iconColor={colors.primary}
-          />
-
-          <SettingButton
-            icon="dev-to"
-            title="Diagnostics"
-            titleColor={colors.onSurface}
-            onPress={() => {
-              setSnackbarMessage("Long press to view diagnostics");
-              setSnackbarVisible(true);
-            }}
-            onLongPress={() => {
-              router.push("/diagnostics" as any);
-            }}
-            iconColor={colors.primary}
-          />
-
-          <SettingButton
-            icon="restart"
-            title="Reset Onboarding"
-            titleColor={colors.onSurface}
-            onPress={handleResetOnboarding}
-            iconColor={colors.tertiary}
-          />
-
           <SettingButton
             icon="logout"
             title="Log out"

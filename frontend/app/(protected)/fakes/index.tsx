@@ -2,6 +2,7 @@ import { callApi } from "@/lib/api";
 import { Confetti } from "@/src/components/Confetti";
 import { GameScreen, Loading } from "@/src/components/GameScreen";
 import { Mascot, MascotMood } from "@/src/components/Mascot";
+import { PlayerMenu } from "@/src/components/PlayerMenu";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
 import { FakeCard, FakeResult } from "@/src/types/games";
@@ -232,6 +233,14 @@ export default function FakeOrFactScreen() {
                   Really: {result.definition}
                 </Text>
               )}
+              {result.author && result.authorId && (
+                <View style={styles.menu}>
+                  <PlayerMenu
+                    player={{ id: result.authorId, username: result.author }}
+                    fakeId={result.fakeId}
+                  />
+                </View>
+              )}
             </View>
           ) : (
             <Text style={[styles.center, { color: colors.onSurfaceVariant }]}>
@@ -321,6 +330,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   result: { gap: 6 },
+  menu: { alignItems: "center" },
   verdict: { fontSize: 20, fontWeight: "800", textAlign: "center" },
   center: { textAlign: "center" },
   buttons: { flexDirection: "row", gap: 12, padding: 16 },

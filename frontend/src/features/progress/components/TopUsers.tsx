@@ -1,4 +1,6 @@
 import { photoUrl } from "@/lib/api";
+import { PlayerMenu } from "@/src/components/PlayerMenu";
+import { useStore } from "@/src/stores/store";
 import { TopFiveUser } from "@/src/types/user";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { ScrollView, StyleSheet, View } from "react-native";
@@ -16,6 +18,9 @@ export const TopUsers: React.FC<TopUsersProps> = ({
   isFetchingTopFiveUsers,
   colors,
 }) => {
+  const myId = useStore((state) => state.user?.id);
+  const fetchTopFiveUsers = useStore((state) => state.fetchTopFiveUsers);
+
   if (isFetchingTopFiveUsers) {
     return (
       <View style={styles.topUsersLoadingContainer}>
@@ -126,6 +131,14 @@ export const TopUsers: React.FC<TopUsersProps> = ({
                   </View>
                 </View>
               </View>
+              {Number(user.id) !== Number(myId) && (
+                <View style={styles.topUserMenu}>
+                  <PlayerMenu
+                    player={{ id: Number(user.id), username: user.username }}
+                    onBlocked={fetchTopFiveUsers}
+                  />
+                </View>
+              )}
             </Surface>
           </Animated.View>
         ))}
@@ -167,6 +180,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: "100%",
   },
+  topUserMenu: { position: "absolute", top: -6, right: -6 },
   topUserAvatar: {
     marginBottom: 8,
   },

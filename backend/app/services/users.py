@@ -19,6 +19,7 @@ from app.config.db import get_pool
 from fastapi import Depends
 from app.models.user import User, UserList, UserPreferences
 from app.services.lists import ListService, get_list_service
+from app.services.safety import hidden
 from app.models.list import WordList
 from typing import List, Optional
 from datetime import datetime, timedelta
@@ -114,6 +115,7 @@ class UserService:
                 bio=user_record["bio"],
                 created_at=user_record["created_at"],
                 updated_at=user_record["updated_at"],
+                suspended_at=user_record["suspended_at"],
             )
         except Exception as e:
             if isinstance(e, UserNotFoundError):
@@ -886,8 +888,8 @@ class UserService:
         except Exception as e:
             raise Exception(f"Error updating user preferences: {str(e)}")
 
-    async def get_top_five_users(self) -> List[TopFiveUsers]:
-        query = """
+    async def get_top_five_users(self, viewer_id: int) -> List[TopFiveUsers]:
+        query = f"""
             SELECT 
                 u.id,
                 u.username,
@@ -905,6 +907,7 @@ class UserService:
                 users u
             JOIN 
                 user_stats us ON u.id = us.user_id
+            WHERE NOT {hidden('u.id')}
             ORDER BY 
                 (us.total_words_learned * 0.4 + 
                  us.total_practice_time * 0.3 + 
@@ -913,7 +916,7 @@ class UserService:
         """
 
         try:
-            records = await self.pool.fetch(query)
+            records = await self.pool.fetch(query, viewer_id)
             result = []
 
             for record in records:

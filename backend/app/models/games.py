@@ -41,6 +41,8 @@ class FakeResult(CamelModel):
     fact: bool
     definition: str = Field(..., description="The real one")
     author: Optional[str] = Field(None, description="The friend who wrote the fake")
+    author_id: Optional[int] = None
+    fake_id: Optional[int] = Field(None, description="For reporting the fake")
     reward: int
 
 

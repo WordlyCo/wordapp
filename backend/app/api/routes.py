@@ -8,6 +8,7 @@ from app.api.duels import router as duels_routes
 from app.api.fakes import router as fakes_routes
 from app.api.friends import router as friends_routes
 from app.api.heist import router as heist_routes
+from app.api.safety import router as safety_routes
 
 api_router = APIRouter()
 
@@ -20,3 +21,4 @@ api_router.include_router(heist_routes, prefix="/heist", tags=["Word Heist"])
 api_router.include_router(friends_routes, prefix="/friends", tags=["Friends"])
 api_router.include_router(fakes_routes, prefix="/fakes", tags=["Fake or Fact"])
 api_router.include_router(duels_routes, prefix="/duels", tags=["Sentence Duel"])
+api_router.include_router(safety_routes, prefix="/safety", tags=["Player safety"])
