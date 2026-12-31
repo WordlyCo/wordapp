@@ -22,6 +22,8 @@ import { shuffleArray } from "@/lib/utils";
 import { useStore } from "@/src/stores/store";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { router } from "expo-router";
+import { Loading } from "@/src/components/GameScreen";
+import { NO_QUIZ } from "@/src/stores/slice";
 import { Word } from "@/src/types/words";
 import { DIFFICULTY_LEVELS } from "@/src/stores/enums";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -35,6 +37,7 @@ const QuestionScreen: React.FC = () => {
 
   const quizWords = useStore((state) => state.quizWords);
   const quizWordsError = useStore((state) => state.quizWordsError);
+  const fetchDailyQuiz = useStore((state) => state.fetchDailyQuiz);
   const quizStats = useStore((state) => state.quizStats);
   const setQuizStats = useStore((state) => state.setQuizStats);
   const currentIndex = useStore((state) => state.quizStats.currentIndex);
@@ -84,6 +87,10 @@ const QuestionScreen: React.FC = () => {
       ]).start();
     }
   }, [currentWord, currentIndex, setRandomizedOptions]);
+
+  if (quizWordsError && quizWordsError !== NO_QUIZ) {
+    return <Loading error={quizWordsError} onRetry={fetchDailyQuiz} />;
+  }
 
   if (quizWordsError) {
     return (

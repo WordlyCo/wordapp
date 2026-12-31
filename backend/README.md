@@ -18,11 +18,11 @@ docker-compose up -d
 alembic upgrade head
 ```
 
-#### Load the starter word lists:
+#### Load the word bank:
 ```bash
 python -m app.seed
 ```
-They live in `app/content/starter.json`. Edit that file and run the command again to add or fix words. The Docker image does this every time it starts.
+They live in `app/content/words`, one file per level from 1 (easiest) to 10, plus the first lists in `app/content/starter.json`. The format is described in `app/content/bank.py`. Edit them and run the command again to add or fix words; the questions are made for you. The Docker image does this every time it starts.
 
 ### Step 3: Run the FastAPI server
 ```bash

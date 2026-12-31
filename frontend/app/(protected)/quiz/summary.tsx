@@ -4,6 +4,7 @@ import { useStore } from "@/src/stores/store";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import React, { useEffect, useRef, useState } from "react";
 import { router } from "expo-router";
+import { LevelCard } from "@/src/features/levels/components/LevelCard";
 import { DIFFICULTY_LEVELS } from "@/src/stores/enums";
 import * as Haptics from "expo-haptics";
 
@@ -56,6 +57,10 @@ const SummaryScreen = () => {
   const answerResults = useStore((state) => state.quizStats.answerResults);
   const userStats = useStore((state) => state.user?.userStats);
   const updatePracticeTime = useStore((state) => state.updatePracticeTime);
+  const level = useStore((state) => state.level);
+  const fetchLevel = useStore((state) => state.fetchLevel);
+  const [levelBefore] = useState(level?.level);
+  const movedUp = !!level && !!levelBefore && level.level > levelBefore;
   const [diamondsEarned, setDiamondsEarned] = useState(0);
   const [streakUpdated, setStreakUpdated] = useState(false);
   const [initialStreak, setInitialStreak] = useState(0);
@@ -71,6 +76,7 @@ const SummaryScreen = () => {
   );
 
   useEffect(() => {
+    fetchLevel();
     if (totalTime > 0) {
       const practiceMinutes = Math.ceil(totalTime / 60);
       updatePracticeTime(practiceMinutes);
@@ -237,7 +243,7 @@ const SummaryScreen = () => {
                 variant="headlineMedium"
                 style={[styles.summaryTitle, { color: colors.onSurface }]}
               >
-                Quiz Complete!
+                {movedUp ? `Level ${level.level}!` : "Quiz Complete!"}
               </Text>
 
               <View style={styles.scoreCircleContainer}>
@@ -355,6 +361,8 @@ const SummaryScreen = () => {
                   </View>
                 </Animated.View>
               </View>
+
+              {level && <LevelCard level={level} />}
 
               <View style={styles.actionButtons}>
                 <Button

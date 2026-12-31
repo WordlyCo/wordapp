@@ -17,13 +17,25 @@
       "description": "Words for school and exams",
       "icon_name": "school",
       "accent_color": "#6460CD"
+    },
+    {
+      "name": "Travel",
+      "description": "Words for getting around",
+      "icon_name": "airplane",
+      "accent_color": "#4A90D9"
+    },
+    {
+      "name": "Health",
+      "description": "Words for body and mind",
+      "icon_name": "heart-pulse",
+      "accent_color": "#E2725B"
     }
   ],
   "lists": [
     {
       "name": "Everyday Upgrades",
       "description": "Simple swaps for words you already use every day.",
-      "difficulty_level": "beginner",
+      "level": 3,
       "icon_name": "coffee",
       "categories": [
         "Everyday"
@@ -483,7 +495,7 @@
     {
       "name": "Feelings and Moods",
       "description": "Say exactly how you feel.",
-      "difficulty_level": "beginner",
+      "level": 3,
       "icon_name": "emoticon-outline",
       "categories": [
         "Everyday"
@@ -942,7 +954,7 @@
     {
       "name": "Words for Work",
       "description": "Sound clear and confident in meetings and emails.",
-      "difficulty_level": "intermediate",
+      "level": 6,
       "icon_name": "briefcase",
       "categories": [
         "Work"
@@ -1397,7 +1409,7 @@
     {
       "name": "Academic Essentials",
       "description": "Words that turn up again and again in textbooks and exams.",
-      "difficulty_level": "intermediate",
+      "level": 5,
       "icon_name": "school",
       "categories": [
         "Study"
@@ -1853,7 +1865,7 @@
     {
       "name": "Describing People",
       "description": "Go beyond \"nice\" and \"mean\".",
-      "difficulty_level": "intermediate",
+      "level": 6,
       "icon_name": "account-group",
       "categories": [
         "Everyday"
@@ -2314,7 +2326,7 @@
     {
       "name": "Rare and Wonderful",
       "description": "Less common words that are a pleasure to know.",
-      "difficulty_level": "advanced",
+      "level": 9,
       "icon_name": "star-four-points",
       "categories": [
         "Study"

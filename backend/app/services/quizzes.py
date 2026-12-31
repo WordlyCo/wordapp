@@ -59,29 +59,48 @@ class QuizService:
             raise Exception(f"Error fetching random quizzes by word_ids: {str(e)}")
 
     async def get_daily_words_with_quizzes(self, user_id: int) -> List[Dict[str, Any]]:
+        # Reviews first, at growing intervals, but at most half of a session.
+        # Then new words: from the player's own lists, and from the word bank at
+        # their level or harder. Easier words only come from lists they chose.
         query_word_ids = """
-        WITH RankedWords AS (
-            SELECT 
-                w.id,
-                wp.recognition_mastery_score,
-                wp.updated_at,
-                CASE 
-                    WHEN wp.recognition_mastery_score BETWEEN 1 AND 3 THEN 1
-                    WHEN wp.recognition_mastery_score < 3 THEN 2
-                    ELSE 3
-                END as priority
-            FROM words w
-            JOIN word_progress wp ON w.id = wp.word_id
-            JOIN list_words lw ON w.id = lw.word_id
-            JOIN user_lists ul ON ul.list_id = lw.list_id
-            WHERE wp.user_id = $1
-            AND ul.user_id = $1
-            AND wp.recognition_mastery_score <= 4  -- THRESHOLD FOR WORDS TO BE PRACTICED
+        WITH me AS (
+            SELECT COALESCE(word_level, 1) AS level, daily_word_goal AS goal
+            FROM user_preferences WHERE user_id = $1
+        ), candidates AS (
+            SELECT w.id, w.level, me.level AS my_level, me.goal, p.updated_at,
+                CASE
+                    WHEN p.word_id IS NULL THEN 'bank'
+                    WHEN p.practice_count = 0 AND w.level < me.level THEN 'easy'
+                    WHEN p.practice_count = 0 THEN 'listed'
+                    WHEN p.updated_at <= CURRENT_TIMESTAMP - INTERVAL '1 day'
+                        * (ARRAY[0, 1, 3, 7, 14])[p.recognition_mastery_score + 1]
+                        THEN 'due'
+                    ELSE 'resting'
+                END AS kind
+            FROM me CROSS JOIN words w
+            LEFT JOIN word_progress p ON p.word_id = w.id AND p.user_id = $1
+            WHERE EXISTS (SELECT 1 FROM quizzes q WHERE q.word_id = w.id)
+              AND (p.recognition_mastery_score <= 4
+                OR p.word_id IS NULL AND w.level >= me.level)
+        ), ranked AS (
+            SELECT *, ROW_NUMBER() OVER (
+                PARTITION BY kind
+                ORDER BY CASE WHEN kind = 'bank' THEN level END,
+                    CASE WHEN kind <> 'bank' THEN updated_at END, RANDOM()
+            ) AS place
+            FROM candidates
         )
-        SELECT DISTINCT id, priority, updated_at
-        FROM RankedWords
-        ORDER BY priority, updated_at ASC
-        LIMIT $2;  
+        SELECT id FROM ranked
+        ORDER BY CASE
+            WHEN kind = 'due' AND place <= CEIL(goal / 2.0) THEN 1
+            WHEN kind = 'easy' AND place <= CEIL(goal / 5.0) THEN 2
+            WHEN kind = 'listed' THEN 3
+            WHEN kind = 'bank' THEN 4
+            WHEN kind = 'due' THEN 5
+            WHEN kind = 'easy' THEN 6
+            ELSE 7
+        END, place
+        LIMIT (SELECT goal FROM me)
         """
 
         query_words = """
@@ -104,24 +123,8 @@ class QuizService:
         WHERE user_id = $1 AND word_id = ANY($2)
         """
 
-        daily_word_goal_query = """
-        SELECT daily_word_goal FROM user_preferences WHERE user_id = $1
-        """
-
         try:
-            daily_word_goal_record = await self.pool.fetchrow(
-                daily_word_goal_query, user_id
-            )
-            daily_word_goal = (
-                daily_word_goal_record["daily_word_goal"]
-                if daily_word_goal_record
-                else 5
-            )
-
-            word_records = await self.pool.fetch(
-                query_word_ids, user_id, daily_word_goal
-            )
-
+            word_records = await self.pool.fetch(query_word_ids, user_id)
             word_ids = [record["id"] for record in word_records]
 
             if not word_ids:

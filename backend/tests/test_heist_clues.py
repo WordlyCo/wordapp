@@ -1,21 +1,18 @@
-import json
 import re
-from pathlib import Path
 
 import pytest
 
+from app.content.bank import read_content
 from app.models.word import Word
 from app.services.heist import hide_word, make_clues
 
-CONTENT = Path(__file__).parent.parent / "app" / "content" / "starter.json"
-WORDS = [w for li in json.loads(CONTENT.read_text())["lists"] for w in li["words"]]
+WORDS = [w for word_list in read_content()["lists"] for w in word_list["words"]]
 
 
 @pytest.mark.parametrize("entry", WORDS, ids=lambda w: w["word"])
 def test_starter_clues_never_give_the_word_away(entry):
     clues = make_clues(Word(**{**entry, "difficulty_level": "beginner", "quizzes": []}))
-    assert [c.kind for c in clues] == [
-        "opposite",
+    assert [c.kind for c in clues] == ["opposite"] * bool(entry["antonyms"]) + [
         "similar",
         "sentence",
         "meaning",
@@ -23,7 +20,7 @@ def test_starter_clues_never_give_the_word_away(entry):
     ]
     shown = " ".join(c.text for c in clues)
     assert not re.search(rf"\b{entry['word'][:-1]}", shown, re.IGNORECASE)
-    assert "_____" in clues[2].text
+    assert "_____" in next(c.text for c in clues if c.kind == "sentence")
 
 
 @pytest.mark.parametrize("form", ["cite", "Cites", "cited", "citing"])

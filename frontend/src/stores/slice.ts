@@ -2,6 +2,7 @@ import { HAS_ONBOARDED_KEY } from "@/constants";
 import { authFetch, callApi } from "@/lib/api";
 import { clearSession, signOut } from "@/lib/session";
 import { Heist } from "@/src/types/heist";
+import { Level } from "@/src/types/levels";
 import { WordList, WordListCategory } from "@/src/types/lists";
 import {
   TopFiveUser,
@@ -14,6 +15,9 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { File } from "expo-file-system";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import { StateCreator } from "zustand";
+
+/** The server had nothing to practice. */
+export const NO_QUIZ = "No daily quiz found";
 
 type QuizStats = {
   currentIndex: number;
@@ -46,6 +50,7 @@ const signedOutState = {
   quizWords: [],
   heist: null,
   heistError: null,
+  level: null,
 };
 
 export interface WordAppSlice {
@@ -140,6 +145,10 @@ export interface WordAppSlice {
   /** Pass "" for the next clue. Returns a message if it didn't count. */
   guessHeist: (guess: string) => Promise<string | null>;
 
+  // LEVEL
+  level: Level | null;
+  fetchLevel: () => Promise<void>;
+
   // User lists state
   isFetchingUserLists: boolean;
 }
@@ -166,6 +175,13 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
         await get().fetchHeist();
       }
       return error;
+    },
+
+    // LEVEL
+    level: null,
+    fetchLevel: async () => {
+      const { data } = await callApi<Level>("/levels/me");
+      if (data) set({ level: data });
     },
 
     // USER
@@ -781,14 +797,14 @@ export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
         const payload = data.payload;
 
         if (!success) {
-          set({ quizWordsError: "No daily quiz found" });
+          set({ quizWordsError: NO_QUIZ });
           return;
         }
 
         set({ quizWords: payload });
       } catch (error) {
         console.error("Error fetching daily quiz:", error);
-        set({ quizWordsError: "Error fetching daily quiz" });
+        set({ quizWordsError: "Couldn't connect. Please try again." });
       } finally {
         set({ isFetchingDailyQuiz: false });
       }

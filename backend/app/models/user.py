@@ -61,6 +61,8 @@ class UserPreferences(BaseEntity):
     time_zone: str = "America/Los_Angeles"
     theme: str = "light"
     profile_background_color: Optional[str] = None
+    # Empty until they take or skip the level check.
+    word_level: Optional[int] = None
 
 
 class UserPreferencesUpdate(CamelModel):
