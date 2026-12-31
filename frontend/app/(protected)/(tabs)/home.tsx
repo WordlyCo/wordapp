@@ -10,6 +10,7 @@ import {
   DailyProgress,
   LearningInsights,
 } from "@/src/features/home/components";
+import { HeistCard } from "@/src/features/heist/components/HeistCard";
 import { useStore } from "@/src/stores/store";
 import { usePulsate } from "@/src/hooks/usePulsate";
 
@@ -51,6 +52,7 @@ export default function HomeScreen() {
           isLoading={isFetchingUser}
           pulsate={pulsate}
         />
+        <HeistCard />
         <DailyProgress
           wordsLearned={userStats?.dailyProgress.wordsPracticed ?? 0}
           totalWordsGoal={userStats?.dailyProgress.dailyWordGoal ?? 0}

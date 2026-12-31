@@ -3,6 +3,7 @@ import { View, StyleSheet, Dimensions } from "react-native";
 import { Text } from "react-native-paper";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import Animated from "react-native-reanimated";
+import { StreakFlame } from "@/src/components/StreakFlame";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 
 interface LearningInsightsProps {
@@ -36,8 +37,12 @@ const LearningInsights: React.FC<LearningInsightsProps> = ({
         <InsightItem
           label="Streak"
           value={streak !== 1 ? `${streak} days` : `1 day`}
-          icon="fire"
-          iconColor={colors.streak || colors.tertiary}
+          icon={
+            <StreakFlame
+              streak={streak}
+              color={colors.streak || colors.tertiary}
+            />
+          }
           colors={colors}
         />
 
@@ -72,7 +77,7 @@ const LearningInsights: React.FC<LearningInsightsProps> = ({
 interface InsightItemProps {
   label: string;
   value: string;
-  icon?: string;
+  icon?: string | React.ReactElement;
   iconColor?: string;
   colors: any;
 }
@@ -86,14 +91,17 @@ const InsightItem: React.FC<InsightItemProps> = ({
 }) => {
   return (
     <View style={styles.insightItem}>
-      {icon && (
-        <MaterialCommunityIcons
-          name={icon as any}
-          size={20}
-          color={iconColor || colors.primary}
-          style={styles.insightIcon}
-        />
-      )}
+      <View style={styles.insightIcon}>
+        {typeof icon !== "string" ? (
+          icon
+        ) : (
+          <MaterialCommunityIcons
+            name={icon as any}
+            size={20}
+            color={iconColor || colors.primary}
+          />
+        )}
+      </View>
       <Text style={[styles.insightLabel, { color: colors.onSurfaceVariant }]}>
         {label}
       </Text>
@@ -134,10 +142,12 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   insightIcon: {
+    height: 34,
+    justifyContent: "flex-end",
     marginBottom: 4,
   },
   insightLabel: {
-    fontSize: 13,
+    fontSize: 12,
     textAlign: "center",
   },
   insightValue: {

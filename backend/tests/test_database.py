@@ -4,10 +4,12 @@ Set TEST_DATABASE_URL to run them. The database is erased.
 """
 
 import asyncio
+import json
 import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
 from urllib.parse import urlparse
 
 import asyncpg
@@ -17,6 +19,7 @@ from fastapi.testclient import TestClient
 from app import seed
 from app.config.env import env
 from app.main import app
+from app.services import heist as heist_service
 from app.services.cognito import CognitoRejectedError, CognitoUnavailableError
 from tests.helpers import ADMIN_KEY, signed_in
 from tests.test_photos import JPEG, PNG, s3  # noqa: F401
@@ -57,7 +60,8 @@ def schema():
 @pytest.fixture
 def api(schema, cognito, monkeypatch):
     sql(
-        "TRUNCATE users, words, lists, categories, word_progress RESTART IDENTITY CASCADE"
+        "TRUNCATE users, words, lists, categories, word_progress, daily_words "
+        "RESTART IDENTITY CASCADE"
     )
     monkeypatch.setattr(env, "database_url", URL)
     with TestClient(app, raise_server_exceptions=False) as client:
@@ -338,3 +342,113 @@ def test_migration_keeps_users_and_can_be_undone(schema):
         alembic("upgrade", "head")
     assert sql("SELECT auth_id FROM users")[0]["auth_id"] == "old"
     assert scores() == {"a": 4}
+
+
+# Word Heist
+
+
+@pytest.fixture
+def heist_word(api):
+    """The only word there is, so it is today's. It has all five clues."""
+    body = {
+        "word": "brief",
+        "definition": "lasting only a short time",
+        "difficultyLevel": "beginner",
+        "examples": ["We had a brief chat."],
+        "synonyms": ["short"],
+        "antonyms": ["long"],
+    }
+    api.post("/api/v1/words/", json=body, headers={"X-Admin-Key": ADMIN_KEY})
+    return "brief"
+
+
+def heist(api, user="ada"):
+    return api.get("/api/v1/heist/today", headers=signed_in(user)).json()
+
+
+def guess(api, word, user="ada", day=None):
+    body = {"day": day or str(heist_service.today()), "guess": word}
+    return api.post("/api/v1/heist/guess", json=body, headers=signed_in(user)).json()
+
+
+def test_heist_starts_with_one_clue_and_hides_the_word(api, heist_word):
+    reply = heist(api)
+    assert [c["kind"] for c in reply["payload"]["clues"]] == ["opposite"]
+    assert reply["payload"]["nextReward"] == 10
+    assert reply["payload"]["word"] is None
+    assert "brief" not in json.dumps(reply)
+
+
+def test_wrong_guess_and_pass_each_reveal_a_clue(api, heist_word):
+    assert len(guess(api, "tiny")["payload"]["clues"]) == 2
+    third = guess(api, "")["payload"]
+    assert (len(third["clues"]), third["guesses"]) == (3, ["tiny", ""])
+    solved = guess(api, "  BRIEF ")["payload"]
+    assert (solved["solved"], solved["reward"], solved["solvers"]) == (True, 6, 1)
+    assert solved["word"]["word"] == "brief"
+    assert heist(api)["payload"] == solved
+
+
+def test_solving_pays_once_and_adds_the_word_to_the_collection(api, heist_word):
+    heist(api)
+    with ThreadPoolExecutor(6) as threads:
+        replies = list(threads.map(lambda _: guess(api, "brief"), range(6)))
+    assert [r["success"] for r in replies].count(True) == 1
+    stats = sql("SELECT diamonds, current_streak FROM user_stats")
+    assert [tuple(s) for s in stats] == [(10, 1)]
+    cards = sql("SELECT usage_mastery_score, practice_count FROM word_progress")
+    assert [tuple(c) for c in cards] == [(1, 1)]
+
+
+def test_running_out_of_clues_ends_the_round_without_a_reward(api, heist_word):
+    for word in ["a", "b", "c", "d"]:
+        assert not guess(api, word)["payload"]["finished"]
+    lost = guess(api, "e")["payload"]
+    assert (lost["finished"], lost["solved"], lost["reward"]) == (True, False, 0)
+    assert lost["word"]["word"] == "brief"
+    assert not guess(api, "brief")["success"]
+    assert sql("SELECT diamonds FROM user_stats")[0]["diamonds"] == 0
+
+
+def test_a_repeated_guess_costs_nothing(api, heist_word):
+    guess(api, "tiny")
+    assert guess(api, "Tiny")["message"] == "You already tried that word."
+    assert len(heist(api)["payload"]["clues"]) == 2
+
+
+def test_heist_never_lowers_a_mastered_word(api, heist_word):
+    heist(api)
+    sql(
+        """INSERT INTO word_progress (user_id, word_id, recognition_mastery_score,
+        usage_mastery_score, practice_count, success_count) VALUES (1, 1, 5, 5, 9, 9)"""
+    )
+    guess(api, "brief")
+    assert sql("SELECT usage_mastery_score AS s FROM word_progress")[0]["s"] == 5
+
+
+def test_everyone_gets_the_same_word_and_it_changes_each_day(
+    api, lists, cognito, monkeypatch
+):
+    def play_until_the_end(user):
+        reply = heist(api, user)["payload"]
+        while not reply["finished"]:
+            reply = guess(api, "", user)["payload"]
+        return reply["word"]["word"]
+
+    first = play_until_the_end("ada")
+    cognito.attributes["email"] = "bob@example.com"
+    assert play_until_the_end("bob") == first
+    yesterday = str(heist_service.today())
+    monkeypatch.setattr(
+        heist_service, "today", lambda: date.fromisoformat(yesterday) + timedelta(1)
+    )
+    assert "new word" in guess(api, "x", day=yesterday)["message"].lower()
+    assert play_until_the_end("ada") != first
+
+
+def test_heist_without_any_words_is_explained(api):
+    assert heist(api)["errorCode"] == "NOT_FOUND"
+
+
+def test_heist_needs_a_login(api):
+    assert api.get("/api/v1/heist/today").status_code == 403

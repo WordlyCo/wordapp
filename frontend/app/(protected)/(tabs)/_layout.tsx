@@ -63,7 +63,7 @@ export default function AppLayout() {
                 iconName = "book";
                 break;
               case "progress":
-                iconName = "chart-line-stacked";
+                iconName = "cards";
                 break;
               case "bank":
                 iconName = "bank";
@@ -169,7 +169,7 @@ export default function AppLayout() {
         <Tabs.Screen
           name="progress"
           options={{
-            title: "Progress",
+            title: "Collection",
             headerShown: true,
             headerTitle: () => (
               <Animated.View
@@ -178,7 +178,7 @@ export default function AppLayout() {
               >
                 <View style={styles.headerIconContainer}>
                   <MaterialCommunityIcons
-                    name="chart-line-stacked"
+                    name="cards"
                     size={24}
                     color={dark ? colors.onSurface : colors.primary}
                   />
@@ -189,7 +189,7 @@ export default function AppLayout() {
                     { color: dark ? colors.onSurface : colors.primary },
                   ]}
                 >
-                  Progress
+                  Collection
                 </Text>
               </Animated.View>
             ),

@@ -1,9 +1,11 @@
 import { TopUsers } from "@/src/features/progress/components/TopUsers";
-import { WordProgressCard } from "@/src/features/progress/components/WordProgressCard";
+import { WordCard } from "@/src/features/progress/components/WordCard";
+import { cardPoints } from "@/src/features/progress/level";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { useStore } from "@/src/stores/store";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import React, { useEffect, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import React, { useCallback, useState } from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import {
   ActivityIndicator,
@@ -28,7 +30,7 @@ type SortOption =
   | "difficulty_desc";
 
 const HEADER_HEIGHT = 150; // Height of search + filter section
-const PER_PAGE = 10;
+const PER_PAGE = 12;
 
 export default function ProgressScreen() {
   const { colors } = useAppTheme();
@@ -48,10 +50,12 @@ export default function ProgressScreen() {
 
   const scrollY = useSharedValue(0);
 
-  useEffect(() => {
-    fetchProgressWords(page, PER_PAGE);
-    fetchTopFiveUsers();
-  }, [page, sortBy]);
+  useFocusEffect(
+    useCallback(() => {
+      fetchProgressWords(page, PER_PAGE);
+      fetchTopFiveUsers();
+    }, [page, fetchProgressWords, fetchTopFiveUsers])
+  );
 
   const scrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
@@ -99,15 +103,9 @@ export default function ProgressScreen() {
     return [...filtered].sort((a, b) => {
       switch (sortBy) {
         case "mastery_asc":
-          return (
-            (a.wordProgress?.recognitionMasteryScore || 0) -
-            (b.wordProgress?.recognitionMasteryScore || 0)
-          );
+          return cardPoints(a) - cardPoints(b);
         case "mastery_desc":
-          return (
-            (b.wordProgress?.recognitionMasteryScore || 0) -
-            (a.wordProgress?.recognitionMasteryScore || 0)
-          );
+          return cardPoints(b) - cardPoints(a);
         case "difficulty_asc":
           return (
             difficultyValue(a.difficultyLevel) -
@@ -134,7 +132,7 @@ export default function ProgressScreen() {
     return sortBy === filter;
   };
 
-  if (isFetchingProgressWords) {
+  if (isFetchingProgressWords && progressWords.length === 0) {
     return (
       <View
         style={[
@@ -331,9 +329,9 @@ export default function ProgressScreen() {
 
       <Animated.FlatList
         data={filteredAndSortedWords}
-        renderItem={({ item, index }) => (
-          <WordProgressCard item={item} index={index} colors={colors} />
-        )}
+        numColumns={2}
+        columnWrapperStyle={styles.cardRow}
+        renderItem={({ item }) => <WordCard item={item} />}
         keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={[
           styles.listContainer,
@@ -387,6 +385,10 @@ export default function ProgressScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  cardRow: {
+    gap: 12,
+    paddingHorizontal: 16,
   },
   headerContainer: {
     paddingHorizontal: 16,

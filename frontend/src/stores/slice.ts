@@ -1,6 +1,7 @@
 import { HAS_ONBOARDED_KEY } from "@/constants";
 import { authFetch } from "@/lib/api";
 import { clearSession, signOut } from "@/lib/session";
+import { Heist } from "@/src/types/heist";
 import { WordList, WordListCategory } from "@/src/types/lists";
 import {
   TopFiveUser,
@@ -31,6 +32,8 @@ export type ProfileChanges = {
   preferences?: Partial<UserPreferences>;
 };
 
+const CONNECTION_PROBLEM = "Couldn't connect. Please try again.";
+
 /** Everything that belongs to one person, and must go when they sign out. */
 const signedOutState = {
   user: null,
@@ -43,6 +46,8 @@ const signedOutState = {
   userLists: [],
   progressWords: [],
   quizWords: [],
+  heist: null,
+  heistError: null,
 };
 
 export interface WordAppSlice {
@@ -130,12 +135,56 @@ export interface WordAppSlice {
   updatePracticeTime: (minutes: number) => void;
   updateAccuracy: (correct: boolean) => void;
 
+  // WORD HEIST
+  heist: Heist | null;
+  heistError: string | null;
+  fetchHeist: () => Promise<void>;
+  /** Pass "" for the next clue. Returns a message if it didn't count. */
+  guessHeist: (guess: string) => Promise<string | null>;
+
   // User lists state
   isFetchingUserLists: boolean;
 }
 
 export const createWordAppSlice: StateCreator<WordAppSlice> = (set, get) => {
   return {
+    // WORD HEIST
+    heist: null,
+    heistError: null,
+    fetchHeist: async () => {
+      try {
+        const response = await authFetch("/heist/today");
+        const data = await response.json();
+        if (data.success) {
+          set({ heist: data.payload, heistError: null });
+        } else {
+          set({ heistError: data.message ?? CONNECTION_PROBLEM });
+        }
+      } catch {
+        set({ heistError: CONNECTION_PROBLEM });
+      }
+    },
+    guessHeist: async (guess) => {
+      const heist = get().heist;
+      if (!heist) return CONNECTION_PROBLEM;
+      try {
+        const response = await authFetch("/heist/guess", {
+          method: "POST",
+          body: JSON.stringify({ day: heist.day, guess }),
+        });
+        const data = await response.json();
+        if (data.success) {
+          set({ heist: data.payload });
+          return null;
+        }
+        // The day may have changed, or this round ended on another phone.
+        await get().fetchHeist();
+        return data.message ?? CONNECTION_PROBLEM;
+      } catch {
+        return CONNECTION_PROBLEM;
+      }
+    },
+
     // USER
     user: null,
     isFetchingUser: false,

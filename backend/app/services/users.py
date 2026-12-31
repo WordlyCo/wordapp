@@ -430,7 +430,7 @@ class UserService:
                     progress_data.success_count or 0,
                     progress_data.number_of_times_to_practice or 5,
                 )
-                await self._update_user_streak(user_id)
+                await self.update_user_streak(user_id)
                 return WordProgress(**new_record)
 
             update_fields = []
@@ -475,13 +475,13 @@ class UserService:
             """
 
             updated_record = await self.pool.fetchrow(update_query, *params)
-            await self._update_user_streak(user_id)
+            await self.update_user_streak(user_id)
             return WordProgress(**updated_record)
 
         except Exception as e:
             raise Exception(f"Error updating word progress: {str(e)}")
 
-    async def _update_user_streak(self, user_id: int) -> None:
+    async def update_user_streak(self, user_id: int) -> None:
         """Internal method to update user streak based on activity."""
         stats_query = """
             SELECT * FROM user_stats
@@ -560,7 +560,7 @@ class UserService:
             )
 
         except Exception as e:
-            print(f"Error in _update_user_streak: {str(e)}")
+            print(f"Error in update_user_streak: {str(e)}")
             raise Exception(f"Error updating user streak: {str(e)}")
 
     async def get_word_progress(
