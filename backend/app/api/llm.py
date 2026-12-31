@@ -1,12 +1,13 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from openai import OpenAI
 from app.config.env import env
+from app.middleware.auth import get_current_user
 import os
 from typing import Optional
 import json
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(get_current_user)])
 client = OpenAI(api_key=env.openai_api_key)
 
 
@@ -33,7 +34,7 @@ def clean_json_response(json_string: str):
 
 
 @router.post("/check-sentence", response_model=SentenceCheckResponse)
-async def check_sentence(request: SentenceCheckRequest):
+def check_sentence(request: SentenceCheckRequest):
     try:
         response = client.chat.completions.create(
             messages=[
@@ -75,4 +76,5 @@ async def check_sentence(request: SentenceCheckRequest):
         return json_response
 
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        print(f"Sentence check failed: {e}")
+        raise HTTPException(status_code=500, detail="Could not check the sentence")

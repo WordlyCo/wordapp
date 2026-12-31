@@ -45,6 +45,8 @@ class HTTPSRedirectMiddleware(BaseHTTPMiddleware):
 
 
 if env.is_production():
+    if not env.clerk_issuer:
+        raise RuntimeError("CLERK_ISSUER must be set in production")
     app.add_middleware(HTTPSRedirectMiddleware)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts)
 

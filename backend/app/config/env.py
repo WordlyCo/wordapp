@@ -12,6 +12,7 @@ class Env(BaseSettings):
     )
     clerk_jwks_url: Optional[str] = Field(default=None, env="CLERK_JWKS_URL")
     clerk_issuer: Optional[str] = Field(default=None, env="CLERK_ISSUER")
+    admin_api_key: Optional[str] = Field(default=None, env="ADMIN_API_KEY")
     allowed_hosts: str = Field(default="", env="ALLOWED_HOSTS")
     allowed_origins: str = Field(default="", env="ALLOWED_ORIGINS")
 
@@ -25,6 +26,21 @@ class Env(BaseSettings):
 
     def is_production(self) -> bool:
         return self.env.lower() == "production"
+
+    def get_clerk_jwks_url(self) -> Optional[str]:
+        if self.clerk_jwks_url:
+            return self.clerk_jwks_url
+        if self.clerk_issuer:
+            return f"{self.clerk_issuer.rstrip('/')}/.well-known/jwks.json"
+        return None
+
+    def get_clerk_webhook_secrets(self) -> list[str]:
+        """Clerk gives each webhook endpoint its own secret, so allow several."""
+        return [
+            secret.strip()
+            for secret in (self.clerk_webhook_secret or "").split(",")
+            if secret.strip()
+        ]
 
     def get_allowed_hosts(self) -> list[str]:
         return [host.strip() for host in self.allowed_hosts.split(",") if host.strip()]

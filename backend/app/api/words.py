@@ -9,6 +9,7 @@ from app.models.word import (
     Word,
     WordUpdate,
 )
+from app.middleware.auth import get_current_user, require_admin
 from app.models.base import Response
 from app.api.errors import DUPLICATE_INSERTION, SERVER_ERROR, NOT_FOUND
 from typing import List
@@ -16,7 +17,9 @@ from typing import List
 router = APIRouter()
 
 
-@router.get("/", response_model=Response[List[Word]])
+@router.get(
+    "/", response_model=Response[List[Word]], dependencies=[Depends(get_current_user)]
+)
 async def get_all_words(
     word_service: WordService = Depends(get_word_service),
 ) -> Response[List[Word]]:
@@ -29,7 +32,7 @@ async def get_all_words(
         return Response(success=False, message=str(e), error_code=SERVER_ERROR)
 
 
-@router.post("/", response_model=Response[Word])
+@router.post("/", response_model=Response[Word], dependencies=[Depends(require_admin)])
 async def insert_word(
     word: Word, word_service: WordService = Depends(get_word_service)
 ) -> Response[Word]:
@@ -44,7 +47,11 @@ async def insert_word(
         return Response(success=False, message=str(e), error_code=SERVER_ERROR)
 
 
-@router.get("/{word_id}", response_model=Response[Word])
+@router.get(
+    "/{word_id}",
+    response_model=Response[Word],
+    dependencies=[Depends(get_current_user)],
+)
 async def get_word_by_id(
     word_id: int, word_service: WordService = Depends(get_word_service)
 ) -> Response[Word]:
@@ -59,7 +66,11 @@ async def get_word_by_id(
         return Response(success=False, message=str(e), error_code=SERVER_ERROR)
 
 
-@router.patch("/{word_id}", response_model=Response[Word])
+@router.patch(
+    "/{word_id}",
+    response_model=Response[Word],
+    dependencies=[Depends(require_admin)],
+)
 async def update_word(
     word_id: int,
     word_update: WordUpdate,

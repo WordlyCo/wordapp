@@ -11,7 +11,7 @@ from app.services.quizzes import (
     get_quiz_service,
     QuizService,
 )
-from app.middleware.auth import get_current_user
+from app.middleware.auth import get_current_user, require_admin
 from typing import List, Dict, Any
 
 router = APIRouter()
@@ -39,7 +39,7 @@ async def get_daily_words_with_quiz(
         return Response(success=False, message=str(e), error_code=SERVER_ERROR)
 
 
-@router.post("/", response_model=Response[Quiz])
+@router.post("/", response_model=Response[Quiz], dependencies=[Depends(require_admin)])
 async def create_quiz(
     quiz: QuizCreate, quiz_service: QuizService = Depends(get_quiz_service)
 ) -> Response[Quiz]:
@@ -52,7 +52,9 @@ async def create_quiz(
         return Response(success=False, message=str(e), error_code=SERVER_ERROR)
 
 
-@router.get("/", response_model=Response[List[Quiz]])
+@router.get(
+    "/", response_model=Response[List[Quiz]], dependencies=[Depends(get_current_user)]
+)
 async def get_random_quizzes_by_word_ids(
     quiz_request: QuizRequest, quiz_service: QuizService = Depends(get_quiz_service)
 ) -> Response[List[Quiz]]:
@@ -67,7 +69,11 @@ async def get_random_quizzes_by_word_ids(
         return Response(success=False, message=str(e), error_code=SERVER_ERROR)
 
 
-@router.get("/{word_id}", response_model=Response[Quiz])
+@router.get(
+    "/{word_id}",
+    response_model=Response[Quiz],
+    dependencies=[Depends(get_current_user)],
+)
 async def get_random_quiz_by_word_id(
     word_id: int, quiz_service: QuizService = Depends(get_quiz_service)
 ) -> Response[Quiz]:

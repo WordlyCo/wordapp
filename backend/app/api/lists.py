@@ -19,13 +19,17 @@ from app.services.lists import (
     ListWordAlreadyExistsError,
     ListNotFoundError,
 )
-from app.middleware.auth import get_current_user
+from app.middleware.auth import get_current_user, require_admin
 from app.models.user import User
 
 router = APIRouter()
 
 
-@router.get("/categories", response_model=Response[PaginatedPayload[WordListCategory]])
+@router.get(
+    "/categories",
+    response_model=Response[PaginatedPayload[WordListCategory]],
+    dependencies=[Depends(get_current_user)],
+)
 async def get_all_categories(
     list_service: ListService = Depends(get_list_service),
     page: int = Query(1, ge=1, description="Page number to retrieve"),
@@ -50,7 +54,11 @@ async def get_all_categories(
         )
 
 
-@router.post("/categories", response_model=Response[WordListCategory])
+@router.post(
+    "/categories",
+    response_model=Response[WordListCategory],
+    dependencies=[Depends(require_admin)],
+)
 async def create_category(
     category: WordListCategoryCreate,
     list_service: ListService = Depends(get_list_service),
@@ -74,7 +82,11 @@ async def create_category(
         )
 
 
-@router.get("/categories/{category_id}", response_model=Response[WordListCategory])
+@router.get(
+    "/categories/{category_id}",
+    response_model=Response[WordListCategory],
+    dependencies=[Depends(get_current_user)],
+)
 async def get_category_by_id(
     category_id: int, list_service: ListService = Depends(get_list_service)
 ) -> Response[WordListCategory]:
@@ -102,6 +114,7 @@ async def get_category_by_id(
 @router.get(
     "/by-category/{category_id}",
     response_model=Response[PaginatedPayload[WordListBrief]],
+    dependencies=[Depends(get_current_user)],
 )
 async def get_lists_in_category(
     category_id: int,
@@ -133,7 +146,11 @@ async def get_lists_in_category(
         )
 
 
-@router.post("/", response_model=Response[WordList])
+@router.post(
+    "/",
+    response_model=Response[WordList],
+    dependencies=[Depends(require_admin)],
+)
 async def insert_list(
     list_data: WordListCreate,
     list_service: ListService = Depends(get_list_service),
@@ -184,7 +201,11 @@ async def get_list_by_id(
         )
 
 
-@router.post("/{list_id}/words/{word_id}", response_model=Response[None])
+@router.post(
+    "/{list_id}/words/{word_id}",
+    response_model=Response[None],
+    dependencies=[Depends(require_admin)],
+)
 async def insert_list_word(
     list_id: int,
     word_id: int,

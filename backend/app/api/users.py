@@ -411,7 +411,7 @@ async def record_practice_session(
         )
 
 
-@router.get("/top-five-users")
+@router.get("/top-five-users", dependencies=[Depends(get_current_user)])
 async def get_top_five_users(
     user_service: UserService = Depends(get_user_service),
 ) -> Response[List[TopFiveUsers]]:

@@ -1,15 +1,16 @@
 from fastapi import APIRouter, Depends, HTTPException
 from app.models.user import UserCreate, UserUpdate, UserPreferencesUpdate
+from app.middleware.webhooks import verify_clerk_webhook
 from app.services.users import get_user_service, UserService, UserAlreadyExistsError
 import logging
 from pydantic import BaseModel, EmailStr
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 
 logger = logging.getLogger("clerk_webhook")
 logger.setLevel(logging.INFO)
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(verify_clerk_webhook)])
 
 
 class EmailAddress(BaseModel):
@@ -39,14 +40,17 @@ class DeletedData(BaseModel):
 
 
 class ClerkCreatedPayload(BaseModel):
+    type: Literal["user.created"]
     data: CreatedData
 
 
 class ClerkUpdatedPayload(BaseModel):
+    type: Literal["user.updated"]
     data: UpdatedData
 
 
 class ClerkDeletedPayload(BaseModel):
+    type: Literal["user.deleted"]
     data: DeletedData
 
 
@@ -57,7 +61,7 @@ async def on_user_created(
 ):
     try:
         data = payload.data
-        logger.info(f"User data from Clerk: {data}")
+        logger.info(f"Creating user {data.id} from Clerk")
 
         email_addresses = data.email_addresses
         email = None
