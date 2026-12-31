@@ -1,6 +1,8 @@
+import { startDemo } from "@/lib/session";
 import { GameButton, IconName, Txt } from "@/src/components/ui";
 import { BrandScreen } from "@/src/features/auth/BrandScreen";
 import { useAuthNavigation } from "@/src/features/auth/navigation";
+import { demo } from "@/src/demo";
 import { useWide } from "@/src/hooks/useWide";
 import { palette, radius, space } from "@/src/theme";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -46,6 +48,14 @@ export default function WelcomeScreen() {
             </Txt>
           </View>
         ))}
+      {demo && (
+        <GameButton
+          title="Try the demo"
+          icon="play"
+          tone="mint"
+          onPress={startDemo}
+        />
+      )}
       <GameButton title="Get started" onPress={goToRegister} />
       <GameButton title="I have an account" tone="quiet" onPress={goToLogin} />
     </BrandScreen>

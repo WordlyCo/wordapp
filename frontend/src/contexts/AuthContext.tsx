@@ -3,6 +3,7 @@ import { Platform, StyleSheet, View } from "react-native";
 import { Button, Text } from "react-native-paper";
 import { SplashScreen, useRouter, useSegments } from "expo-router";
 import { restoreSession, useSession } from "@/lib/session";
+import { demo } from "@/src/demo";
 import { useAppTheme } from "@/src/contexts/ThemeContext";
 import { APP_NAME } from "@/src/platform";
 import { useStore } from "@/src/stores/store";
@@ -41,7 +42,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     if (!isReady) return;
     if (status === "signedOut") router.replace("/(public)");
-    else if (hasUser && !hasOnboarded) router.replace("/(auth)/onboarding");
+    else if (hasUser && !hasOnboarded && !demo?.isOn())
+      router.replace("/(auth)/onboarding");
     else if (hasUser && !inside) router.replace("/(protected)/(tabs)/home");
   }, [isReady, status, hasUser, hasOnboarded, router]);
 
