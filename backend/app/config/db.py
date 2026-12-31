@@ -20,7 +20,7 @@ def init_db(app: FastAPI):
 async def create_pool():
     global pool
     if pool is None:
-        pool = await asyncpg.create_pool(env.database_url)
+        pool = await asyncpg.create_pool(env.database_url, min_size=1)
     return pool
 
 

@@ -19,6 +19,7 @@ from app.config.env import env
 from app.main import app
 from app.services.cognito import CognitoRejectedError, CognitoUnavailableError
 from tests.helpers import ADMIN_KEY, signed_in
+from tests.test_photos import JPEG, PNG, s3  # noqa: F401
 
 URL = os.environ.get("TEST_DATABASE_URL")
 pytestmark = pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL is not set")
@@ -211,6 +212,18 @@ def test_delete_account_removes_everything(api, cognito, lists):
     for table in ("users", "user_stats", "user_preferences", "user_lists"):
         assert sql(f"SELECT 1 FROM {table}") == [], table
     assert scores() == {}
+
+
+def test_photos_are_replaced_shown_and_deleted_with_the_account(
+    api, cognito, s3
+):  # noqa: F811
+    headers = signed_in("new")
+    for data in (JPEG, PNG):
+        api.put("/api/v1/users/me/photo", content=data, headers=headers)
+    me = api.get("/api/v1/users/me", headers=headers).json()["payload"]
+    assert s3.files == {me["profilePictureUrl"]: PNG}
+    api.delete("/api/v1/users/me", headers=headers)
+    assert s3.files == {}
 
 
 def test_half_finished_deletion_can_be_retried(api, cognito):

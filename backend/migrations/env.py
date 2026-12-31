@@ -2,16 +2,13 @@ from logging.config import fileConfig
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 from alembic import context
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
+from app.config.env import env
 
 config = context.config
 
-db_url = os.getenv("DATABASE_URL")
-if db_url:
-    config.set_main_option("sqlalchemy.url", db_url)
+if env.database_url:
+    # Alembic's config format treats % as special, so it has to be doubled.
+    config.set_main_option("sqlalchemy.url", env.database_url.replace("%", "%%"))
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)

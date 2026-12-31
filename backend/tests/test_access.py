@@ -26,7 +26,11 @@ CONTENT_CHANGES = [
 WORD = {"word": "apt", "definition": "fitting", "difficultyLevel": "beginner"}
 
 
-@pytest.mark.parametrize("method, path", ROUTES)
+# Photos load from image tags, which can't send a login.
+PUBLIC = [("GET", "/api/v1/photos/{name}")]
+
+
+@pytest.mark.parametrize("method, path", [r for r in ROUTES if r not in PUBLIC])
 def test_every_api_route_refuses_strangers(client, method, path):
     for name in ("category_id", "list_id", "word_id", "amount"):
         path = path.replace("{%s}" % name, "1")

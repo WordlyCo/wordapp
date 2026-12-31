@@ -1,0 +1,17 @@
+# Keeps local secrets and clutter out of the image.
+.env
+.env.*
+.git
+.gitignore
+.venv
+venv
+**/__pycache__
+.pytest_cache
+.dockerignore
+Dockerfile
+Makefile
+README.md
+deployments
+tests
+pytest.ini
+requirements-dev.txt

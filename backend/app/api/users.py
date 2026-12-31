@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from typing import List, Optional
 from app.middleware.auth import get_access_token, get_current_user
 from app.models.list import WordList
@@ -19,7 +19,7 @@ from app.models.user import (
 )
 from app.models.word import Word
 from app.models.base import Response, PaginatedPayload
-from app.services import cognito
+from app.services import cognito, photos
 from app.services.users import (
     get_user_service,
     UserService,
@@ -73,6 +73,31 @@ async def update_signed_in_user(
         return Response(success=False, message=str(e), error_code=USERNAME_TAKEN)
 
 
+@router.put("/me/photo")
+async def replace_photo(
+    request: Request,
+    current_user: User = Depends(get_current_user),
+    user_service: UserService = Depends(get_user_service),
+) -> Response[User]:
+    """The request body is the JPEG or PNG itself."""
+    data = b""
+    async for chunk in request.stream():
+        data += chunk
+        if len(data) > photos.MAX_BYTES:
+            raise HTTPException(status_code=413, detail="The photo is over 2 MB")
+    extension = photos.image_type(data)
+    if extension is None:
+        raise HTTPException(status_code=415, detail="Send a JPEG or PNG photo")
+    try:
+        key = await photos.save(data, extension)
+    except photos.PhotosUnavailableError as e:
+        print(f"Could not save photo: {e}")
+        raise HTTPException(status_code=503, detail="Photos are unavailable")
+    user = await user_service.set_photo(current_user.id, key)
+    await photos.delete(current_user.profile_picture_url)
+    return Response(success=True, message="Photo updated", payload=user)
+
+
 @router.delete("/me")
 async def delete_signed_in_user(
     current_user: User = Depends(get_current_user),
@@ -85,6 +110,7 @@ async def delete_signed_in_user(
     sign in. The other way round, their data would be stuck here.
     """
     await user_service.delete_user(current_user.id)
+    await photos.delete(current_user.profile_picture_url)
     try:
         await cognito.delete_account(token)
     except (cognito.CognitoRejectedError, cognito.CognitoUnavailableError) as e:

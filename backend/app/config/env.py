@@ -1,10 +1,17 @@
 from typing import Optional
+from urllib.parse import quote
 from pydantic import Field
 from pydantic_settings import BaseSettings
 
 
 class Env(BaseSettings):
+    # Either the whole address, or the parts that AWS keeps in Secrets Manager.
     database_url: Optional[str] = Field(default=None, env="DATABASE_URL")
+    db_host: Optional[str] = None
+    db_user: str = ""
+    db_password: str = ""
+    db_name: str = "wordapp"
+    photos_bucket: Optional[str] = None
     env: str = Field(default="development", env="ENV")
     openai_api_key: str = Field(default="", env="OPENAI_API_KEY")
     cognito_user_pool_id: Optional[str] = Field(
@@ -49,6 +56,14 @@ class Env(BaseSettings):
             for origin in self.allowed_origins.split(",")
             if origin.strip()
         ]
+
+    def model_post_init(self, _context) -> None:
+        if not self.database_url and self.db_host:
+            user = quote(self.db_user, safe="")
+            password = quote(self.db_password, safe="")
+            self.database_url = (
+                f"postgresql://{user}:{password}@{self.db_host}:5432/{self.db_name}"
+            )
 
 
 env = Env()

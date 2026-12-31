@@ -200,6 +200,12 @@ class UserService:
             raise UsernameTakenError("That username is taken")
         return await self.get_user_by_id(user_id)
 
+    async def set_photo(self, user_id: int, key: str) -> User:
+        await self.pool.execute(
+            "UPDATE users SET profile_picture_url = $2 WHERE id = $1", user_id, key
+        )
+        return await self.get_user_by_id(user_id)
+
     async def delete_user(self, user_id: int) -> bool:
         query = "DELETE FROM users WHERE id = $1"
         try:

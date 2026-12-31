@@ -26,6 +26,10 @@ class FakeUserService:
     async def get_user_by_id(self, user_id):
         return await self.get_user_by_auth_id("user_1")
 
+    async def set_photo(self, user_id, key):
+        user = await self.get_user_by_id(user_id)
+        return user.model_copy(update={"profile_picture_url": key})
+
 
 class FakeWordService:
     async def insert_word(self, word):
